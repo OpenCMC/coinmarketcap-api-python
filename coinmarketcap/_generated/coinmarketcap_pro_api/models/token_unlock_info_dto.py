@@ -1,48 +1,55 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.next_unlocked_detail_dto import NextUnlockedDetailDTO
-    from ..models.next_unlocked_dto import NextUnlockedDTO
+  from ..models.next_unlocked_detail_dto import NextUnlockedDetailDTO
+  from ..models.next_unlocked_dto import NextUnlockedDTO
+
+
+
 
 
 T = TypeVar("T", bound="TokenUnlockInfoDTO")
 
 
+
 @_attrs_define
 class TokenUnlockInfoDTO:
-    """
-    Attributes:
-        id (int | Unset): The unique CoinMarketCap ID for this cryptocurrency.
-        name (str | Unset): The name of this cryptocurrency.
-        symbol (str | Unset): The ticker symbol for this cryptocurrency.
-        slug (str | Unset):   The web URL friendly shorthand version of this cryptocurrency name.
-        status (str | Unset): Current status of the cryptocurrency. Can be "active" or "inactive".
-        last_updated (str | Unset): Timestamp (ISO 8601) of when the next token unlock is.
-        approve_time (str | Unset): Timestamp (ISO 8601) of when the token unlock data is reviewed and approved.
-        cmc_rank (int | Unset): CoinMarketCap's market cap rank as outlined in our methodology
-            (https://coinmarketcap.com/methodology/).
-        circulating_supply (float | Unset): The approximate number of coins circulating for this cryptocurrency at the
-            end of the requested UTC day.
-        max_supply (float | Unset): The expected maximum limit of coins ever to be available for this cryptocurrency.
-        total_supply (float | Unset): The approximate total amount of coins in existence right now (minus any coins that
-            have been verifiably burned).
-        infinite_supply (bool | Unset): The cryptocurrency is known to have an infinite supply.
-        self_reported_circulating_supply (float | Unset): The self reported number of coins circulating for this
-            cryptocurrency.
-        token_locked_amount (float | Unset): The total amount of tokens of this cryptocurrency is locked at the moment.
-        token_unlocked_amount (float | Unset): The total amount of tokens of this cryptocurrency that has been unlocked
-            at the moment.
-        next_unlock (NextUnlockedDTO | Unset): The breakdown of the next token unlock.
-        next_unlock_detail (list[NextUnlockedDetailDTO] | Unset): Timestamp (ISO 8601) of when this was last updated.
-    """
+    """ 
+        Attributes:
+            id (int | Unset): The unique CoinMarketCap ID for this cryptocurrency.
+            name (str | Unset): The name of this cryptocurrency.
+            symbol (str | Unset): The ticker symbol for this cryptocurrency.
+            slug (str | Unset):   The web URL friendly shorthand version of this cryptocurrency name.
+            status (str | Unset): Current status of the cryptocurrency. Can be "active" or "inactive".
+            last_updated (str | Unset): Timestamp (ISO 8601) of when the next token unlock is.
+            approve_time (str | Unset): Timestamp (ISO 8601) of when the token unlock data is reviewed and approved.
+            cmc_rank (int | Unset): CoinMarketCap's market cap rank as outlined in our methodology
+                (https://coinmarketcap.com/methodology/).
+            circulating_supply (float | Unset): The approximate number of coins circulating for this cryptocurrency at the
+                end of the requested UTC day.
+            max_supply (float | Unset): The expected maximum limit of coins ever to be available for this cryptocurrency.
+            total_supply (float | Unset): The approximate total amount of coins in existence right now (minus any coins that
+                have been verifiably burned).
+            infinite_supply (bool | Unset): The cryptocurrency is known to have an infinite supply.
+            self_reported_circulating_supply (float | Unset): The self reported number of coins circulating for this
+                cryptocurrency.
+            token_locked_amount (float | Unset): The total amount of tokens of this cryptocurrency is locked at the moment.
+            token_unlocked_amount (float | Unset): The total amount of tokens of this cryptocurrency that has been unlocked
+                at the moment.
+            next_unlock (NextUnlockedDTO | Unset): The breakdown of the next token unlock.
+            next_unlock_detail (list[NextUnlockedDetailDTO] | Unset): Timestamp (ISO 8601) of when this was last updated.
+     """
 
     id: int | Unset = UNSET
     name: str | Unset = UNSET
@@ -63,7 +70,13 @@ class TokenUnlockInfoDTO:
     next_unlock_detail: list[NextUnlockedDetailDTO] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.next_unlocked_detail_dto import NextUnlockedDetailDTO
+        from ..models.next_unlocked_dto import NextUnlockedDTO
         id = self.id
 
         name = self.name
@@ -105,9 +118,13 @@ class TokenUnlockInfoDTO:
                 next_unlock_detail_item = next_unlock_detail_item_data.to_dict()
                 next_unlock_detail.append(next_unlock_detail_item)
 
+
+
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if id is not UNSET:
             field_dict["id"] = id
         if name is not UNSET:
@@ -145,11 +162,12 @@ class TokenUnlockInfoDTO:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.next_unlocked_detail_dto import NextUnlockedDetailDTO
         from ..models.next_unlocked_dto import NextUnlockedDTO
-
         d = dict(src_dict)
         id = d.pop("id", UNSET)
 
@@ -183,10 +201,13 @@ class TokenUnlockInfoDTO:
 
         _next_unlock = d.pop("next_unlock", UNSET)
         next_unlock: NextUnlockedDTO | Unset
-        if isinstance(_next_unlock, Unset):
+        if isinstance(_next_unlock,  Unset):
             next_unlock = UNSET
         else:
             next_unlock = NextUnlockedDTO.from_dict(_next_unlock)
+
+
+
 
         _next_unlock_detail = d.pop("next_unlock_detail", UNSET)
         next_unlock_detail: list[NextUnlockedDetailDTO] | Unset = UNSET
@@ -195,7 +216,10 @@ class TokenUnlockInfoDTO:
             for next_unlock_detail_item_data in _next_unlock_detail:
                 next_unlock_detail_item = NextUnlockedDetailDTO.from_dict(next_unlock_detail_item_data)
 
+
+
                 next_unlock_detail.append(next_unlock_detail_item)
+
 
         token_unlock_info_dto = cls(
             id=id,
@@ -216,6 +240,7 @@ class TokenUnlockInfoDTO:
             next_unlock=next_unlock,
             next_unlock_detail=next_unlock_detail,
         )
+
 
         token_unlock_info_dto.additional_properties = d
         return token_unlock_info_dto

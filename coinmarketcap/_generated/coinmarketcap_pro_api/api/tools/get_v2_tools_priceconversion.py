@@ -1,17 +1,22 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.http_status_400_error_object import HTTPStatus400ErrorObject
 from ...models.http_status_401_error_object import HTTPStatus401ErrorObject
 from ...models.http_status_403_error_object import HTTPStatus403ErrorObject
 from ...models.http_status_429_error_object import HTTPStatus429ErrorObject
 from ...models.http_status_500_error_object import HTTPStatus500ErrorObject
 from ...models.tools_price_conversion_response_model import ToolsPriceConversionResponseModel
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
@@ -22,7 +27,11 @@ def _get_kwargs(
     time: str | Unset = UNSET,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -38,7 +47,9 @@ def _get_kwargs(
 
     params["convert_id"] = convert_id
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -46,47 +57,51 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> (
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | ToolsPriceConversionResponseModel
-    | None
-):
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | ToolsPriceConversionResponseModel | None:
     if response.status_code == 200:
         response_200 = ToolsPriceConversionResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
     if response.status_code == 400:
         response_400 = HTTPStatus400ErrorObject.from_dict(response.json())
 
+
+
         return response_400
 
     if response.status_code == 401:
         response_401 = HTTPStatus401ErrorObject.from_dict(response.json())
+
+
 
         return response_401
 
     if response.status_code == 403:
         response_403 = HTTPStatus403ErrorObject.from_dict(response.json())
 
+
+
         return response_403
 
     if response.status_code == 429:
         response_429 = HTTPStatus429ErrorObject.from_dict(response.json())
 
+
+
         return response_429
 
     if response.status_code == 500:
         response_500 = HTTPStatus500ErrorObject.from_dict(response.json())
+
+
 
         return response_500
 
@@ -96,16 +111,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | ToolsPriceConversionResponseModel
-]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | ToolsPriceConversionResponseModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -123,15 +129,9 @@ def sync_detailed(
     time: str | Unset = UNSET,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-) -> Response[
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | ToolsPriceConversionResponseModel
-]:
-    r"""Price Conversion v2
+
+) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | ToolsPriceConversionResponseModel]:
+    r""" Price Conversion v2
 
      Convert an amount of one cryptocurrency or fiat currency into one or more different currencies
     utilizing the latest market rate for each currency. You may optionally pass a historical timestamp
@@ -171,8 +171,9 @@ def sync_detailed(
     API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
     list, rate limits, and examples.</Callout>
 
-    **Cache / Update frequency:** Every 60 seconds for the lastest cryptocurrency and fiat currency
-    rates.
+    **Cache / Update frequency:** Every 5 seconds for the rates of the top 500 cryptocurrencies
+    (`cmc_rank` 1 to 500), every 15 seconds for other cryptocurrencies, and every 60 seconds for fiat
+    currency rates.
     **Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.
     **CMC equivalent pages:** Our cryptocurrency conversion page at
     [coinmarketcap.com/converter/](https://coinmarketcap.com/converter/).
@@ -191,15 +192,17 @@ def sync_detailed(
 
     Returns:
         Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | ToolsPriceConversionResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         amount=amount,
-        id=id,
-        symbol=symbol,
-        time=time,
-        convert=convert,
-        convert_id=convert_id,
+id=id,
+symbol=symbol,
+time=time,
+convert=convert,
+convert_id=convert_id,
+
     )
 
     response = client.get_httpx_client().request(
@@ -207,7 +210,6 @@ def sync_detailed(
     )
 
     return _build_response(client=client, response=response)
-
 
 def sync(
     *,
@@ -218,16 +220,9 @@ def sync(
     time: str | Unset = UNSET,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-) -> (
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | ToolsPriceConversionResponseModel
-    | None
-):
-    r"""Price Conversion v2
+
+) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | ToolsPriceConversionResponseModel | None:
+    r""" Price Conversion v2
 
      Convert an amount of one cryptocurrency or fiat currency into one or more different currencies
     utilizing the latest market rate for each currency. You may optionally pass a historical timestamp
@@ -267,8 +262,9 @@ def sync(
     API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
     list, rate limits, and examples.</Callout>
 
-    **Cache / Update frequency:** Every 60 seconds for the lastest cryptocurrency and fiat currency
-    rates.
+    **Cache / Update frequency:** Every 5 seconds for the rates of the top 500 cryptocurrencies
+    (`cmc_rank` 1 to 500), every 15 seconds for other cryptocurrencies, and every 60 seconds for fiat
+    currency rates.
     **Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.
     **CMC equivalent pages:** Our cryptocurrency conversion page at
     [coinmarketcap.com/converter/](https://coinmarketcap.com/converter/).
@@ -287,18 +283,19 @@ def sync(
 
     Returns:
         HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | ToolsPriceConversionResponseModel
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        amount=amount,
-        id=id,
-        symbol=symbol,
-        time=time,
-        convert=convert,
-        convert_id=convert_id,
-    ).parsed
+amount=amount,
+id=id,
+symbol=symbol,
+time=time,
+convert=convert,
+convert_id=convert_id,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
@@ -309,15 +306,9 @@ async def asyncio_detailed(
     time: str | Unset = UNSET,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-) -> Response[
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | ToolsPriceConversionResponseModel
-]:
-    r"""Price Conversion v2
+
+) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | ToolsPriceConversionResponseModel]:
+    r""" Price Conversion v2
 
      Convert an amount of one cryptocurrency or fiat currency into one or more different currencies
     utilizing the latest market rate for each currency. You may optionally pass a historical timestamp
@@ -357,8 +348,9 @@ async def asyncio_detailed(
     API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
     list, rate limits, and examples.</Callout>
 
-    **Cache / Update frequency:** Every 60 seconds for the lastest cryptocurrency and fiat currency
-    rates.
+    **Cache / Update frequency:** Every 5 seconds for the rates of the top 500 cryptocurrencies
+    (`cmc_rank` 1 to 500), every 15 seconds for other cryptocurrencies, and every 60 seconds for fiat
+    currency rates.
     **Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.
     **CMC equivalent pages:** Our cryptocurrency conversion page at
     [coinmarketcap.com/converter/](https://coinmarketcap.com/converter/).
@@ -377,21 +369,24 @@ async def asyncio_detailed(
 
     Returns:
         Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | ToolsPriceConversionResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         amount=amount,
-        id=id,
-        symbol=symbol,
-        time=time,
-        convert=convert,
-        convert_id=convert_id,
+id=id,
+symbol=symbol,
+time=time,
+convert=convert,
+convert_id=convert_id,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
@@ -402,16 +397,9 @@ async def asyncio(
     time: str | Unset = UNSET,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-) -> (
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | ToolsPriceConversionResponseModel
-    | None
-):
-    r"""Price Conversion v2
+
+) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | ToolsPriceConversionResponseModel | None:
+    r""" Price Conversion v2
 
      Convert an amount of one cryptocurrency or fiat currency into one or more different currencies
     utilizing the latest market rate for each currency. You may optionally pass a historical timestamp
@@ -451,8 +439,9 @@ async def asyncio(
     API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
     list, rate limits, and examples.</Callout>
 
-    **Cache / Update frequency:** Every 60 seconds for the lastest cryptocurrency and fiat currency
-    rates.
+    **Cache / Update frequency:** Every 5 seconds for the rates of the top 500 cryptocurrencies
+    (`cmc_rank` 1 to 500), every 15 seconds for other cryptocurrencies, and every 60 seconds for fiat
+    currency rates.
     **Plan credit use:** 1 call credit per call and 1 call credit per `convert` option beyond the first.
     **CMC equivalent pages:** Our cryptocurrency conversion page at
     [coinmarketcap.com/converter/](https://coinmarketcap.com/converter/).
@@ -471,16 +460,16 @@ async def asyncio(
 
     Returns:
         HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | ToolsPriceConversionResponseModel
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            amount=amount,
-            id=id,
-            symbol=symbol,
-            time=time,
-            convert=convert,
-            convert_id=convert_id,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+amount=amount,
+id=id,
+symbol=symbol,
+time=time,
+convert=convert,
+convert_id=convert_id,
+
+    )).parsed

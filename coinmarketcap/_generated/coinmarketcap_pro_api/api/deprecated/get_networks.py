@@ -1,22 +1,31 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.v4dex_networks_list_response_model import V4DEXNetworksListResponseModel
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
     *,
-    start: str | Unset = "1",
-    limit: str | Unset = "50",
-    sort: str | Unset = "id",
-    sort_dir: str | Unset = "desc",
+    start: str | Unset = '1',
+    limit: str | Unset = '50',
+    sort: str | Unset = 'id',
+    sort_dir: str | Unset = 'desc',
     aux: str | Unset = UNSET,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -30,7 +39,9 @@ def _get_kwargs(
 
     params["aux"] = aux
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -38,14 +49,16 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> V4DEXNetworksListResponseModel | None:
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> V4DEXNetworksListResponseModel | None:
     if response.status_code == 200:
         response_200 = V4DEXNetworksListResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
@@ -55,9 +68,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[V4DEXNetworksListResponseModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[V4DEXNetworksListResponseModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -69,13 +80,14 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    start: str | Unset = "1",
-    limit: str | Unset = "50",
-    sort: str | Unset = "id",
-    sort_dir: str | Unset = "desc",
+    start: str | Unset = '1',
+    limit: str | Unset = '50',
+    sort: str | Unset = 'id',
+    sort_dir: str | Unset = 'desc',
     aux: str | Unset = UNSET,
+
 ) -> Response[V4DEXNetworksListResponseModel]:
-    """CoinMarketCap ID Map
+    """ CoinMarketCap ID Map
 
      Returns a list of all networks to unique CoinMarketCap ids.Per our Best Practices we recommend
     utilizing CMC ID instead of network symbols to securely identify networks with our other endpoints
@@ -95,14 +107,16 @@ def sync_detailed(
 
     Returns:
         Response[V4DEXNetworksListResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         start=start,
-        limit=limit,
-        sort=sort,
-        sort_dir=sort_dir,
-        aux=aux,
+limit=limit,
+sort=sort,
+sort_dir=sort_dir,
+aux=aux,
+
     )
 
     response = client.get_httpx_client().request(
@@ -111,17 +125,17 @@ def sync_detailed(
 
     return _build_response(client=client, response=response)
 
-
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    start: str | Unset = "1",
-    limit: str | Unset = "50",
-    sort: str | Unset = "id",
-    sort_dir: str | Unset = "desc",
+    start: str | Unset = '1',
+    limit: str | Unset = '50',
+    sort: str | Unset = 'id',
+    sort_dir: str | Unset = 'desc',
     aux: str | Unset = UNSET,
+
 ) -> V4DEXNetworksListResponseModel | None:
-    """CoinMarketCap ID Map
+    """ CoinMarketCap ID Map
 
      Returns a list of all networks to unique CoinMarketCap ids.Per our Best Practices we recommend
     utilizing CMC ID instead of network symbols to securely identify networks with our other endpoints
@@ -141,28 +155,30 @@ def sync(
 
     Returns:
         V4DEXNetworksListResponseModel
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        start=start,
-        limit=limit,
-        sort=sort,
-        sort_dir=sort_dir,
-        aux=aux,
-    ).parsed
+start=start,
+limit=limit,
+sort=sort,
+sort_dir=sort_dir,
+aux=aux,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    start: str | Unset = "1",
-    limit: str | Unset = "50",
-    sort: str | Unset = "id",
-    sort_dir: str | Unset = "desc",
+    start: str | Unset = '1',
+    limit: str | Unset = '50',
+    sort: str | Unset = 'id',
+    sort_dir: str | Unset = 'desc',
     aux: str | Unset = UNSET,
+
 ) -> Response[V4DEXNetworksListResponseModel]:
-    """CoinMarketCap ID Map
+    """ CoinMarketCap ID Map
 
      Returns a list of all networks to unique CoinMarketCap ids.Per our Best Practices we recommend
     utilizing CMC ID instead of network symbols to securely identify networks with our other endpoints
@@ -182,31 +198,35 @@ async def asyncio_detailed(
 
     Returns:
         Response[V4DEXNetworksListResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         start=start,
-        limit=limit,
-        sort=sort,
-        sort_dir=sort_dir,
-        aux=aux,
+limit=limit,
+sort=sort,
+sort_dir=sort_dir,
+aux=aux,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    start: str | Unset = "1",
-    limit: str | Unset = "50",
-    sort: str | Unset = "id",
-    sort_dir: str | Unset = "desc",
+    start: str | Unset = '1',
+    limit: str | Unset = '50',
+    sort: str | Unset = 'id',
+    sort_dir: str | Unset = 'desc',
     aux: str | Unset = UNSET,
+
 ) -> V4DEXNetworksListResponseModel | None:
-    """CoinMarketCap ID Map
+    """ CoinMarketCap ID Map
 
      Returns a list of all networks to unique CoinMarketCap ids.Per our Best Practices we recommend
     utilizing CMC ID instead of network symbols to securely identify networks with our other endpoints
@@ -226,15 +246,15 @@ async def asyncio(
 
     Returns:
         V4DEXNetworksListResponseModel
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            start=start,
-            limit=limit,
-            sort=sort,
-            sort_dir=sort_dir,
-            aux=aux,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+start=start,
+limit=limit,
+sort=sort,
+sort_dir=sort_dir,
+aux=aux,
+
+    )).parsed

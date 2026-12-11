@@ -1,43 +1,59 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="PlatformAddress")
+
 
 
 @_attrs_define
 class PlatformAddress:
-    """List of platform-address pairs
+    """ List of platform-address pairs
 
-    Attributes:
-        platform (str | Unset):
-        address (str | Unset):
-    """
+        Attributes:
+            platform (str | Unset):
+            address (str | Unset):
+     """
 
     platform: str | Unset = UNSET
     address: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         platform = self.platform
 
         address = self.address
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if platform is not UNSET:
             field_dict["platform"] = platform
         if address is not UNSET:
             field_dict["address"] = address
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -50,6 +66,7 @@ class PlatformAddress:
             platform=platform,
             address=address,
         )
+
 
         platform_address.additional_properties = d
         return platform_address

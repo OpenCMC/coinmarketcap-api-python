@@ -1,12 +1,17 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.v1dex_liquidity_change_list_response_model import V1DEXLiquidityChangeListResponseModel
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
@@ -23,7 +28,11 @@ def _get_kwargs(
     max_volume: float | Unset = UNSET,
     last_id: str | Unset = UNSET,
     limit: int | Unset = UNSET,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -51,7 +60,9 @@ def _get_kwargs(
 
     params["limit"] = limit
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -59,14 +70,16 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> V1DEXLiquidityChangeListResponseModel | None:
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> V1DEXLiquidityChangeListResponseModel | None:
     if response.status_code == 200:
         response_200 = V1DEXLiquidityChangeListResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
@@ -76,9 +89,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[V1DEXLiquidityChangeListResponseModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[V1DEXLiquidityChangeListResponseModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -102,8 +113,9 @@ def sync_detailed(
     max_volume: float | Unset = UNSET,
     last_id: str | Unset = UNSET,
     limit: int | Unset = UNSET,
+
 ) -> Response[V1DEXLiquidityChangeListResponseModel]:
-    r"""Get liquidity change list
+    r""" Get liquidity change list
 
      Get liquidity change history for a token
 
@@ -142,21 +154,23 @@ def sync_detailed(
 
     Returns:
         Response[V1DEXLiquidityChangeListResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         platform=platform,
-        address=address,
-        type_=type_,
-        maker=maker,
-        sort_by=sort_by,
-        sort_type=sort_type,
-        start_time=start_time,
-        end_time=end_time,
-        min_volume=min_volume,
-        max_volume=max_volume,
-        last_id=last_id,
-        limit=limit,
+address=address,
+type_=type_,
+maker=maker,
+sort_by=sort_by,
+sort_type=sort_type,
+start_time=start_time,
+end_time=end_time,
+min_volume=min_volume,
+max_volume=max_volume,
+last_id=last_id,
+limit=limit,
+
     )
 
     response = client.get_httpx_client().request(
@@ -164,7 +178,6 @@ def sync_detailed(
     )
 
     return _build_response(client=client, response=response)
-
 
 def sync(
     *,
@@ -181,8 +194,9 @@ def sync(
     max_volume: float | Unset = UNSET,
     last_id: str | Unset = UNSET,
     limit: int | Unset = UNSET,
+
 ) -> V1DEXLiquidityChangeListResponseModel | None:
-    r"""Get liquidity change list
+    r""" Get liquidity change list
 
      Get liquidity change history for a token
 
@@ -221,24 +235,25 @@ def sync(
 
     Returns:
         V1DEXLiquidityChangeListResponseModel
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        platform=platform,
-        address=address,
-        type_=type_,
-        maker=maker,
-        sort_by=sort_by,
-        sort_type=sort_type,
-        start_time=start_time,
-        end_time=end_time,
-        min_volume=min_volume,
-        max_volume=max_volume,
-        last_id=last_id,
-        limit=limit,
-    ).parsed
+platform=platform,
+address=address,
+type_=type_,
+maker=maker,
+sort_by=sort_by,
+sort_type=sort_type,
+start_time=start_time,
+end_time=end_time,
+min_volume=min_volume,
+max_volume=max_volume,
+last_id=last_id,
+limit=limit,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
@@ -255,8 +270,9 @@ async def asyncio_detailed(
     max_volume: float | Unset = UNSET,
     last_id: str | Unset = UNSET,
     limit: int | Unset = UNSET,
+
 ) -> Response[V1DEXLiquidityChangeListResponseModel]:
-    r"""Get liquidity change list
+    r""" Get liquidity change list
 
      Get liquidity change history for a token
 
@@ -295,27 +311,30 @@ async def asyncio_detailed(
 
     Returns:
         Response[V1DEXLiquidityChangeListResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         platform=platform,
-        address=address,
-        type_=type_,
-        maker=maker,
-        sort_by=sort_by,
-        sort_type=sort_type,
-        start_time=start_time,
-        end_time=end_time,
-        min_volume=min_volume,
-        max_volume=max_volume,
-        last_id=last_id,
-        limit=limit,
+address=address,
+type_=type_,
+maker=maker,
+sort_by=sort_by,
+sort_type=sort_type,
+start_time=start_time,
+end_time=end_time,
+min_volume=min_volume,
+max_volume=max_volume,
+last_id=last_id,
+limit=limit,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
@@ -332,8 +351,9 @@ async def asyncio(
     max_volume: float | Unset = UNSET,
     last_id: str | Unset = UNSET,
     limit: int | Unset = UNSET,
+
 ) -> V1DEXLiquidityChangeListResponseModel | None:
-    r"""Get liquidity change list
+    r""" Get liquidity change list
 
      Get liquidity change history for a token
 
@@ -372,22 +392,22 @@ async def asyncio(
 
     Returns:
         V1DEXLiquidityChangeListResponseModel
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            platform=platform,
-            address=address,
-            type_=type_,
-            maker=maker,
-            sort_by=sort_by,
-            sort_type=sort_type,
-            start_time=start_time,
-            end_time=end_time,
-            min_volume=min_volume,
-            max_volume=max_volume,
-            last_id=last_id,
-            limit=limit,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+platform=platform,
+address=address,
+type_=type_,
+maker=maker,
+sort_by=sort_by,
+sort_type=sort_type,
+start_time=start_time,
+end_time=end_time,
+min_volume=min_volume,
+max_volume=max_volume,
+last_id=last_id,
+limit=limit,
+
+    )).parsed

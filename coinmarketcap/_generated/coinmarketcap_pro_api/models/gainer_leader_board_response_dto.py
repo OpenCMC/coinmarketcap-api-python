@@ -1,33 +1,40 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.token_leaderboard_dto import TokenLeaderboardDTO
+  from ..models.token_leaderboard_dto import TokenLeaderboardDTO
+
+
+
 
 
 T = TypeVar("T", bound="GainerLeaderBoardResponseDTO")
 
 
+
 @_attrs_define
 class GainerLeaderBoardResponseDTO:
-    """Response object for the Gainer Leaderboard API
+    """ Response object for the Gainer Leaderboard API
 
-    Attributes:
-        leaderboard_list (list[TokenLeaderboardDTO] | Unset): List of token leaderboard entries
-        page_num (int | Unset): Current page number
-        page_size (int | Unset): Number of entries per page
-        total (str | Unset): Total number of matching entries
-        has_next_page (bool | Unset): Whether there is another page after the current one
-        last_update_time (int | Unset): Timestamp (in milliseconds) when the data was last updated
-        next_page_index (str | Unset): Cursor to be used for fetching the next page
-    """
+        Attributes:
+            leaderboard_list (list[TokenLeaderboardDTO] | Unset): List of token leaderboard entries
+            page_num (int | Unset): Current page number
+            page_size (int | Unset): Number of entries per page
+            total (str | Unset): Total number of matching entries
+            has_next_page (bool | Unset): Whether there is another page after the current one
+            last_update_time (int | Unset): Timestamp (in milliseconds) when the data was last updated
+            next_page_index (str | Unset): Cursor to be used for fetching the next page
+     """
 
     leaderboard_list: list[TokenLeaderboardDTO] | Unset = UNSET
     page_num: int | Unset = UNSET
@@ -38,13 +45,20 @@ class GainerLeaderBoardResponseDTO:
     next_page_index: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.token_leaderboard_dto import TokenLeaderboardDTO
         leaderboard_list: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.leaderboard_list, Unset):
             leaderboard_list = []
             for leaderboard_list_item_data in self.leaderboard_list:
                 leaderboard_list_item = leaderboard_list_item_data.to_dict()
                 leaderboard_list.append(leaderboard_list_item)
+
+
 
         page_num = self.page_num
 
@@ -58,9 +72,11 @@ class GainerLeaderBoardResponseDTO:
 
         next_page_index = self.next_page_index
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if leaderboard_list is not UNSET:
             field_dict["leaderboardList"] = leaderboard_list
         if page_num is not UNSET:
@@ -78,10 +94,11 @@ class GainerLeaderBoardResponseDTO:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.token_leaderboard_dto import TokenLeaderboardDTO
-
         d = dict(src_dict)
         _leaderboard_list = d.pop("leaderboardList", UNSET)
         leaderboard_list: list[TokenLeaderboardDTO] | Unset = UNSET
@@ -90,7 +107,10 @@ class GainerLeaderBoardResponseDTO:
             for leaderboard_list_item_data in _leaderboard_list:
                 leaderboard_list_item = TokenLeaderboardDTO.from_dict(leaderboard_list_item_data)
 
+
+
                 leaderboard_list.append(leaderboard_list_item)
+
 
         page_num = d.pop("pageNum", UNSET)
 
@@ -113,6 +133,7 @@ class GainerLeaderBoardResponseDTO:
             last_update_time=last_update_time,
             next_page_index=next_page_index,
         )
+
 
         gainer_leader_board_response_dto.additional_properties = d
         return gainer_leader_board_response_dto

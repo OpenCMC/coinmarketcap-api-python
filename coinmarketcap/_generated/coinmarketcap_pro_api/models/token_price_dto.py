@@ -1,39 +1,47 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="TokenPriceDTO")
+
 
 
 @_attrs_define
 class TokenPriceDTO:
-    """Token price information
+    """ Token price information
 
-    Attributes:
-        pid (int | Unset): Platform ID
-        pdex (str | Unset): Platform dexer name
-        pcid (int | Unset): Platform crypto ID
-        a (str | Unset): Token address
-        n (str | Unset): Token name
-        sym (str | Unset): Token symbol
-        lg (str | Unset): Logo URL
-        p (float | Unset): Current price (USD)
-        pc1h (float | Unset): Price change in last 1 hour (percentage)
-        pc24h (float | Unset): Price change in last 24 hours (percentage)
-        pc7d (float | Unset): Price change in last 7 days (percentage)
-        v24h (float | Unset): 24-hour trading volume (USD)
-        l (float | Unset): Liquidity (USD)
-        ts (str | Unset): Timestamp of price data
-        mc (float | Unset): Market cap
-        fpt (str | Unset): Timestamp (Unix milliseconds) of the first time this token had a price.
-        fpct (str | Unset): Timestamp (Unix milliseconds) when the first pool for this token was created.
-    """
+        Attributes:
+            pid (int | Unset): Platform ID
+            pdex (str | Unset): Platform dexer name
+            pcid (int | Unset): Platform crypto ID
+            a (str | Unset): Token address
+            n (str | Unset): Token name
+            sym (str | Unset): Token symbol
+            lg (str | Unset): Logo URL
+            p (float | Unset): Current price (USD)
+            pc1h (float | Unset): Price change in last 1 hour (percentage)
+            pc24h (float | Unset): Price change in last 24 hours (percentage)
+            pc7d (float | Unset): Price change in last 7 days (percentage)
+            v24h (float | Unset): 24-hour trading volume (USD)
+            l (float | Unset): Liquidity (USD)
+            ts (str | Unset): Timestamp of price data
+            mc (float | Unset): Market cap
+            fpt (str | Unset): Timestamp (Unix milliseconds) of the first time this token had a price.
+            fpct (str | Unset): Timestamp (Unix milliseconds) when the first pool for this token was created.
+     """
 
     pid: int | Unset = UNSET
     pdex: str | Unset = UNSET
@@ -53,6 +61,10 @@ class TokenPriceDTO:
     fpt: str | Unset = UNSET
     fpct: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         pid = self.pid
@@ -89,9 +101,11 @@ class TokenPriceDTO:
 
         fpct = self.fpct
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if pid is not UNSET:
             field_dict["pid"] = pid
         if pdex is not UNSET:
@@ -128,6 +142,8 @@ class TokenPriceDTO:
             field_dict["fpct"] = fpct
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -185,6 +201,7 @@ class TokenPriceDTO:
             fpt=fpt,
             fpct=fpct,
         )
+
 
         token_price_dto.additional_properties = d
         return token_price_dto

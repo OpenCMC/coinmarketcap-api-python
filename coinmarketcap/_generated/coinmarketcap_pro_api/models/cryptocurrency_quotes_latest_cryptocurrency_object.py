@@ -1,66 +1,71 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.cryptocurrency_quotes_latest_cryptocurrency_object_tag_object_v2 import (
-        CryptocurrencyQuotesLatestCryptocurrencyObjectTagObjectV2,
-    )
-    from ..models.cryptocurrency_quotes_latest_quote_map import CryptocurrencyQuotesLatestQuoteMap
-    from ..models.platform_type_0 import PlatformType0
+  from ..models.cryptocurrency_quotes_latest_cryptocurrency_object_tag_object_v2 import CryptocurrencyQuotesLatestCryptocurrencyObjectTagObjectV2
+  from ..models.cryptocurrency_quotes_latest_quote_map import CryptocurrencyQuotesLatestQuoteMap
+  from ..models.platform_type_0 import PlatformType0
+
+
+
 
 
 T = TypeVar("T", bound="CryptocurrencyQuotesLatestCryptocurrencyObject")
 
 
+
 @_attrs_define
 class CryptocurrencyQuotesLatestCryptocurrencyObject:
-    """A cryptocurrency object for each requested.
+    """ A cryptocurrency object for each requested.
 
-    Attributes:
-        id (int): The unique CoinMarketCap ID for this cryptocurrency. Example: 1.
-        name (str): The name of this cryptocurrency. Example: Bitcoin.
-        symbol (str): The ticker symbol for this cryptocurrency. Example: BTC.
-        slug (str): The web URL friendly shorthand version of this cryptocurrency name. Example: bitcoin.
-        last_updated (str): Timestamp (ISO 8601) of the last time this cryptocurrency's market data was updated.
-            Example: 2018-06-02T23:59:59.999Z.
-        quote (CryptocurrencyQuotesLatestQuoteMap): A map of market quotes in different currency conversions. The
-            default map included is USD.
-        is_active (int | Unset): 1 if this cryptocurrency has at least 1 active market currently being tracked by the
-            platform, otherwise 0. A value of 1 is analogous with `listing_status=active`. Example: 1.
-        is_fiat (int | Unset): 1 if this is a fiat Example: 1.
-        cmc_rank (int | None | Unset): The cryptocurrency's CoinMarketCap rank by market cap. Example: 5.
-        num_market_pairs (int | Unset): The number of active trading pairs available for this cryptocurrency across
-            supported exchanges. Example: 500.
-        circulating_supply (float | Unset): The approximate number of coins circulating for this cryptocurrency.
-            Example: 16950100.
-        total_supply (float | Unset): The approximate total amount of coins in existence right now (minus any coins that
-            have been verifiably burned). Example: 16950100.
-        market_cap_by_total_supply (float | Unset): The market cap by total supply. *This field is only returned if
-            requested through the `aux` request parameter.* Example: 158055024432.
-        max_supply (float | None | Unset): The expected maximum limit of coins ever to be available for this
-            cryptocurrency. Example: 21000000.
-        date_added (str | Unset): Timestamp (ISO 8601) of when this cryptocurrency was added to CoinMarketCap. Example:
-            2013-04-28T00:00:00.000Z.
-        tags (list[CryptocurrencyQuotesLatestCryptocurrencyObjectTagObjectV2 | str] | Unset): Tags associated with this
-            cryptocurrency. The v1 endpoint returns tag slugs as strings. The v2 endpoint returns tag objects with `slug`,
-            `name` and `category`.
-        platform (None | PlatformType0 | Unset): Metadata about the parent cryptocurrency platform this cryptocurrency
-            belongs to if it is a token, otherwise null.
-        self_reported_circulating_supply (float | None | Unset): The self reported number of coins circulating for this
-            cryptocurrency. Example: 16950100.
-        self_reported_market_cap (float | None | Unset): The self reported market cap for this cryptocurrency. Example:
-            16950100.
-        minted_market_cap (float | Unset): The minted market cap for this cryptocurrency. Example: 1802955697670.94.
-        infinite_supply (bool | Unset): Whether this cryptocurrency is known to have an infinite supply.
-        tvl_ratio (float | None | Unset): Ratio of total value locked to market cap. `null` when TVL is not available.
-    """
+        Attributes:
+            id (int): The unique CoinMarketCap ID for this cryptocurrency. Example: 1.
+            name (str): The name of this cryptocurrency. Example: Bitcoin.
+            symbol (str): The ticker symbol for this cryptocurrency. Example: BTC.
+            slug (str): The web URL friendly shorthand version of this cryptocurrency name. Example: bitcoin.
+            last_updated (str): Timestamp (ISO 8601) of the last time this cryptocurrency's market data was updated.
+                Example: 2018-06-02T23:59:59.999Z.
+            quote (CryptocurrencyQuotesLatestQuoteMap): A map of market quotes in different currency conversions. The
+                default map included is USD.
+            is_active (int | Unset): 1 if this cryptocurrency has at least 1 active market currently being tracked by the
+                platform, otherwise 0. A value of 1 is analogous with `listing_status=active`. Example: 1.
+            is_fiat (int | Unset): 1 if this is a fiat Example: 1.
+            cmc_rank (int | None | Unset): The cryptocurrency's CoinMarketCap rank by market cap. Example: 5.
+            num_market_pairs (int | Unset): The number of active trading pairs available for this cryptocurrency across
+                supported exchanges. Example: 500.
+            circulating_supply (float | Unset): The approximate number of coins circulating for this cryptocurrency.
+                Example: 16950100.
+            total_supply (float | Unset): The approximate total amount of coins in existence right now (minus any coins that
+                have been verifiably burned). Example: 16950100.
+            market_cap_by_total_supply (float | Unset): The market cap by total supply. *This field is only returned if
+                requested through the `aux` request parameter.* Example: 158055024432.
+            max_supply (float | None | Unset): The expected maximum limit of coins ever to be available for this
+                cryptocurrency. Example: 21000000.
+            date_added (str | Unset): Timestamp (ISO 8601) of when this cryptocurrency was added to CoinMarketCap. Example:
+                2013-04-28T00:00:00.000Z.
+            tags (list[CryptocurrencyQuotesLatestCryptocurrencyObjectTagObjectV2 | str] | Unset): Tags associated with this
+                cryptocurrency. The v1 endpoint returns tag slugs as strings. The v2 endpoint returns tag objects with `slug`,
+                `name` and `category`.
+            platform (None | PlatformType0 | Unset): Metadata about the parent cryptocurrency platform this cryptocurrency
+                belongs to if it is a token, otherwise null.
+            self_reported_circulating_supply (float | None | Unset): The self reported number of coins circulating for this
+                cryptocurrency. Example: 16950100.
+            self_reported_market_cap (float | None | Unset): The self reported market cap for this cryptocurrency. Example:
+                16950100.
+            minted_market_cap (float | Unset): The minted market cap for this cryptocurrency. Example: 1802955697670.94.
+            infinite_supply (bool | Unset): Whether this cryptocurrency is known to have an infinite supply.
+            tvl_ratio (float | None | Unset): Ratio of total value locked to market cap. `null` when TVL is not available.
+     """
 
     id: int
     name: str
@@ -86,12 +91,14 @@ class CryptocurrencyQuotesLatestCryptocurrencyObject:
     tvl_ratio: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> dict[str, Any]:
-        from ..models.cryptocurrency_quotes_latest_cryptocurrency_object_tag_object_v2 import (
-            CryptocurrencyQuotesLatestCryptocurrencyObjectTagObjectV2,
-        )
-        from ..models.platform_type_0 import PlatformType0
 
+
+
+
+    def to_dict(self) -> dict[str, Any]:
+        from ..models.cryptocurrency_quotes_latest_cryptocurrency_object_tag_object_v2 import CryptocurrencyQuotesLatestCryptocurrencyObjectTagObjectV2
+        from ..models.cryptocurrency_quotes_latest_quote_map import CryptocurrencyQuotesLatestQuoteMap
+        from ..models.platform_type_0 import PlatformType0
         id = self.id
 
         name = self.name
@@ -141,6 +148,8 @@ class CryptocurrencyQuotesLatestCryptocurrencyObject:
                     tags_item = tags_item_data
                 tags.append(tags_item)
 
+
+
         platform: dict[str, Any] | None | Unset
         if isinstance(self.platform, Unset):
             platform = UNSET
@@ -171,18 +180,17 @@ class CryptocurrencyQuotesLatestCryptocurrencyObject:
         else:
             tvl_ratio = self.tvl_ratio
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "id": id,
-                "name": name,
-                "symbol": symbol,
-                "slug": slug,
-                "last_updated": last_updated,
-                "quote": quote,
-            }
-        )
+        field_dict.update({
+            "id": id,
+            "name": name,
+            "symbol": symbol,
+            "slug": slug,
+            "last_updated": last_updated,
+            "quote": quote,
+        })
         if is_active is not UNSET:
             field_dict["is_active"] = is_active
         if is_fiat is not UNSET:
@@ -218,14 +226,13 @@ class CryptocurrencyQuotesLatestCryptocurrencyObject:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cryptocurrency_quotes_latest_cryptocurrency_object_tag_object_v2 import (
-            CryptocurrencyQuotesLatestCryptocurrencyObjectTagObjectV2,
-        )
+        from ..models.cryptocurrency_quotes_latest_cryptocurrency_object_tag_object_v2 import CryptocurrencyQuotesLatestCryptocurrencyObjectTagObjectV2
         from ..models.cryptocurrency_quotes_latest_quote_map import CryptocurrencyQuotesLatestQuoteMap
         from ..models.platform_type_0 import PlatformType0
-
         d = dict(src_dict)
         id = d.pop("id")
 
@@ -239,6 +246,9 @@ class CryptocurrencyQuotesLatestCryptocurrencyObject:
 
         quote = CryptocurrencyQuotesLatestQuoteMap.from_dict(d.pop("quote"))
 
+
+
+
         is_active = d.pop("is_active", UNSET)
 
         is_fiat = d.pop("is_fiat", UNSET)
@@ -251,6 +261,7 @@ class CryptocurrencyQuotesLatestCryptocurrencyObject:
             return cast(int | None | Unset, data)
 
         cmc_rank = _parse_cmc_rank(d.pop("cmc_rank", UNSET))
+
 
         num_market_pairs = d.pop("num_market_pairs", UNSET)
 
@@ -269,6 +280,7 @@ class CryptocurrencyQuotesLatestCryptocurrencyObject:
 
         max_supply = _parse_max_supply(d.pop("max_supply", UNSET))
 
+
         date_added = d.pop("date_added", UNSET)
 
         _tags = d.pop("tags", UNSET)
@@ -276,14 +288,13 @@ class CryptocurrencyQuotesLatestCryptocurrencyObject:
         if _tags is not UNSET:
             tags = []
             for tags_item_data in _tags:
-
                 def _parse_tags_item(data: object) -> CryptocurrencyQuotesLatestCryptocurrencyObjectTagObjectV2 | str:
                     try:
                         if not isinstance(data, dict):
                             raise TypeError()
-                        tags_item_tag_object_v_2 = CryptocurrencyQuotesLatestCryptocurrencyObjectTagObjectV2.from_dict(
-                            data
-                        )
+                        tags_item_tag_object_v_2 = CryptocurrencyQuotesLatestCryptocurrencyObjectTagObjectV2.from_dict(data)
+
+
 
                         return tags_item_tag_object_v_2
                     except (TypeError, ValueError, AttributeError, KeyError):
@@ -293,6 +304,7 @@ class CryptocurrencyQuotesLatestCryptocurrencyObject:
                 tags_item = _parse_tags_item(tags_item_data)
 
                 tags.append(tags_item)
+
 
         def _parse_platform(data: object) -> None | PlatformType0 | Unset:
             if data is None:
@@ -304,12 +316,15 @@ class CryptocurrencyQuotesLatestCryptocurrencyObject:
                     raise TypeError()
                 componentsschemasplatform_type_0 = PlatformType0.from_dict(data)
 
+
+
                 return componentsschemasplatform_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(None | PlatformType0 | Unset, data)
 
         platform = _parse_platform(d.pop("platform", UNSET))
+
 
         def _parse_self_reported_circulating_supply(data: object) -> float | None | Unset:
             if data is None:
@@ -318,9 +333,8 @@ class CryptocurrencyQuotesLatestCryptocurrencyObject:
                 return data
             return cast(float | None | Unset, data)
 
-        self_reported_circulating_supply = _parse_self_reported_circulating_supply(
-            d.pop("self_reported_circulating_supply", UNSET)
-        )
+        self_reported_circulating_supply = _parse_self_reported_circulating_supply(d.pop("self_reported_circulating_supply", UNSET))
+
 
         def _parse_self_reported_market_cap(data: object) -> float | None | Unset:
             if data is None:
@@ -330,6 +344,7 @@ class CryptocurrencyQuotesLatestCryptocurrencyObject:
             return cast(float | None | Unset, data)
 
         self_reported_market_cap = _parse_self_reported_market_cap(d.pop("self_reported_market_cap", UNSET))
+
 
         minted_market_cap = d.pop("minted_market_cap", UNSET)
 
@@ -343,6 +358,7 @@ class CryptocurrencyQuotesLatestCryptocurrencyObject:
             return cast(float | None | Unset, data)
 
         tvl_ratio = _parse_tvl_ratio(d.pop("tvl_ratio", UNSET))
+
 
         cryptocurrency_quotes_latest_cryptocurrency_object = cls(
             id=id,
@@ -368,6 +384,7 @@ class CryptocurrencyQuotesLatestCryptocurrencyObject:
             infinite_supply=infinite_supply,
             tvl_ratio=tvl_ratio,
         )
+
 
         cryptocurrency_quotes_latest_cryptocurrency_object.additional_properties = d
         return cryptocurrency_quotes_latest_cryptocurrency_object

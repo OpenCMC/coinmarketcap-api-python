@@ -1,50 +1,55 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.rwa_info_results_object_rwa_assets_item_asset_type import (
-    RWAInfoResultsObjectRwaAssetsItemAssetType,
-    check_rwa_info_results_object_rwa_assets_item_asset_type,
-)
 from ..types import UNSET, Unset
 
+from ..models.rwa_info_results_object_rwa_assets_item_asset_type import check_rwa_info_results_object_rwa_assets_item_asset_type
+from ..models.rwa_info_results_object_rwa_assets_item_asset_type import RWAInfoResultsObjectRwaAssetsItemAssetType
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.rwa_info_results_object_rwa_assets_item_about import RWAInfoResultsObjectRwaAssetsItemAbout
+  from ..models.rwa_info_results_object_rwa_assets_item_about import RWAInfoResultsObjectRwaAssetsItemAbout
+
+
+
 
 
 T = TypeVar("T", bound="RWAInfoResultsObjectRwaAssetsItem")
 
 
+
 @_attrs_define
 class RWAInfoResultsObjectRwaAssetsItem:
-    """
-    Attributes:
-        name (str | Unset): Asset display name. Example: Nvidia Corp.
-        symbol (str | Unset): Asset symbol / ticker. Example: NVDA.
-        slug (str | Unset): URL-friendly lowercase slug. Example: nvidia.
-        website (None | str | Unset): Company website. `null` for non-equity types (`commodity` / `currency` /
-            `government_security` / `real_estate`). Example: https://www.nvidia.com.
-        employees (int | None | Unset): Employee count. `null` for non-equity types (unknown is `null`, not `0`).
-            Example: 36000.
-        founded (None | str | Unset): Founding date (ISO 8601 date). `null` for non-equity types. Example: 1993-04-04.
-        industry (None | str | Unset): Industry classification. `null` for non-equity types. Example: Semiconductors &
-            Related Devices.
-        cik (None | str | Unset): SEC CIK number. `null` for non-equity / non-US assets. Example: 0001045810.
-        about (RWAInfoResultsObjectRwaAssetsItemAbout | Unset): About block (descriptive static metadata).
-        rwa_id (int | Unset): RWA asset ID; distinct namespace from `crypto_id`. Example: 2.
-        asset_type (RWAInfoResultsObjectRwaAssetsItemAssetType | Unset): Asset type. One of `stock`, `commodity`,
-            `currency`, `government_security`, `etf`, `real_estate`. Drives nominal-field nullability above. Example: stock.
-        rwa_rank (int | Unset): RWA market-cap rank (1 = highest). RWA-specific ranking, distinct from `cmc_rank`.
-            Example: 2.
-        has_tokens (bool | Unset): `true` if at least one token exists for this asset; `false` if there are no tokenized
-            assets. Example: True.
-        primary_exchange (None | str | Unset): Primary listing exchange (e.g. `Nasdaq`). `null` for non-equity types.
-            Example: Nasdaq.
-    """
+    """ 
+        Attributes:
+            name (str | Unset): Asset display name. Example: Nvidia Corp.
+            symbol (str | Unset): Asset symbol / ticker. Example: NVDA.
+            slug (str | Unset): URL-friendly lowercase slug. Example: nvidia.
+            website (None | str | Unset): Company website. `null` for non-equity types (`commodity` / `currency` /
+                `government_security` / `real_estate`). Example: https://www.nvidia.com.
+            employees (int | None | Unset): Employee count. `null` for non-equity types (unknown is `null`, not `0`).
+                Example: 36000.
+            founded (None | str | Unset): Founding date (ISO 8601 date). `null` for non-equity types. Example: 1993-04-04.
+            industry (None | str | Unset): Industry classification. `null` for non-equity types. Example: Semiconductors &
+                Related Devices.
+            cik (None | str | Unset): SEC CIK number. `null` for non-equity / non-US assets. Example: 0001045810.
+            about (RWAInfoResultsObjectRwaAssetsItemAbout | Unset): About block (descriptive static metadata).
+            rwa_id (int | Unset): RWA asset ID; distinct namespace from `crypto_id`. Example: 2.
+            asset_type (RWAInfoResultsObjectRwaAssetsItemAssetType | Unset): Asset type. One of `stock`, `commodity`,
+                `currency`, `government_security`, `etf`, `real_estate`. Drives nominal-field nullability above. Example: stock.
+            rwa_rank (int | Unset): RWA market-cap rank (1 = highest). RWA-specific ranking, distinct from `cmc_rank`.
+                Example: 2.
+            has_tokens (bool | Unset): `true` if at least one token exists for this asset; `false` if there are no tokenized
+                assets. Example: True.
+            primary_exchange (None | str | Unset): Primary listing exchange (e.g. `Nasdaq`). `null` for non-equity types.
+                Example: Nasdaq.
+     """
 
     name: str | Unset = UNSET
     symbol: str | Unset = UNSET
@@ -62,7 +67,12 @@ class RWAInfoResultsObjectRwaAssetsItem:
     primary_exchange: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.rwa_info_results_object_rwa_assets_item_about import RWAInfoResultsObjectRwaAssetsItemAbout
         name = self.name
 
         symbol = self.symbol
@@ -109,6 +119,7 @@ class RWAInfoResultsObjectRwaAssetsItem:
         if not isinstance(self.asset_type, Unset):
             asset_type = self.asset_type
 
+
         rwa_rank = self.rwa_rank
 
         has_tokens = self.has_tokens
@@ -119,9 +130,11 @@ class RWAInfoResultsObjectRwaAssetsItem:
         else:
             primary_exchange = self.primary_exchange
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if name is not UNSET:
             field_dict["name"] = name
         if symbol is not UNSET:
@@ -153,10 +166,11 @@ class RWAInfoResultsObjectRwaAssetsItem:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.rwa_info_results_object_rwa_assets_item_about import RWAInfoResultsObjectRwaAssetsItemAbout
-
         d = dict(src_dict)
         name = d.pop("name", UNSET)
 
@@ -173,6 +187,7 @@ class RWAInfoResultsObjectRwaAssetsItem:
 
         website = _parse_website(d.pop("website", UNSET))
 
+
         def _parse_employees(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -181,6 +196,7 @@ class RWAInfoResultsObjectRwaAssetsItem:
             return cast(int | None | Unset, data)
 
         employees = _parse_employees(d.pop("employees", UNSET))
+
 
         def _parse_founded(data: object) -> None | str | Unset:
             if data is None:
@@ -191,6 +207,7 @@ class RWAInfoResultsObjectRwaAssetsItem:
 
         founded = _parse_founded(d.pop("founded", UNSET))
 
+
         def _parse_industry(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -199,6 +216,7 @@ class RWAInfoResultsObjectRwaAssetsItem:
             return cast(None | str | Unset, data)
 
         industry = _parse_industry(d.pop("industry", UNSET))
+
 
         def _parse_cik(data: object) -> None | str | Unset:
             if data is None:
@@ -209,21 +227,28 @@ class RWAInfoResultsObjectRwaAssetsItem:
 
         cik = _parse_cik(d.pop("cik", UNSET))
 
+
         _about = d.pop("about", UNSET)
         about: RWAInfoResultsObjectRwaAssetsItemAbout | Unset
-        if isinstance(_about, Unset):
+        if isinstance(_about,  Unset):
             about = UNSET
         else:
             about = RWAInfoResultsObjectRwaAssetsItemAbout.from_dict(_about)
+
+
+
 
         rwa_id = d.pop("rwa_id", UNSET)
 
         _asset_type = d.pop("asset_type", UNSET)
         asset_type: RWAInfoResultsObjectRwaAssetsItemAssetType | Unset
-        if isinstance(_asset_type, Unset):
+        if isinstance(_asset_type,  Unset):
             asset_type = UNSET
         else:
             asset_type = check_rwa_info_results_object_rwa_assets_item_asset_type(_asset_type)
+
+
+
 
         rwa_rank = d.pop("rwa_rank", UNSET)
 
@@ -237,6 +262,7 @@ class RWAInfoResultsObjectRwaAssetsItem:
             return cast(None | str | Unset, data)
 
         primary_exchange = _parse_primary_exchange(d.pop("primary_exchange", UNSET))
+
 
         rwa_info_results_object_rwa_assets_item = cls(
             name=name,
@@ -254,6 +280,7 @@ class RWAInfoResultsObjectRwaAssetsItem:
             has_tokens=has_tokens,
             primary_exchange=primary_exchange,
         )
+
 
         rwa_info_results_object_rwa_assets_item.additional_properties = d
         return rwa_info_results_object_rwa_assets_item

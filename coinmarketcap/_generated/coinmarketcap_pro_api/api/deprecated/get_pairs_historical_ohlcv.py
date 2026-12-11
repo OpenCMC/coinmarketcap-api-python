@@ -1,12 +1,17 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.v4dex_pairs_ohlcv_historical_response_model import V4DEXPairsOhlcvHistoricalResponseModel
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
@@ -14,16 +19,20 @@ def _get_kwargs(
     contract_address: str | Unset = UNSET,
     network_id: str | Unset = UNSET,
     network_slug: str | Unset = UNSET,
-    time_period: str | Unset = "daily",
+    time_period: str | Unset = 'daily',
     time_start: str | Unset = UNSET,
     time_end: str | Unset = UNSET,
-    count: str | Unset = "10",
-    interval: str | Unset = "daily",
+    count: str | Unset = '10',
+    interval: str | Unset = 'daily',
     aux: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
     skip_invalid: str | Unset = UNSET,
     reverse_order: str | Unset = UNSET,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -51,7 +60,9 @@ def _get_kwargs(
 
     params["reverse_order"] = reverse_order
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -59,14 +70,16 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> V4DEXPairsOhlcvHistoricalResponseModel | None:
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> V4DEXPairsOhlcvHistoricalResponseModel | None:
     if response.status_code == 200:
         response_200 = V4DEXPairsOhlcvHistoricalResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
@@ -76,9 +89,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[V4DEXPairsOhlcvHistoricalResponseModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[V4DEXPairsOhlcvHistoricalResponseModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -93,17 +104,18 @@ def sync_detailed(
     contract_address: str | Unset = UNSET,
     network_id: str | Unset = UNSET,
     network_slug: str | Unset = UNSET,
-    time_period: str | Unset = "daily",
+    time_period: str | Unset = 'daily',
     time_start: str | Unset = UNSET,
     time_end: str | Unset = UNSET,
-    count: str | Unset = "10",
-    interval: str | Unset = "daily",
+    count: str | Unset = '10',
+    interval: str | Unset = 'daily',
     aux: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
     skip_invalid: str | Unset = UNSET,
     reverse_order: str | Unset = UNSET,
+
 ) -> Response[V4DEXPairsOhlcvHistoricalResponseModel]:
-    """OHLCV Historical
+    """ OHLCV Historical
 
      Returns historical OHLCV (Open, High, Low, Close, Volume) data along with market cap for any spot
     pairs using time interval parameters.
@@ -128,21 +140,23 @@ def sync_detailed(
 
     Returns:
         Response[V4DEXPairsOhlcvHistoricalResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         contract_address=contract_address,
-        network_id=network_id,
-        network_slug=network_slug,
-        time_period=time_period,
-        time_start=time_start,
-        time_end=time_end,
-        count=count,
-        interval=interval,
-        aux=aux,
-        convert_id=convert_id,
-        skip_invalid=skip_invalid,
-        reverse_order=reverse_order,
+network_id=network_id,
+network_slug=network_slug,
+time_period=time_period,
+time_start=time_start,
+time_end=time_end,
+count=count,
+interval=interval,
+aux=aux,
+convert_id=convert_id,
+skip_invalid=skip_invalid,
+reverse_order=reverse_order,
+
     )
 
     response = client.get_httpx_client().request(
@@ -151,24 +165,24 @@ def sync_detailed(
 
     return _build_response(client=client, response=response)
 
-
 def sync(
     *,
     client: AuthenticatedClient | Client,
     contract_address: str | Unset = UNSET,
     network_id: str | Unset = UNSET,
     network_slug: str | Unset = UNSET,
-    time_period: str | Unset = "daily",
+    time_period: str | Unset = 'daily',
     time_start: str | Unset = UNSET,
     time_end: str | Unset = UNSET,
-    count: str | Unset = "10",
-    interval: str | Unset = "daily",
+    count: str | Unset = '10',
+    interval: str | Unset = 'daily',
     aux: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
     skip_invalid: str | Unset = UNSET,
     reverse_order: str | Unset = UNSET,
+
 ) -> V4DEXPairsOhlcvHistoricalResponseModel | None:
-    """OHLCV Historical
+    """ OHLCV Historical
 
      Returns historical OHLCV (Open, High, Low, Close, Volume) data along with market cap for any spot
     pairs using time interval parameters.
@@ -193,24 +207,25 @@ def sync(
 
     Returns:
         V4DEXPairsOhlcvHistoricalResponseModel
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        contract_address=contract_address,
-        network_id=network_id,
-        network_slug=network_slug,
-        time_period=time_period,
-        time_start=time_start,
-        time_end=time_end,
-        count=count,
-        interval=interval,
-        aux=aux,
-        convert_id=convert_id,
-        skip_invalid=skip_invalid,
-        reverse_order=reverse_order,
-    ).parsed
+contract_address=contract_address,
+network_id=network_id,
+network_slug=network_slug,
+time_period=time_period,
+time_start=time_start,
+time_end=time_end,
+count=count,
+interval=interval,
+aux=aux,
+convert_id=convert_id,
+skip_invalid=skip_invalid,
+reverse_order=reverse_order,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
@@ -218,17 +233,18 @@ async def asyncio_detailed(
     contract_address: str | Unset = UNSET,
     network_id: str | Unset = UNSET,
     network_slug: str | Unset = UNSET,
-    time_period: str | Unset = "daily",
+    time_period: str | Unset = 'daily',
     time_start: str | Unset = UNSET,
     time_end: str | Unset = UNSET,
-    count: str | Unset = "10",
-    interval: str | Unset = "daily",
+    count: str | Unset = '10',
+    interval: str | Unset = 'daily',
     aux: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
     skip_invalid: str | Unset = UNSET,
     reverse_order: str | Unset = UNSET,
+
 ) -> Response[V4DEXPairsOhlcvHistoricalResponseModel]:
-    """OHLCV Historical
+    """ OHLCV Historical
 
      Returns historical OHLCV (Open, High, Low, Close, Volume) data along with market cap for any spot
     pairs using time interval parameters.
@@ -253,27 +269,30 @@ async def asyncio_detailed(
 
     Returns:
         Response[V4DEXPairsOhlcvHistoricalResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         contract_address=contract_address,
-        network_id=network_id,
-        network_slug=network_slug,
-        time_period=time_period,
-        time_start=time_start,
-        time_end=time_end,
-        count=count,
-        interval=interval,
-        aux=aux,
-        convert_id=convert_id,
-        skip_invalid=skip_invalid,
-        reverse_order=reverse_order,
+network_id=network_id,
+network_slug=network_slug,
+time_period=time_period,
+time_start=time_start,
+time_end=time_end,
+count=count,
+interval=interval,
+aux=aux,
+convert_id=convert_id,
+skip_invalid=skip_invalid,
+reverse_order=reverse_order,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
@@ -281,17 +300,18 @@ async def asyncio(
     contract_address: str | Unset = UNSET,
     network_id: str | Unset = UNSET,
     network_slug: str | Unset = UNSET,
-    time_period: str | Unset = "daily",
+    time_period: str | Unset = 'daily',
     time_start: str | Unset = UNSET,
     time_end: str | Unset = UNSET,
-    count: str | Unset = "10",
-    interval: str | Unset = "daily",
+    count: str | Unset = '10',
+    interval: str | Unset = 'daily',
     aux: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
     skip_invalid: str | Unset = UNSET,
     reverse_order: str | Unset = UNSET,
+
 ) -> V4DEXPairsOhlcvHistoricalResponseModel | None:
-    """OHLCV Historical
+    """ OHLCV Historical
 
      Returns historical OHLCV (Open, High, Low, Close, Volume) data along with market cap for any spot
     pairs using time interval parameters.
@@ -316,22 +336,22 @@ async def asyncio(
 
     Returns:
         V4DEXPairsOhlcvHistoricalResponseModel
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            contract_address=contract_address,
-            network_id=network_id,
-            network_slug=network_slug,
-            time_period=time_period,
-            time_start=time_start,
-            time_end=time_end,
-            count=count,
-            interval=interval,
-            aux=aux,
-            convert_id=convert_id,
-            skip_invalid=skip_invalid,
-            reverse_order=reverse_order,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+contract_address=contract_address,
+network_id=network_id,
+network_slug=network_slug,
+time_period=time_period,
+time_start=time_start,
+time_end=time_end,
+count=count,
+interval=interval,
+aux=aux,
+convert_id=convert_id,
+skip_invalid=skip_invalid,
+reverse_order=reverse_order,
+
+    )).parsed

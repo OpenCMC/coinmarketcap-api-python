@@ -1,12 +1,17 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.v1dex_token_liquidity_query_response_model import V1DEXTokenLiquidityQueryResponseModel
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
@@ -17,7 +22,11 @@ def _get_kwargs(
     limit: int | Unset = UNSET,
     to: int | Unset = UNSET,
     need_latest: bool | Unset = UNSET,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -33,7 +42,9 @@ def _get_kwargs(
 
     params["needLatest"] = need_latest
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -41,14 +52,16 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> V1DEXTokenLiquidityQueryResponseModel | None:
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> V1DEXTokenLiquidityQueryResponseModel | None:
     if response.status_code == 200:
         response_200 = V1DEXTokenLiquidityQueryResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
@@ -58,9 +71,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[V1DEXTokenLiquidityQueryResponseModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[V1DEXTokenLiquidityQueryResponseModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -78,8 +89,9 @@ def sync_detailed(
     limit: int | Unset = UNSET,
     to: int | Unset = UNSET,
     need_latest: bool | Unset = UNSET,
+
 ) -> Response[V1DEXTokenLiquidityQueryResponseModel]:
-    r"""Query token liquidity
+    r""" Query token liquidity
 
      Get liquidity information for a specific token
 
@@ -112,15 +124,17 @@ def sync_detailed(
 
     Returns:
         Response[V1DEXTokenLiquidityQueryResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         platform=platform,
-        address=address,
-        interval=interval,
-        limit=limit,
-        to=to,
-        need_latest=need_latest,
+address=address,
+interval=interval,
+limit=limit,
+to=to,
+need_latest=need_latest,
+
     )
 
     response = client.get_httpx_client().request(
@@ -128,7 +142,6 @@ def sync_detailed(
     )
 
     return _build_response(client=client, response=response)
-
 
 def sync(
     *,
@@ -139,8 +152,9 @@ def sync(
     limit: int | Unset = UNSET,
     to: int | Unset = UNSET,
     need_latest: bool | Unset = UNSET,
+
 ) -> V1DEXTokenLiquidityQueryResponseModel | None:
-    r"""Query token liquidity
+    r""" Query token liquidity
 
      Get liquidity information for a specific token
 
@@ -173,18 +187,19 @@ def sync(
 
     Returns:
         V1DEXTokenLiquidityQueryResponseModel
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        platform=platform,
-        address=address,
-        interval=interval,
-        limit=limit,
-        to=to,
-        need_latest=need_latest,
-    ).parsed
+platform=platform,
+address=address,
+interval=interval,
+limit=limit,
+to=to,
+need_latest=need_latest,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
@@ -195,8 +210,9 @@ async def asyncio_detailed(
     limit: int | Unset = UNSET,
     to: int | Unset = UNSET,
     need_latest: bool | Unset = UNSET,
+
 ) -> Response[V1DEXTokenLiquidityQueryResponseModel]:
-    r"""Query token liquidity
+    r""" Query token liquidity
 
      Get liquidity information for a specific token
 
@@ -229,21 +245,24 @@ async def asyncio_detailed(
 
     Returns:
         Response[V1DEXTokenLiquidityQueryResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         platform=platform,
-        address=address,
-        interval=interval,
-        limit=limit,
-        to=to,
-        need_latest=need_latest,
+address=address,
+interval=interval,
+limit=limit,
+to=to,
+need_latest=need_latest,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
@@ -254,8 +273,9 @@ async def asyncio(
     limit: int | Unset = UNSET,
     to: int | Unset = UNSET,
     need_latest: bool | Unset = UNSET,
+
 ) -> V1DEXTokenLiquidityQueryResponseModel | None:
-    r"""Query token liquidity
+    r""" Query token liquidity
 
      Get liquidity information for a specific token
 
@@ -288,16 +308,16 @@ async def asyncio(
 
     Returns:
         V1DEXTokenLiquidityQueryResponseModel
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            platform=platform,
-            address=address,
-            interval=interval,
-            limit=limit,
-            to=to,
-            need_latest=need_latest,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+platform=platform,
+address=address,
+interval=interval,
+limit=limit,
+to=to,
+need_latest=need_latest,
+
+    )).parsed

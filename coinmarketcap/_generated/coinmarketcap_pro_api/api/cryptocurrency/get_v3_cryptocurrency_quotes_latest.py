@@ -1,12 +1,17 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.v3_cryptocurrency_quotes_latest_response_model import V3CryptocurrencyQuotesLatestResponseModel
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
@@ -18,7 +23,11 @@ def _get_kwargs(
     convert_id: str | Unset = UNSET,
     aux: str | Unset = UNSET,
     skip_invalid: str | Unset = UNSET,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -36,7 +45,9 @@ def _get_kwargs(
 
     params["skip_invalid"] = skip_invalid
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -44,14 +55,16 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> V3CryptocurrencyQuotesLatestResponseModel | None:
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> V3CryptocurrencyQuotesLatestResponseModel | None:
     if response.status_code == 200:
         response_200 = V3CryptocurrencyQuotesLatestResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
@@ -61,9 +74,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[V3CryptocurrencyQuotesLatestResponseModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[V3CryptocurrencyQuotesLatestResponseModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -82,8 +93,9 @@ def sync_detailed(
     convert_id: str | Unset = UNSET,
     aux: str | Unset = UNSET,
     skip_invalid: str | Unset = UNSET,
+
 ) -> Response[V3CryptocurrencyQuotesLatestResponseModel]:
-    r"""Quotes Latest
+    r""" Quotes Latest
 
      Returns the latest market quote for 1 or more cryptocurrencies. Use the \"convert\" option to return
     market values in multiple fiat and cryptocurrency conversions in the same call.
@@ -107,7 +119,8 @@ def sync_detailed(
     API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
     list, rate limits, and examples.</Callout>
 
-    **Cache / Update frequency:** Every 15 to 25 seconds.
+    **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to
+    500), and every 15 seconds for the others.
     **Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit
     per \`convert\` option beyond the first.
     **CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like
@@ -132,16 +145,18 @@ def sync_detailed(
 
     Returns:
         Response[V3CryptocurrencyQuotesLatestResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         id=id,
-        slug=slug,
-        symbol=symbol,
-        convert=convert,
-        convert_id=convert_id,
-        aux=aux,
-        skip_invalid=skip_invalid,
+slug=slug,
+symbol=symbol,
+convert=convert,
+convert_id=convert_id,
+aux=aux,
+skip_invalid=skip_invalid,
+
     )
 
     response = client.get_httpx_client().request(
@@ -149,7 +164,6 @@ def sync_detailed(
     )
 
     return _build_response(client=client, response=response)
-
 
 def sync(
     *,
@@ -161,8 +175,9 @@ def sync(
     convert_id: str | Unset = UNSET,
     aux: str | Unset = UNSET,
     skip_invalid: str | Unset = UNSET,
+
 ) -> V3CryptocurrencyQuotesLatestResponseModel | None:
-    r"""Quotes Latest
+    r""" Quotes Latest
 
      Returns the latest market quote for 1 or more cryptocurrencies. Use the \"convert\" option to return
     market values in multiple fiat and cryptocurrency conversions in the same call.
@@ -186,7 +201,8 @@ def sync(
     API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
     list, rate limits, and examples.</Callout>
 
-    **Cache / Update frequency:** Every 15 to 25 seconds.
+    **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to
+    500), and every 15 seconds for the others.
     **Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit
     per \`convert\` option beyond the first.
     **CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like
@@ -211,19 +227,20 @@ def sync(
 
     Returns:
         V3CryptocurrencyQuotesLatestResponseModel
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        id=id,
-        slug=slug,
-        symbol=symbol,
-        convert=convert,
-        convert_id=convert_id,
-        aux=aux,
-        skip_invalid=skip_invalid,
-    ).parsed
+id=id,
+slug=slug,
+symbol=symbol,
+convert=convert,
+convert_id=convert_id,
+aux=aux,
+skip_invalid=skip_invalid,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
@@ -235,8 +252,9 @@ async def asyncio_detailed(
     convert_id: str | Unset = UNSET,
     aux: str | Unset = UNSET,
     skip_invalid: str | Unset = UNSET,
+
 ) -> Response[V3CryptocurrencyQuotesLatestResponseModel]:
-    r"""Quotes Latest
+    r""" Quotes Latest
 
      Returns the latest market quote for 1 or more cryptocurrencies. Use the \"convert\" option to return
     market values in multiple fiat and cryptocurrency conversions in the same call.
@@ -260,7 +278,8 @@ async def asyncio_detailed(
     API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
     list, rate limits, and examples.</Callout>
 
-    **Cache / Update frequency:** Every 15 to 25 seconds.
+    **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to
+    500), and every 15 seconds for the others.
     **Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit
     per \`convert\` option beyond the first.
     **CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like
@@ -285,22 +304,25 @@ async def asyncio_detailed(
 
     Returns:
         Response[V3CryptocurrencyQuotesLatestResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         id=id,
-        slug=slug,
-        symbol=symbol,
-        convert=convert,
-        convert_id=convert_id,
-        aux=aux,
-        skip_invalid=skip_invalid,
+slug=slug,
+symbol=symbol,
+convert=convert,
+convert_id=convert_id,
+aux=aux,
+skip_invalid=skip_invalid,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
@@ -312,8 +334,9 @@ async def asyncio(
     convert_id: str | Unset = UNSET,
     aux: str | Unset = UNSET,
     skip_invalid: str | Unset = UNSET,
+
 ) -> V3CryptocurrencyQuotesLatestResponseModel | None:
-    r"""Quotes Latest
+    r""" Quotes Latest
 
      Returns the latest market quote for 1 or more cryptocurrencies. Use the \"convert\" option to return
     market values in multiple fiat and cryptocurrency conversions in the same call.
@@ -337,7 +360,8 @@ async def asyncio(
     API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
     list, rate limits, and examples.</Callout>
 
-    **Cache / Update frequency:** Every 15 to 25 seconds.
+    **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to
+    500), and every 15 seconds for the others.
     **Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up) and 1 call credit
     per \`convert\` option beyond the first.
     **CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like
@@ -362,17 +386,17 @@ async def asyncio(
 
     Returns:
         V3CryptocurrencyQuotesLatestResponseModel
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            id=id,
-            slug=slug,
-            symbol=symbol,
-            convert=convert,
-            convert_id=convert_id,
-            aux=aux,
-            skip_invalid=skip_invalid,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+id=id,
+slug=slug,
+symbol=symbol,
+convert=convert,
+convert_id=convert_id,
+aux=aux,
+skip_invalid=skip_invalid,
+
+    )).parsed

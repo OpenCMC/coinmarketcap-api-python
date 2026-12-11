@@ -1,52 +1,60 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="MemeCoinFilterDTO")
+
 
 
 @_attrs_define
 class MemeCoinFilterDTO:
-    """Filter criteria for meme coins
+    """ Filter criteria for meme coins
 
-    Attributes:
-        top_holders_less_than (bool | Unset): Whether top holders collectively hold less than a certain threshold
-        dev_sold_all (bool | Unset): Whether the developer has sold all of their tokens
-        dev_still_holding (bool | Unset): dev still holding
-        social (bool | Unset): Whether the token has social media presence
-        min_age (int | Unset): Minimum token age in minutes (≥0)
-        max_age (int | Unset): Maximum token age in minutes (≥0)
-        min_market_cap (float | Unset): Minimum market cap in USD (≥0)
-        max_market_cap (float | Unset): Maximum market cap in USD (≥0)
-        min_liquidity (float | Unset): Minimum liquidity value in USD (≥0)
-        max_liquidity (float | Unset): Maximum liquidity value in USD (≥0)
-        min_bonding_curve (float | Unset): Minimum bonding curve value (≥0)
-        max_bonding_curve (float | Unset): Maximum bonding curve value (≥0)
-        min_dev_holding (float | Unset): Minimum DEX holding amount (≥0)
-        max_dev_holding (float | Unset): Maximum DEX holding amount (≥0)
-        min_holders (int | Unset): Minimum number of token holders (≥0)
-        max_holders (int | Unset): Maximum number of token holders (≥0)
-        min_volume (float | Unset): Minimum trading volume (≥0)
-        max_volume (float | Unset): Maximum trading volume (≥0)
-        min_txns (int | Unset): Minimum 24h transaction count (≥0)
-        max_txns (int | Unset): Maximum 24h transaction count (≥0)
-        min_buys (int | Unset): Minimum 24h buy transaction count (≥0)
-        max_buys (int | Unset): Maximum 24h buy transaction count (≥0)
-        min_sells (int | Unset): Minimum 24h sell transaction count (≥0)
-        max_sells (int | Unset): Maximum 24h sell transaction count (≥0)
-        min_top_10_holding (float | Unset): Minimum Top10Holding (≥0)
-        max_top_10_holding (float | Unset): Maximum Top10Holding (≥0)
-        min_snipers (float | Unset): Minimum Snipers (≥0)
-        max_snipers (float | Unset): Maximum Snipers (≥0)
-        min_insiders (float | Unset): Minimum Insiders (≥0)
-        max_insiders (float | Unset): Maximum Insiders (≥0)
-    """
+        Attributes:
+            top_holders_less_than (bool | Unset): Whether top holders collectively hold less than a certain threshold
+            dev_sold_all (bool | Unset): Whether the developer has sold all of their tokens
+            dev_still_holding (bool | Unset): dev still holding
+            social (bool | Unset): Whether the token has social media presence
+            min_age (int | Unset): Minimum token age in minutes (≥0)
+            max_age (int | Unset): Maximum token age in minutes (≥0)
+            min_market_cap (float | Unset): Minimum market cap in USD (≥0)
+            max_market_cap (float | Unset): Maximum market cap in USD (≥0)
+            min_liquidity (float | Unset): Minimum liquidity value in USD (≥0)
+            max_liquidity (float | Unset): Maximum liquidity value in USD (≥0)
+            min_bonding_curve (float | Unset): Minimum bonding curve value (≥0)
+            max_bonding_curve (float | Unset): Maximum bonding curve value (≥0)
+            min_dev_holding (float | Unset): Minimum DEX holding amount (≥0)
+            max_dev_holding (float | Unset): Maximum DEX holding amount (≥0)
+            min_holders (int | Unset): Minimum number of token holders (≥0)
+            max_holders (int | Unset): Maximum number of token holders (≥0)
+            min_volume (float | Unset): Minimum trading volume (≥0)
+            max_volume (float | Unset): Maximum trading volume (≥0)
+            min_txns (int | Unset): Minimum 24h transaction count (≥0)
+            max_txns (int | Unset): Maximum 24h transaction count (≥0)
+            min_buys (int | Unset): Minimum 24h buy transaction count (≥0)
+            max_buys (int | Unset): Maximum 24h buy transaction count (≥0)
+            min_sells (int | Unset): Minimum 24h sell transaction count (≥0)
+            max_sells (int | Unset): Maximum 24h sell transaction count (≥0)
+            min_top_10_holding (float | Unset): Minimum Top10Holding (≥0)
+            max_top_10_holding (float | Unset): Maximum Top10Holding (≥0)
+            min_snipers (float | Unset): Minimum Snipers (≥0)
+            max_snipers (float | Unset): Maximum Snipers (≥0)
+            min_insiders (float | Unset): Minimum Insiders (≥0)
+            max_insiders (float | Unset): Maximum Insiders (≥0)
+     """
 
     top_holders_less_than: bool | Unset = UNSET
     dev_sold_all: bool | Unset = UNSET
@@ -79,6 +87,10 @@ class MemeCoinFilterDTO:
     min_insiders: float | Unset = UNSET
     max_insiders: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         top_holders_less_than = self.top_holders_less_than
@@ -141,9 +153,11 @@ class MemeCoinFilterDTO:
 
         max_insiders = self.max_insiders
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if top_holders_less_than is not UNSET:
             field_dict["topHoldersLessThan"] = top_holders_less_than
         if dev_sold_all is not UNSET:
@@ -206,6 +220,8 @@ class MemeCoinFilterDTO:
             field_dict["maxInsiders"] = max_insiders
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -302,6 +318,7 @@ class MemeCoinFilterDTO:
             min_insiders=min_insiders,
             max_insiders=max_insiders,
         )
+
 
         meme_coin_filter_dto.additional_properties = d
         return meme_coin_filter_dto

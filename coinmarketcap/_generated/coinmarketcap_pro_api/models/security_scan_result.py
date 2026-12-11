@@ -1,24 +1,31 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.security_scan_3_rd_result import SecurityScan3RdResult
-    from ..models.security_scan_aggregated_result import SecurityScanAggregatedResult
+  from ..models.security_scan_3_rd_result import SecurityScan3RdResult
+  from ..models.security_scan_aggregated_result import SecurityScanAggregatedResult
+
+
+
 
 
 T = TypeVar("T", bound="SecurityScanResult")
 
 
+
 @_attrs_define
 class SecurityScanResult:
-    """Security scan by Go+.
+    """ Security scan by Go+.
 
 
     All infomation and data relating to contract detection are based on public third party information. CoinMarketCap
@@ -33,13 +40,19 @@ class SecurityScanResult:
         Attributes:
             third_party (SecurityScan3RdResult | Unset):
             aggregated (SecurityScanAggregatedResult | Unset):
-    """
+     """
 
     third_party: SecurityScan3RdResult | Unset = UNSET
     aggregated: SecurityScanAggregatedResult | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.security_scan_3_rd_result import SecurityScan3RdResult
+        from ..models.security_scan_aggregated_result import SecurityScanAggregatedResult
         third_party: dict[str, Any] | Unset = UNSET
         if not isinstance(self.third_party, Unset):
             third_party = self.third_party.to_dict()
@@ -48,9 +61,11 @@ class SecurityScanResult:
         if not isinstance(self.aggregated, Unset):
             aggregated = self.aggregated.to_dict()
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if third_party is not UNSET:
             field_dict["third_party"] = third_party
         if aggregated is not UNSET:
@@ -58,30 +73,38 @@ class SecurityScanResult:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.security_scan_3_rd_result import SecurityScan3RdResult
         from ..models.security_scan_aggregated_result import SecurityScanAggregatedResult
-
         d = dict(src_dict)
         _third_party = d.pop("third_party", UNSET)
         third_party: SecurityScan3RdResult | Unset
-        if isinstance(_third_party, Unset):
+        if isinstance(_third_party,  Unset):
             third_party = UNSET
         else:
             third_party = SecurityScan3RdResult.from_dict(_third_party)
 
+
+
+
         _aggregated = d.pop("aggregated", UNSET)
         aggregated: SecurityScanAggregatedResult | Unset
-        if isinstance(_aggregated, Unset):
+        if isinstance(_aggregated,  Unset):
             aggregated = UNSET
         else:
             aggregated = SecurityScanAggregatedResult.from_dict(_aggregated)
+
+
+
 
         security_scan_result = cls(
             third_party=third_party,
             aggregated=aggregated,
         )
+
 
         security_scan_result.additional_properties = d
         return security_scan_result

@@ -1,58 +1,66 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="MemeCoinResultDTO")
+
 
 
 @_attrs_define
 class MemeCoinResultDTO:
-    """List of meme coins that have graduated
+    """ List of meme coins that have graduated
 
-    Attributes:
-        plt (int | Unset): Token platform ID
-        cid (str | Unset): chain platform id
-        pr (int | Unset): Platform crypto id
-        pn (str | Unset): Platform name
-        it (str | Unset): Item link
-        addr (str | Unset): Token address
-        n (str | Unset): Name of the token
-        sym (str | Unset): Symbol of the token
-        lg (str | Unset): URL to the token's logo image
-        tw (str | Unset): Twitter URL
-        web (str | Unset): Official website URL
-        tg (str | Unset): Telegram URL
-        pt (int | Unset): Token protocol type: 1001=Pump.fun, 1002=Moonshot, 2001=Four.meme
-        pub_at (int | Unset): Timestamp when the token was published, in milliseconds since epoch
-        dec (int | Unset): Number of decimals
-        tp (str | Unset): Total supply of the token
-        bc (float | Unset): Bonding curve progress percentage (0~1)
-        mcap (float | Unset): Market capitalization in USD
-        liq (float | Unset): Liquidity value in USD
-        vu (float | Unset): Trading volume in USD over the last 24 hours
-        np (float | Unset): Native price of the token (in native currency, e.g., SOL)
-        p (float | Unset): Price of the token in USD
-        txs (int | Unset): Total number of transactions associated with this token
-        nb (int | Unset): Number of buy transactions in the last 24 hours
-        ns (int | Unset): Number of sell transactions in the last 24 hours
-        htp (float | Unset): Percentage of tokens held by top 10 wallets
-        hdp (float | Unset): Percentage of tokens held by developer wallets
-        hsp (float | Unset): Percentage of tokens held by sniper wallets
-        hip (float | Unset): Percentage of tokens held by insider wallets
-        dsp (float | Unset): Percentage of tokens sold by DEX developers
-        dmc (int | Unset): Number of times the token has migrated from a DEX
-        ms (int | Unset): Migration status
-        mt (int | Unset): Timestamp when the token was migrated, in milliseconds since epoch
-        md (str | Unset): Name of the DEX where the token was migrated to
-        h (int | Unset): Total number of unique token holders
-        ecs (int | Unset): Binance exclusive code, 1 - exclusive
-    """
+        Attributes:
+            plt (int | Unset): Token platform ID
+            cid (str | Unset): chain platform id
+            pr (int | Unset): Platform crypto id
+            pn (str | Unset): Platform name
+            it (str | Unset): Item link
+            addr (str | Unset): Token address
+            n (str | Unset): Name of the token
+            sym (str | Unset): Symbol of the token
+            lg (str | Unset): URL to the token's logo image
+            tw (str | Unset): Twitter URL
+            web (str | Unset): Official website URL
+            tg (str | Unset): Telegram URL
+            pt (int | Unset): Token protocol type: 1001=Pump.fun, 1002=Moonshot, 2001=Four.meme
+            pub_at (int | Unset): Timestamp when the token was published, in milliseconds since epoch
+            dec (int | Unset): Number of decimals
+            tp (str | Unset): Total supply of the token
+            bc (float | Unset): Bonding curve progress percentage (0~1)
+            mcap (float | Unset): Market capitalization in USD
+            liq (float | Unset): Liquidity value in USD
+            vu (float | Unset): Trading volume in USD over the last 24 hours
+            np (float | Unset): Native price of the token (in native currency, e.g., SOL)
+            p (float | Unset): Price of the token in USD
+            txs (int | Unset): Total number of transactions associated with this token
+            nb (int | Unset): Number of buy transactions in the last 24 hours
+            ns (int | Unset): Number of sell transactions in the last 24 hours
+            htp (float | Unset): Percentage of tokens held by top 10 wallets
+            hdp (float | Unset): Percentage of tokens held by developer wallets
+            hsp (float | Unset): Percentage of tokens held by sniper wallets
+            hip (float | Unset): Percentage of tokens held by insider wallets
+            dsp (float | Unset): Percentage of tokens sold by DEX developers
+            dmc (int | Unset): Number of times the token has migrated from a DEX
+            ms (int | Unset): Migration status
+            mt (int | Unset): Timestamp when the token was migrated, in milliseconds since epoch
+            md (str | Unset): Name of the DEX where the token was migrated to
+            h (int | Unset): Total number of unique token holders
+            ecs (int | Unset): Binance exclusive code, 1 - exclusive
+     """
 
     plt: int | Unset = UNSET
     cid: str | Unset = UNSET
@@ -91,6 +99,10 @@ class MemeCoinResultDTO:
     h: int | Unset = UNSET
     ecs: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         plt = self.plt
@@ -165,9 +177,11 @@ class MemeCoinResultDTO:
 
         ecs = self.ecs
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if plt is not UNSET:
             field_dict["plt"] = plt
         if cid is not UNSET:
@@ -242,6 +256,8 @@ class MemeCoinResultDTO:
             field_dict["ecs"] = ecs
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -356,6 +372,7 @@ class MemeCoinResultDTO:
             h=h,
             ecs=ecs,
         )
+
 
         meme_coin_result_dto.additional_properties = d
         return meme_coin_result_dto

@@ -1,46 +1,55 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
+
+
+
+
+
 T = TypeVar("T", bound="Quote")
+
 
 
 @_attrs_define
 class Quote:
-    """
-    Attributes:
-        id (int | Unset): Currency ID
-        symbol (str | Unset): Currency symbol
-        price (float | None | Unset): Current price in the specified currency
-        volume_24h (float | Unset): 24-hour trading volume
-        cex_volume_24h (float | Unset): 24-hour trading volume from centralized exchanges
-        dex_volume_24h (float | Unset): 24-hour trading volume from decentralized exchanges
-        volume_24h_reported (float | Unset): Reported 24-hour trading volume
-        volume_7d (float | Unset): 7-day trading volume
-        volume_7d_reported (float | Unset): Reported 7-day trading volume
-        volume_30d (float | Unset): 30-day trading volume
-        volume_30d_reported (float | Unset): Reported 30-day trading volume
-        volume_change_24h (float | Unset): 24-hour volume change percentage
-        percent_change_1h (float | Unset): 1-hour percentage change
-        percent_change_24h (float | Unset): 24-hour percentage change
-        percent_change_7d (float | Unset): 7-day percentage change
-        percent_change_30d (float | Unset): 30-day percentage change
-        percent_change_60d (float | Unset): 60-day percentage change
-        percent_change_90d (float | Unset): 90-day percentage change
-        market_cap (float | None | Unset): Current market capitalization
-        market_cap_dominance (float | Unset): Market cap dominance percentage
-        fully_diluted_market_cap (float | Unset): Fully diluted market capitalization
-        minted_market_cap (float | Unset): Minted market capitalization
-        tvl (float | None | Unset): Total Value Locked
-        market_cap_by_total_supply (float | Unset): Market cap calculated by total supply
-        last_updated (str | Unset): Last updated timestamp
-    """
+    """ 
+        Attributes:
+            id (int | Unset): Currency ID
+            symbol (str | Unset): Currency symbol
+            price (float | None | Unset): Current price in the specified currency
+            volume_24h (float | Unset): 24-hour trading volume
+            cex_volume_24h (float | Unset): 24-hour trading volume from centralized exchanges
+            dex_volume_24h (float | Unset): 24-hour trading volume from decentralized exchanges
+            volume_24h_reported (float | Unset): Reported 24-hour trading volume
+            volume_7d (float | Unset): 7-day trading volume
+            volume_7d_reported (float | Unset): Reported 7-day trading volume
+            volume_30d (float | Unset): 30-day trading volume
+            volume_30d_reported (float | Unset): Reported 30-day trading volume
+            volume_change_24h (float | Unset): 24-hour volume change percentage
+            percent_change_1h (float | Unset): 1-hour percentage change
+            percent_change_24h (float | Unset): 24-hour percentage change
+            percent_change_7d (float | Unset): 7-day percentage change
+            percent_change_30d (float | Unset): 30-day percentage change
+            percent_change_60d (float | Unset): 60-day percentage change
+            percent_change_90d (float | Unset): 90-day percentage change
+            market_cap (float | None | Unset): Current market capitalization
+            market_cap_dominance (float | Unset): Market cap dominance percentage
+            fully_diluted_market_cap (float | Unset): Fully diluted market capitalization
+            minted_market_cap (float | Unset): Minted market capitalization
+            tvl (float | None | Unset): Total Value Locked
+            market_cap_by_total_supply (float | Unset): Market cap calculated by total supply
+            last_updated (str | Unset): Last updated timestamp
+     """
 
     id: int | Unset = UNSET
     symbol: str | Unset = UNSET
@@ -68,6 +77,10 @@ class Quote:
     market_cap_by_total_supply: float | Unset = UNSET
     last_updated: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
@@ -132,9 +145,11 @@ class Quote:
 
         last_updated = self.last_updated
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if id is not UNSET:
             field_dict["id"] = id
         if symbol is not UNSET:
@@ -188,6 +203,8 @@ class Quote:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
@@ -203,6 +220,7 @@ class Quote:
             return cast(float | None | Unset, data)
 
         price = _parse_price(d.pop("price", UNSET))
+
 
         volume_24h = d.pop("volume_24h", UNSET)
 
@@ -243,6 +261,7 @@ class Quote:
 
         market_cap = _parse_market_cap(d.pop("market_cap", UNSET))
 
+
         market_cap_dominance = d.pop("market_cap_dominance", UNSET)
 
         fully_diluted_market_cap = d.pop("fully_diluted_market_cap", UNSET)
@@ -257,6 +276,7 @@ class Quote:
             return cast(float | None | Unset, data)
 
         tvl = _parse_tvl(d.pop("tvl", UNSET))
+
 
         market_cap_by_total_supply = d.pop("market_cap_by_total_supply", UNSET)
 
@@ -289,6 +309,7 @@ class Quote:
             market_cap_by_total_supply=market_cap_by_total_supply,
             last_updated=last_updated,
         )
+
 
         quote.additional_properties = d
         return quote

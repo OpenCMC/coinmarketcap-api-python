@@ -1,38 +1,45 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.cryptocurrency_market_pairs_latest_pair_base_currency_info_object_currency_type import (
-    CryptocurrencyMarketPairsLatestPairBaseCurrencyInfoObjectCurrencyType,
-    check_cryptocurrency_market_pairs_latest_pair_base_currency_info_object_currency_type,
-)
 from ..types import UNSET, Unset
+
+from ..models.cryptocurrency_market_pairs_latest_pair_base_currency_info_object_currency_type import check_cryptocurrency_market_pairs_latest_pair_base_currency_info_object_currency_type
+from ..models.cryptocurrency_market_pairs_latest_pair_base_currency_info_object_currency_type import CryptocurrencyMarketPairsLatestPairBaseCurrencyInfoObjectCurrencyType
+from ..types import UNSET, Unset
+from typing import cast
+
+
+
+
+
 
 T = TypeVar("T", bound="CryptocurrencyMarketPairsLatestPairBaseCurrencyInfoObject")
 
 
+
 @_attrs_define
 class CryptocurrencyMarketPairsLatestPairBaseCurrencyInfoObject:
-    """Base currency details object for this market pair.
+    """ Base currency details object for this market pair.
 
-    Attributes:
-        currency_id (int): The CoinMarketCap ID for the base currency in this market pair. Example: 1.
-        currency_symbol (str): The CoinMarketCap identified symbol for the base currency in this market pair. Example:
-            BTC.
-        exchange_symbol (str): The exchange reported symbol for the base currency in this market pair. In most cases
-            this is identical to CoinMarketCap's symbol but it may differ if the exchange uses an outdated or contentious
-            symbol that contrasts with the majority of other markets. Example: BTC.
-        currency_type (CryptocurrencyMarketPairsLatestPairBaseCurrencyInfoObjectCurrencyType): The currency type for the
-            base currency in this market pair. Example: cryptocurrency.
-        currency_name (str | Unset): The name of this cryptocurrency. *This field is only returned if requested through
-            the `aux` request parameter.* Example: Bitcoin.
-        currency_slug (str | Unset): The web URL friendly shorthand version of this cryptocurrency name. *This field is
-            only returned if requested through the `aux` request parameter.* Example: bitcoin.
-    """
+        Attributes:
+            currency_id (int): The CoinMarketCap ID for the base currency in this market pair. Example: 1.
+            currency_symbol (str): The CoinMarketCap identified symbol for the base currency in this market pair. Example:
+                BTC.
+            exchange_symbol (str): The exchange reported symbol for the base currency in this market pair. In most cases
+                this is identical to CoinMarketCap's symbol but it may differ if the exchange uses an outdated or contentious
+                symbol that contrasts with the majority of other markets. Example: BTC.
+            currency_type (CryptocurrencyMarketPairsLatestPairBaseCurrencyInfoObjectCurrencyType): The currency type for the
+                base currency in this market pair. Example: cryptocurrency.
+            currency_name (str | Unset): The name of this cryptocurrency. *This field is only returned if requested through
+                the `aux` request parameter.* Example: Bitcoin.
+            currency_slug (str | Unset): The web URL friendly shorthand version of this cryptocurrency name. *This field is
+                only returned if requested through the `aux` request parameter.* Example: bitcoin.
+     """
 
     currency_id: int
     currency_symbol: str
@@ -41,6 +48,10 @@ class CryptocurrencyMarketPairsLatestPairBaseCurrencyInfoObject:
     currency_name: str | Unset = UNSET
     currency_slug: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         currency_id = self.currency_id
@@ -55,22 +66,23 @@ class CryptocurrencyMarketPairsLatestPairBaseCurrencyInfoObject:
 
         currency_slug = self.currency_slug
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "currency_id": currency_id,
-                "currency_symbol": currency_symbol,
-                "exchange_symbol": exchange_symbol,
-                "currency_type": currency_type,
-            }
-        )
+        field_dict.update({
+            "currency_id": currency_id,
+            "currency_symbol": currency_symbol,
+            "exchange_symbol": exchange_symbol,
+            "currency_type": currency_type,
+        })
         if currency_name is not UNSET:
             field_dict["currency_name"] = currency_name
         if currency_slug is not UNSET:
             field_dict["currency_slug"] = currency_slug
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -81,9 +93,10 @@ class CryptocurrencyMarketPairsLatestPairBaseCurrencyInfoObject:
 
         exchange_symbol = d.pop("exchange_symbol")
 
-        currency_type = check_cryptocurrency_market_pairs_latest_pair_base_currency_info_object_currency_type(
-            d.pop("currency_type")
-        )
+        currency_type = check_cryptocurrency_market_pairs_latest_pair_base_currency_info_object_currency_type(d.pop("currency_type"))
+
+
+
 
         currency_name = d.pop("currency_name", UNSET)
 
@@ -97,6 +110,7 @@ class CryptocurrencyMarketPairsLatestPairBaseCurrencyInfoObject:
             currency_name=currency_name,
             currency_slug=currency_slug,
         )
+
 
         cryptocurrency_market_pairs_latest_pair_base_currency_info_object.additional_properties = d
         return cryptocurrency_market_pairs_latest_pair_base_currency_info_object

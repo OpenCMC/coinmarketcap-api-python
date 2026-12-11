@@ -1,41 +1,49 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="ExchangeListingsLatestQuoteObject")
+
 
 
 @_attrs_define
 class ExchangeListingsLatestQuoteObject:
-    """A market quote in the currency conversion option.
+    """ A market quote in the currency conversion option.
 
-    Attributes:
-        last_updated (str): Timestamp (ISO 8601) of when the conversion currency's current value was referenced for this
-            conversion. Example: 2018-06-02T23:59:59.999Z.
-        volume_24h (float): Reported 24 hour volume in the specified currency. Example: 768478308.529847.
-        volume_24h_adjusted (float): Adjusted 24 hour volume in the specified currency for spot markets excluding
-            markets with no fees and transaction mining. Example: 768478308.529847.
-        volume_7d (float): 7 day volume in the specified currency. Example: 3666423776.
-        volume_30d (float): 30 day volume in the specified currency. Example: 21338299776.
-        percent_change_volume_24h (float): 24 hour volume change percentage in the specified currency. Example: 0.03.
-        percent_change_volume_7d (float): 7 day volume change percentage in the specified currency. Example: 5.75.
-        percent_change_volume_30d (float): 30 day volume change percentage in the specified currency. Example: -19.64.
-        effective_liquidity_24h (float | Unset): 24 hour liquidity in the specified currency. Example: -19.64.
-        derivative_volume (float | Unset): Reported 24 hour derivative volume in the specified currency. Example:
-            768478308.529847.
-        open_interest (float | Unset): Reported 24 hour derivative open interest in the specified currency. Example:
-            768478308.529847.
-        spot_volume_usd (float | Unset): Reported all time spot volume in the specified currency. Example:
-            768478308.529847.
-        spot_volume (float | Unset): Reported 24 hour spot volume in the specified currency. Example: 768478308.529847.
-        derivative_volume_usd (float | Unset): Aggregate 24h derivative trade volume in USD. Example: 62828618628.85901.
-    """
+        Attributes:
+            last_updated (str): Timestamp (ISO 8601) of when the conversion currency's current value was referenced for this
+                conversion. Example: 2018-06-02T23:59:59.999Z.
+            volume_24h (float): Reported 24 hour volume in the specified currency. Example: 768478308.529847.
+            volume_24h_adjusted (float): Adjusted 24 hour volume in the specified currency for spot markets excluding
+                markets with no fees and transaction mining. Example: 768478308.529847.
+            volume_7d (float): 7 day volume in the specified currency. Example: 3666423776.
+            volume_30d (float): 30 day volume in the specified currency. Example: 21338299776.
+            percent_change_volume_24h (float): 24 hour volume change percentage in the specified currency. Example: 0.03.
+            percent_change_volume_7d (float): 7 day volume change percentage in the specified currency. Example: 5.75.
+            percent_change_volume_30d (float): 30 day volume change percentage in the specified currency. Example: -19.64.
+            effective_liquidity_24h (float | Unset): 24 hour liquidity in the specified currency. Example: -19.64.
+            derivative_volume (float | Unset): Reported 24 hour derivative volume in the specified currency. Example:
+                768478308.529847.
+            open_interest (float | Unset): Reported 24 hour derivative open interest in the specified currency. Example:
+                768478308.529847.
+            spot_volume_usd (float | Unset): Reported all time spot volume in the specified currency. Example:
+                768478308.529847.
+            spot_volume (float | Unset): Reported 24 hour spot volume in the specified currency. Example: 768478308.529847.
+            derivative_volume_usd (float | Unset): Aggregate 24h derivative trade volume in USD. Example: 62828618628.85901.
+     """
 
     last_updated: str
     volume_24h: float
@@ -52,6 +60,10 @@ class ExchangeListingsLatestQuoteObject:
     spot_volume: float | Unset = UNSET
     derivative_volume_usd: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         last_updated = self.last_updated
@@ -82,20 +94,19 @@ class ExchangeListingsLatestQuoteObject:
 
         derivative_volume_usd = self.derivative_volume_usd
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "last_updated": last_updated,
-                "volume_24h": volume_24h,
-                "volume_24h_adjusted": volume_24h_adjusted,
-                "volume_7d": volume_7d,
-                "volume_30d": volume_30d,
-                "percent_change_volume_24h": percent_change_volume_24h,
-                "percent_change_volume_7d": percent_change_volume_7d,
-                "percent_change_volume_30d": percent_change_volume_30d,
-            }
-        )
+        field_dict.update({
+            "last_updated": last_updated,
+            "volume_24h": volume_24h,
+            "volume_24h_adjusted": volume_24h_adjusted,
+            "volume_7d": volume_7d,
+            "volume_30d": volume_30d,
+            "percent_change_volume_24h": percent_change_volume_24h,
+            "percent_change_volume_7d": percent_change_volume_7d,
+            "percent_change_volume_30d": percent_change_volume_30d,
+        })
         if effective_liquidity_24h is not UNSET:
             field_dict["effective_liquidity_24h"] = effective_liquidity_24h
         if derivative_volume is not UNSET:
@@ -110,6 +121,8 @@ class ExchangeListingsLatestQuoteObject:
             field_dict["derivative_volume_usd"] = derivative_volume_usd
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -158,6 +171,7 @@ class ExchangeListingsLatestQuoteObject:
             spot_volume=spot_volume,
             derivative_volume_usd=derivative_volume_usd,
         )
+
 
         exchange_listings_latest_quote_object.additional_properties = d
         return exchange_listings_latest_quote_object

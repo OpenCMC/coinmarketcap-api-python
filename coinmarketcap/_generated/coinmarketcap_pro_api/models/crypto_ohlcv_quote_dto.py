@@ -1,32 +1,40 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="CryptoOhlcvQuoteDTO")
+
 
 
 @_attrs_define
 class CryptoOhlcvQuoteDTO:
-    """
-    Attributes:
-        open_ (float | Unset): Open price
-        high (float | Unset): High price
-        low (float | Unset): Low price
-        close (float | Unset): Close price
-        volume (float | Unset): Volume
-        score (int | Unset): Score
-        market_cap (float | Unset): Market capitalization
-        time_high (str | Unset): Time of high price
-        time_low (str | Unset): Time of low price
-        time_open (str | Unset): Time of open price
-        time_close (str | Unset): Time of close price
-    """
+    """ 
+        Attributes:
+            open_ (float | Unset): Open price
+            high (float | Unset): High price
+            low (float | Unset): Low price
+            close (float | Unset): Close price
+            volume (float | Unset): Volume
+            score (int | Unset): Score
+            market_cap (float | Unset): Market capitalization
+            time_high (str | Unset): Time of high price
+            time_low (str | Unset): Time of low price
+            time_open (str | Unset): Time of open price
+            time_close (str | Unset): Time of close price
+     """
 
     open_: float | Unset = UNSET
     high: float | Unset = UNSET
@@ -40,6 +48,10 @@ class CryptoOhlcvQuoteDTO:
     time_open: str | Unset = UNSET
     time_close: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         open_ = self.open_
@@ -64,9 +76,11 @@ class CryptoOhlcvQuoteDTO:
 
         time_close = self.time_close
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if open_ is not UNSET:
             field_dict["open"] = open_
         if high is not UNSET:
@@ -91,6 +105,8 @@ class CryptoOhlcvQuoteDTO:
             field_dict["time_close"] = time_close
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -130,6 +146,7 @@ class CryptoOhlcvQuoteDTO:
             time_open=time_open,
             time_close=time_close,
         )
+
 
         crypto_ohlcv_quote_dto.additional_properties = d
         return crypto_ohlcv_quote_dto

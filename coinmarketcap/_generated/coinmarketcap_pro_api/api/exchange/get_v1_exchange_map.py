@@ -1,30 +1,40 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.exchange_map_response_model import ExchangeMapResponseModel
+from ...models.get_v1_exchange_map_sort import check_get_v1_exchange_map_sort
 from ...models.get_v1_exchange_map_sort import GetV1ExchangeMapSort
 from ...models.http_status_400_error_object import HTTPStatus400ErrorObject
 from ...models.http_status_401_error_object import HTTPStatus401ErrorObject
 from ...models.http_status_403_error_object import HTTPStatus403ErrorObject
 from ...models.http_status_429_error_object import HTTPStatus429ErrorObject
 from ...models.http_status_500_error_object import HTTPStatus500ErrorObject
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
     *,
-    listing_status: str | Unset = "active",
+    listing_status: str | Unset = 'active',
     slug: str | Unset = UNSET,
     start: int | Unset = 1,
     limit: int | Unset = UNSET,
-    sort: GetV1ExchangeMapSort | Unset = "id",
-    aux: str | Unset = "first_historical_data,last_historical_data,is_active",
+    sort: GetV1ExchangeMapSort | Unset = 'id',
+    aux: str | Unset = 'first_historical_data,last_historical_data,is_active',
     crypto_id: str | Unset = UNSET,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -46,7 +56,9 @@ def _get_kwargs(
 
     params["crypto_id"] = crypto_id
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -54,47 +66,51 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> (
-    ExchangeMapResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | None
-):
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> ExchangeMapResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
     if response.status_code == 200:
         response_200 = ExchangeMapResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
     if response.status_code == 400:
         response_400 = HTTPStatus400ErrorObject.from_dict(response.json())
 
+
+
         return response_400
 
     if response.status_code == 401:
         response_401 = HTTPStatus401ErrorObject.from_dict(response.json())
+
+
 
         return response_401
 
     if response.status_code == 403:
         response_403 = HTTPStatus403ErrorObject.from_dict(response.json())
 
+
+
         return response_403
 
     if response.status_code == 429:
         response_429 = HTTPStatus429ErrorObject.from_dict(response.json())
 
+
+
         return response_429
 
     if response.status_code == 500:
         response_500 = HTTPStatus500ErrorObject.from_dict(response.json())
+
+
 
         return response_500
 
@@ -104,16 +120,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[
-    ExchangeMapResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[ExchangeMapResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -125,22 +132,16 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    listing_status: str | Unset = "active",
+    listing_status: str | Unset = 'active',
     slug: str | Unset = UNSET,
     start: int | Unset = 1,
     limit: int | Unset = UNSET,
-    sort: GetV1ExchangeMapSort | Unset = "id",
-    aux: str | Unset = "first_historical_data,last_historical_data,is_active",
+    sort: GetV1ExchangeMapSort | Unset = 'id',
+    aux: str | Unset = 'first_historical_data,last_historical_data,is_active',
     crypto_id: str | Unset = UNSET,
-) -> Response[
-    ExchangeMapResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-]:
-    r"""Exchange ID Map
+
+) -> Response[ExchangeMapResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
+    r""" Exchange ID Map
 
      Returns a paginated list of all active cryptocurrency exchanges by ID. We recommend using this
     convenience endpoint to lookup and utilize our unique exchange `id` across all endpoints as typical
@@ -187,16 +188,18 @@ def sync_detailed(
 
     Returns:
         Response[ExchangeMapResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         listing_status=listing_status,
-        slug=slug,
-        start=start,
-        limit=limit,
-        sort=sort,
-        aux=aux,
-        crypto_id=crypto_id,
+slug=slug,
+start=start,
+limit=limit,
+sort=sort,
+aux=aux,
+crypto_id=crypto_id,
+
     )
 
     response = client.get_httpx_client().request(
@@ -205,27 +208,19 @@ def sync_detailed(
 
     return _build_response(client=client, response=response)
 
-
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    listing_status: str | Unset = "active",
+    listing_status: str | Unset = 'active',
     slug: str | Unset = UNSET,
     start: int | Unset = 1,
     limit: int | Unset = UNSET,
-    sort: GetV1ExchangeMapSort | Unset = "id",
-    aux: str | Unset = "first_historical_data,last_historical_data,is_active",
+    sort: GetV1ExchangeMapSort | Unset = 'id',
+    aux: str | Unset = 'first_historical_data,last_historical_data,is_active',
     crypto_id: str | Unset = UNSET,
-) -> (
-    ExchangeMapResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | None
-):
-    r"""Exchange ID Map
+
+) -> ExchangeMapResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
+    r""" Exchange ID Map
 
      Returns a paginated list of all active cryptocurrency exchanges by ID. We recommend using this
     convenience endpoint to lookup and utilize our unique exchange `id` across all endpoints as typical
@@ -272,39 +267,34 @@ def sync(
 
     Returns:
         ExchangeMapResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        listing_status=listing_status,
-        slug=slug,
-        start=start,
-        limit=limit,
-        sort=sort,
-        aux=aux,
-        crypto_id=crypto_id,
-    ).parsed
+listing_status=listing_status,
+slug=slug,
+start=start,
+limit=limit,
+sort=sort,
+aux=aux,
+crypto_id=crypto_id,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    listing_status: str | Unset = "active",
+    listing_status: str | Unset = 'active',
     slug: str | Unset = UNSET,
     start: int | Unset = 1,
     limit: int | Unset = UNSET,
-    sort: GetV1ExchangeMapSort | Unset = "id",
-    aux: str | Unset = "first_historical_data,last_historical_data,is_active",
+    sort: GetV1ExchangeMapSort | Unset = 'id',
+    aux: str | Unset = 'first_historical_data,last_historical_data,is_active',
     crypto_id: str | Unset = UNSET,
-) -> Response[
-    ExchangeMapResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-]:
-    r"""Exchange ID Map
+
+) -> Response[ExchangeMapResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
+    r""" Exchange ID Map
 
      Returns a paginated list of all active cryptocurrency exchanges by ID. We recommend using this
     convenience endpoint to lookup and utilize our unique exchange `id` across all endpoints as typical
@@ -351,43 +341,39 @@ async def asyncio_detailed(
 
     Returns:
         Response[ExchangeMapResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         listing_status=listing_status,
-        slug=slug,
-        start=start,
-        limit=limit,
-        sort=sort,
-        aux=aux,
-        crypto_id=crypto_id,
+slug=slug,
+start=start,
+limit=limit,
+sort=sort,
+aux=aux,
+crypto_id=crypto_id,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    listing_status: str | Unset = "active",
+    listing_status: str | Unset = 'active',
     slug: str | Unset = UNSET,
     start: int | Unset = 1,
     limit: int | Unset = UNSET,
-    sort: GetV1ExchangeMapSort | Unset = "id",
-    aux: str | Unset = "first_historical_data,last_historical_data,is_active",
+    sort: GetV1ExchangeMapSort | Unset = 'id',
+    aux: str | Unset = 'first_historical_data,last_historical_data,is_active',
     crypto_id: str | Unset = UNSET,
-) -> (
-    ExchangeMapResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | None
-):
-    r"""Exchange ID Map
+
+) -> ExchangeMapResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
+    r""" Exchange ID Map
 
      Returns a paginated list of all active cryptocurrency exchanges by ID. We recommend using this
     convenience endpoint to lookup and utilize our unique exchange `id` across all endpoints as typical
@@ -434,17 +420,17 @@ async def asyncio(
 
     Returns:
         ExchangeMapResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            listing_status=listing_status,
-            slug=slug,
-            start=start,
-            limit=limit,
-            sort=sort,
-            aux=aux,
-            crypto_id=crypto_id,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+listing_status=listing_status,
+slug=slug,
+start=start,
+limit=limit,
+sort=sort,
+aux=aux,
+crypto_id=crypto_id,
+
+    )).parsed

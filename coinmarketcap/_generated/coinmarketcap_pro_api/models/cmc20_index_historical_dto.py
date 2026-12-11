@@ -1,35 +1,47 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.cmc20_index_detail_dto import CMC20IndexDetailDTO
+  from ..models.cmc20_index_detail_dto import CMC20IndexDetailDTO
+
+
+
 
 
 T = TypeVar("T", bound="CMC20IndexHistoricalDTO")
 
 
+
 @_attrs_define
 class CMC20IndexHistoricalDTO:
-    """
-    Attributes:
-        constituents (list[CMC20IndexDetailDTO] | Unset): Array detailing the list of constituents and their weightage.
-        update_time (str | Unset): Timestamp (ISO 8601) of the time this record was updated.
-        value (float | Unset): Value of CoinMarketCap 20 Index.
-    """
+    """ 
+        Attributes:
+            constituents (list[CMC20IndexDetailDTO] | Unset): Array detailing the list of constituents and their weightage.
+            update_time (str | Unset): Timestamp (ISO 8601) of the time this record was updated.
+            value (float | Unset): Value of CoinMarketCap 20 Index.
+     """
 
     constituents: list[CMC20IndexDetailDTO] | Unset = UNSET
     update_time: str | Unset = UNSET
     value: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.cmc20_index_detail_dto import CMC20IndexDetailDTO
         constituents: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.constituents, Unset):
             constituents = []
@@ -37,13 +49,17 @@ class CMC20IndexHistoricalDTO:
                 constituents_item = constituents_item_data.to_dict()
                 constituents.append(constituents_item)
 
+
+
         update_time = self.update_time
 
         value = self.value
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if constituents is not UNSET:
             field_dict["constituents"] = constituents
         if update_time is not UNSET:
@@ -53,10 +69,11 @@ class CMC20IndexHistoricalDTO:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.cmc20_index_detail_dto import CMC20IndexDetailDTO
-
         d = dict(src_dict)
         _constituents = d.pop("constituents", UNSET)
         constituents: list[CMC20IndexDetailDTO] | Unset = UNSET
@@ -65,7 +82,10 @@ class CMC20IndexHistoricalDTO:
             for constituents_item_data in _constituents:
                 constituents_item = CMC20IndexDetailDTO.from_dict(constituents_item_data)
 
+
+
                 constituents.append(constituents_item)
+
 
         update_time = d.pop("update_time", UNSET)
 
@@ -76,6 +96,7 @@ class CMC20IndexHistoricalDTO:
             update_time=update_time,
             value=value,
         )
+
 
         cmc20_index_historical_dto.additional_properties = d
         return cmc20_index_historical_dto

@@ -1,32 +1,39 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.meme_coin_filter_dto import MemeCoinFilterDTO
+  from ..models.meme_coin_filter_dto import MemeCoinFilterDTO
+
+
+
 
 
 T = TypeVar("T", bound="DqueryMemeRequestDTO")
 
 
+
 @_attrs_define
 class DqueryMemeRequestDTO:
-    """Meme coin request
+    """ Meme coin request
 
-    Attributes:
-        protocol (int | Unset): Protocol code
-        exclusive (int | Unset): Binance exclusive flag
-        limit (int | Unset): Result limit
-        new_creation_filter (MemeCoinFilterDTO | Unset): Filter criteria for meme coins
-        about_graduate_filter (MemeCoinFilterDTO | Unset): Filter criteria for meme coins
-        graduate_filter (MemeCoinFilterDTO | Unset): Filter criteria for meme coins
-    """
+        Attributes:
+            protocol (int | Unset): Protocol code
+            exclusive (int | Unset): Binance exclusive flag
+            limit (int | Unset): Result limit
+            new_creation_filter (MemeCoinFilterDTO | Unset): Filter criteria for meme coins
+            about_graduate_filter (MemeCoinFilterDTO | Unset): Filter criteria for meme coins
+            graduate_filter (MemeCoinFilterDTO | Unset): Filter criteria for meme coins
+     """
 
     protocol: int | Unset = UNSET
     exclusive: int | Unset = UNSET
@@ -36,7 +43,12 @@ class DqueryMemeRequestDTO:
     graduate_filter: MemeCoinFilterDTO | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.meme_coin_filter_dto import MemeCoinFilterDTO
         protocol = self.protocol
 
         exclusive = self.exclusive
@@ -55,9 +67,11 @@ class DqueryMemeRequestDTO:
         if not isinstance(self.graduate_filter, Unset):
             graduate_filter = self.graduate_filter.to_dict()
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if protocol is not UNSET:
             field_dict["protocol"] = protocol
         if exclusive is not UNSET:
@@ -73,10 +87,11 @@ class DqueryMemeRequestDTO:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.meme_coin_filter_dto import MemeCoinFilterDTO
-
         d = dict(src_dict)
         protocol = d.pop("protocol", UNSET)
 
@@ -86,24 +101,33 @@ class DqueryMemeRequestDTO:
 
         _new_creation_filter = d.pop("newCreationFilter", UNSET)
         new_creation_filter: MemeCoinFilterDTO | Unset
-        if isinstance(_new_creation_filter, Unset):
+        if isinstance(_new_creation_filter,  Unset):
             new_creation_filter = UNSET
         else:
             new_creation_filter = MemeCoinFilterDTO.from_dict(_new_creation_filter)
 
+
+
+
         _about_graduate_filter = d.pop("aboutGraduateFilter", UNSET)
         about_graduate_filter: MemeCoinFilterDTO | Unset
-        if isinstance(_about_graduate_filter, Unset):
+        if isinstance(_about_graduate_filter,  Unset):
             about_graduate_filter = UNSET
         else:
             about_graduate_filter = MemeCoinFilterDTO.from_dict(_about_graduate_filter)
 
+
+
+
         _graduate_filter = d.pop("graduateFilter", UNSET)
         graduate_filter: MemeCoinFilterDTO | Unset
-        if isinstance(_graduate_filter, Unset):
+        if isinstance(_graduate_filter,  Unset):
             graduate_filter = UNSET
         else:
             graduate_filter = MemeCoinFilterDTO.from_dict(_graduate_filter)
+
+
+
 
         dquery_meme_request_dto = cls(
             protocol=protocol,
@@ -113,6 +137,7 @@ class DqueryMemeRequestDTO:
             about_graduate_filter=about_graduate_filter,
             graduate_filter=graduate_filter,
         )
+
 
         dquery_meme_request_dto.additional_properties = d
         return dquery_meme_request_dto

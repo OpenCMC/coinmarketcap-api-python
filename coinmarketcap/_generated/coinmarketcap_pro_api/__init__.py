@@ -1,5 +1,5 @@
-"""A client library for accessing CoinMarketCap Cryptocurrency API Documentation"""
 
+""" A client library for accessing CoinMarketCap Cryptocurrency API Documentation """
 from ._auth import create_client
 from .client import AuthenticatedClient, Client
 

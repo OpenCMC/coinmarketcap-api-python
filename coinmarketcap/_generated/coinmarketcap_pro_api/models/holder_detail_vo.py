@@ -1,66 +1,74 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="HolderDetailVO")
+
 
 
 @_attrs_define
 class HolderDetailVO:
-    """
-    Attributes:
-        block_height (str | Unset):
-        first_active_time (str | Unset):
-        net_buy_amount (str | Unset):
-        realized_pnl_percent (str | Unset):
-        spot_position (str | Unset):
-        buy_volume (str | Unset):
-        sell_volume (str | Unset):
-        buy_usd (str | Unset):
-        sell_usd (str | Unset):
-        buy_count (str | Unset):
-        sell_count (str | Unset):
-        avg_buy_price_usd (str | Unset):
-        avg_sell_price_usd (str | Unset):
-        realized_pnl (str | Unset):
-        actual_balance (str | Unset):
-        price (str | Unset):
-        wallet_address (str | Unset):
-        token_address (str | Unset):
-        platform_id (int | Unset):
-        percent (str | Unset):
-        balance (str | Unset):
-        total_supply (str | Unset):
-        token_account (str | Unset):
-        logo_url (str | Unset):
-        name (str | Unset):
-        public_name (str | Unset):
-        tags (str | Unset):
-        address_explorer_url (str | Unset):
-        symbol (str | Unset):
-        native_balance (str | Unset):
-        funding_source (str | Unset):
-        funding_time (str | Unset):
-        last_active_time (str | Unset):
-        wallet_create_time (int | Unset):
-        spot_open_ts (str | Unset):
-        spot_clearance_ts (str | Unset):
-        token_logo (str | Unset):
-        token_symbol (str | Unset):
-        platform_crypto_id (int | Unset):
-        dexer_platform_name (str | Unset):
-        low_liquidity_flag (int | Unset):
-        meme_pump_inner_flag (int | Unset):
-        black_list_flag (int | Unset):
-        stable_coin_flag (int | Unset):
-        risk_level_flag (int | Unset):
-    """
+    """ 
+        Attributes:
+            block_height (str | Unset):
+            first_active_time (str | Unset):
+            net_buy_amount (str | Unset):
+            realized_pnl_percent (str | Unset):
+            spot_position (str | Unset):
+            buy_volume (str | Unset):
+            sell_volume (str | Unset):
+            buy_usd (str | Unset):
+            sell_usd (str | Unset):
+            buy_count (str | Unset):
+            sell_count (str | Unset):
+            avg_buy_price_usd (str | Unset):
+            avg_sell_price_usd (str | Unset):
+            realized_pnl (str | Unset):
+            actual_balance (str | Unset):
+            price (str | Unset):
+            wallet_address (str | Unset):
+            token_address (str | Unset):
+            platform_id (int | Unset):
+            percent (str | Unset):
+            balance (str | Unset):
+            total_supply (str | Unset):
+            token_account (str | Unset):
+            logo_url (str | Unset):
+            name (str | Unset):
+            public_name (str | Unset):
+            tags (str | Unset):
+            address_explorer_url (str | Unset):
+            symbol (str | Unset):
+            native_balance (str | Unset):
+            funding_source (str | Unset):
+            funding_time (str | Unset):
+            last_active_time (str | Unset):
+            wallet_create_time (int | Unset):
+            spot_open_ts (str | Unset):
+            spot_clearance_ts (str | Unset):
+            token_logo (str | Unset):
+            token_symbol (str | Unset):
+            platform_crypto_id (int | Unset):
+            dexer_platform_name (str | Unset):
+            low_liquidity_flag (int | Unset):
+            meme_pump_inner_flag (int | Unset):
+            black_list_flag (int | Unset):
+            stable_coin_flag (int | Unset):
+            risk_level_flag (int | Unset):
+     """
 
     block_height: str | Unset = UNSET
     first_active_time: str | Unset = UNSET
@@ -108,6 +116,10 @@ class HolderDetailVO:
     stable_coin_flag: int | Unset = UNSET
     risk_level_flag: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         block_height = self.block_height
@@ -200,9 +212,11 @@ class HolderDetailVO:
 
         risk_level_flag = self.risk_level_flag
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if block_height is not UNSET:
             field_dict["blockHeight"] = block_height
         if first_active_time is not UNSET:
@@ -295,6 +309,8 @@ class HolderDetailVO:
             field_dict["riskLevelFlag"] = risk_level_flag
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -436,6 +452,7 @@ class HolderDetailVO:
             stable_coin_flag=stable_coin_flag,
             risk_level_flag=risk_level_flag,
         )
+
 
         holder_detail_vo.additional_properties = d
         return holder_detail_vo

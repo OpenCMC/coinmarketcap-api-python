@@ -1,23 +1,26 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.get_v5_derivatives_liquidations_cryptocurrency_list_latest_sort import (
-    GetV5DerivativesLiquidationsCryptocurrencyListLatestSort,
-)
-from ...models.get_v5_derivatives_liquidations_cryptocurrency_list_latest_sort_dir import (
-    GetV5DerivativesLiquidationsCryptocurrencyListLatestSortDir,
-)
+from ...types import Response, UNSET
+from ... import errors
+
+from ...models.get_v5_derivatives_liquidations_cryptocurrency_list_latest_sort import check_get_v5_derivatives_liquidations_cryptocurrency_list_latest_sort
+from ...models.get_v5_derivatives_liquidations_cryptocurrency_list_latest_sort import GetV5DerivativesLiquidationsCryptocurrencyListLatestSort
+from ...models.get_v5_derivatives_liquidations_cryptocurrency_list_latest_sort_dir import check_get_v5_derivatives_liquidations_cryptocurrency_list_latest_sort_dir
+from ...models.get_v5_derivatives_liquidations_cryptocurrency_list_latest_sort_dir import GetV5DerivativesLiquidationsCryptocurrencyListLatestSortDir
 from ...models.http_status_400_error_object import HTTPStatus400ErrorObject
 from ...models.http_status_401_error_object import HTTPStatus401ErrorObject
 from ...models.http_status_403_error_object import HTTPStatus403ErrorObject
 from ...models.http_status_429_error_object import HTTPStatus429ErrorObject
 from ...models.http_status_500_error_object import HTTPStatus500ErrorObject
 from ...models.liquidations_by_cryptocurrency_response_model import LiquidationsByCryptocurrencyResponseModel
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
@@ -26,13 +29,17 @@ def _get_kwargs(
     crypto_slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
     skip_invalid: bool | Unset = False,
-    sort: GetV5DerivativesLiquidationsCryptocurrencyListLatestSort | Unset = "total_liquidations_24h",
-    sort_dir: GetV5DerivativesLiquidationsCryptocurrencyListLatestSortDir | Unset = "desc",
+    sort: GetV5DerivativesLiquidationsCryptocurrencyListLatestSort | Unset = 'total_liquidations_24h',
+    sort_dir: GetV5DerivativesLiquidationsCryptocurrencyListLatestSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    convert: str | Unset = "USD",
+    convert: str | Unset = 'USD',
     convert_id: str | Unset = UNSET,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -64,7 +71,9 @@ def _get_kwargs(
 
     params["convert_id"] = convert_id
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -72,47 +81,51 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> (
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | LiquidationsByCryptocurrencyResponseModel
-    | None
-):
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByCryptocurrencyResponseModel | None:
     if response.status_code == 200:
         response_200 = LiquidationsByCryptocurrencyResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
     if response.status_code == 400:
         response_400 = HTTPStatus400ErrorObject.from_dict(response.json())
 
+
+
         return response_400
 
     if response.status_code == 401:
         response_401 = HTTPStatus401ErrorObject.from_dict(response.json())
+
+
 
         return response_401
 
     if response.status_code == 403:
         response_403 = HTTPStatus403ErrorObject.from_dict(response.json())
 
+
+
         return response_403
 
     if response.status_code == 429:
         response_429 = HTTPStatus429ErrorObject.from_dict(response.json())
 
+
+
         return response_429
 
     if response.status_code == 500:
         response_500 = HTTPStatus500ErrorObject.from_dict(response.json())
+
+
 
         return response_500
 
@@ -122,16 +135,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | LiquidationsByCryptocurrencyResponseModel
-]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByCryptocurrencyResponseModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -147,21 +151,15 @@ def sync_detailed(
     crypto_slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
     skip_invalid: bool | Unset = False,
-    sort: GetV5DerivativesLiquidationsCryptocurrencyListLatestSort | Unset = "total_liquidations_24h",
-    sort_dir: GetV5DerivativesLiquidationsCryptocurrencyListLatestSortDir | Unset = "desc",
+    sort: GetV5DerivativesLiquidationsCryptocurrencyListLatestSort | Unset = 'total_liquidations_24h',
+    sort_dir: GetV5DerivativesLiquidationsCryptocurrencyListLatestSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    convert: str | Unset = "USD",
+    convert: str | Unset = 'USD',
     convert_id: str | Unset = UNSET,
-) -> Response[
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | LiquidationsByCryptocurrencyResponseModel
-]:
-    """Latest Liquidations by Cryptocurrency
+
+) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByCryptocurrencyResponseModel]:
+    """ Latest Liquidations by Cryptocurrency
 
      Returns a paginated, sorted list of cryptocurrencies, each with its perpetual and futures
     liquidation values over rolling 1-hour, 4-hour, and 24-hour windows, aggregated across every
@@ -213,19 +211,21 @@ def sync_detailed(
 
     Returns:
         Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByCryptocurrencyResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         crypto_id=crypto_id,
-        crypto_slug=crypto_slug,
-        symbol=symbol,
-        skip_invalid=skip_invalid,
-        sort=sort,
-        sort_dir=sort_dir,
-        start=start,
-        limit=limit,
-        convert=convert,
-        convert_id=convert_id,
+crypto_slug=crypto_slug,
+symbol=symbol,
+skip_invalid=skip_invalid,
+sort=sort,
+sort_dir=sort_dir,
+start=start,
+limit=limit,
+convert=convert,
+convert_id=convert_id,
+
     )
 
     response = client.get_httpx_client().request(
@@ -234,7 +234,6 @@ def sync_detailed(
 
     return _build_response(client=client, response=response)
 
-
 def sync(
     *,
     client: AuthenticatedClient | Client,
@@ -242,22 +241,15 @@ def sync(
     crypto_slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
     skip_invalid: bool | Unset = False,
-    sort: GetV5DerivativesLiquidationsCryptocurrencyListLatestSort | Unset = "total_liquidations_24h",
-    sort_dir: GetV5DerivativesLiquidationsCryptocurrencyListLatestSortDir | Unset = "desc",
+    sort: GetV5DerivativesLiquidationsCryptocurrencyListLatestSort | Unset = 'total_liquidations_24h',
+    sort_dir: GetV5DerivativesLiquidationsCryptocurrencyListLatestSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    convert: str | Unset = "USD",
+    convert: str | Unset = 'USD',
     convert_id: str | Unset = UNSET,
-) -> (
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | LiquidationsByCryptocurrencyResponseModel
-    | None
-):
-    """Latest Liquidations by Cryptocurrency
+
+) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByCryptocurrencyResponseModel | None:
+    """ Latest Liquidations by Cryptocurrency
 
      Returns a paginated, sorted list of cryptocurrencies, each with its perpetual and futures
     liquidation values over rolling 1-hour, 4-hour, and 24-hour windows, aggregated across every
@@ -309,22 +301,23 @@ def sync(
 
     Returns:
         HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByCryptocurrencyResponseModel
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        crypto_id=crypto_id,
-        crypto_slug=crypto_slug,
-        symbol=symbol,
-        skip_invalid=skip_invalid,
-        sort=sort,
-        sort_dir=sort_dir,
-        start=start,
-        limit=limit,
-        convert=convert,
-        convert_id=convert_id,
-    ).parsed
+crypto_id=crypto_id,
+crypto_slug=crypto_slug,
+symbol=symbol,
+skip_invalid=skip_invalid,
+sort=sort,
+sort_dir=sort_dir,
+start=start,
+limit=limit,
+convert=convert,
+convert_id=convert_id,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
@@ -333,21 +326,15 @@ async def asyncio_detailed(
     crypto_slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
     skip_invalid: bool | Unset = False,
-    sort: GetV5DerivativesLiquidationsCryptocurrencyListLatestSort | Unset = "total_liquidations_24h",
-    sort_dir: GetV5DerivativesLiquidationsCryptocurrencyListLatestSortDir | Unset = "desc",
+    sort: GetV5DerivativesLiquidationsCryptocurrencyListLatestSort | Unset = 'total_liquidations_24h',
+    sort_dir: GetV5DerivativesLiquidationsCryptocurrencyListLatestSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    convert: str | Unset = "USD",
+    convert: str | Unset = 'USD',
     convert_id: str | Unset = UNSET,
-) -> Response[
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | LiquidationsByCryptocurrencyResponseModel
-]:
-    """Latest Liquidations by Cryptocurrency
+
+) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByCryptocurrencyResponseModel]:
+    """ Latest Liquidations by Cryptocurrency
 
      Returns a paginated, sorted list of cryptocurrencies, each with its perpetual and futures
     liquidation values over rolling 1-hour, 4-hour, and 24-hour windows, aggregated across every
@@ -399,25 +386,28 @@ async def asyncio_detailed(
 
     Returns:
         Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByCryptocurrencyResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         crypto_id=crypto_id,
-        crypto_slug=crypto_slug,
-        symbol=symbol,
-        skip_invalid=skip_invalid,
-        sort=sort,
-        sort_dir=sort_dir,
-        start=start,
-        limit=limit,
-        convert=convert,
-        convert_id=convert_id,
+crypto_slug=crypto_slug,
+symbol=symbol,
+skip_invalid=skip_invalid,
+sort=sort,
+sort_dir=sort_dir,
+start=start,
+limit=limit,
+convert=convert,
+convert_id=convert_id,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
@@ -426,22 +416,15 @@ async def asyncio(
     crypto_slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
     skip_invalid: bool | Unset = False,
-    sort: GetV5DerivativesLiquidationsCryptocurrencyListLatestSort | Unset = "total_liquidations_24h",
-    sort_dir: GetV5DerivativesLiquidationsCryptocurrencyListLatestSortDir | Unset = "desc",
+    sort: GetV5DerivativesLiquidationsCryptocurrencyListLatestSort | Unset = 'total_liquidations_24h',
+    sort_dir: GetV5DerivativesLiquidationsCryptocurrencyListLatestSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    convert: str | Unset = "USD",
+    convert: str | Unset = 'USD',
     convert_id: str | Unset = UNSET,
-) -> (
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | LiquidationsByCryptocurrencyResponseModel
-    | None
-):
-    """Latest Liquidations by Cryptocurrency
+
+) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByCryptocurrencyResponseModel | None:
+    """ Latest Liquidations by Cryptocurrency
 
      Returns a paginated, sorted list of cryptocurrencies, each with its perpetual and futures
     liquidation values over rolling 1-hour, 4-hour, and 24-hour windows, aggregated across every
@@ -493,20 +476,20 @@ async def asyncio(
 
     Returns:
         HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByCryptocurrencyResponseModel
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            crypto_id=crypto_id,
-            crypto_slug=crypto_slug,
-            symbol=symbol,
-            skip_invalid=skip_invalid,
-            sort=sort,
-            sort_dir=sort_dir,
-            start=start,
-            limit=limit,
-            convert=convert,
-            convert_id=convert_id,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+crypto_id=crypto_id,
+crypto_slug=crypto_slug,
+symbol=symbol,
+skip_invalid=skip_invalid,
+sort=sort,
+sort_dir=sort_dir,
+start=start,
+limit=limit,
+convert=convert,
+convert_id=convert_id,
+
+    )).parsed

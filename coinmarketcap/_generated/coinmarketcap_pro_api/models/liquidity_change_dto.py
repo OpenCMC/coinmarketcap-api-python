@@ -1,39 +1,47 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="LiquidityChangeDTO")
+
 
 
 @_attrs_define
 class LiquidityChangeDTO:
-    """List of liquidity change transactions
+    """ List of liquidity change transactions
 
-    Attributes:
-        ts (str | Unset):
-        tp (str | Unset):
-        eid (int | Unset): exchange id
-        en (str | Unset): exchange name
-        f (str | Unset): factory address
-        t0a (str | Unset): Base token address
-        t1a (str | Unset): Quote token address
-        t0s (str | Unset):
-        t1s (str | Unset):
-        a0 (float | Unset):
-        a1 (float | Unset):
-        tu (float | Unset):
-        m (str | Unset):
-        txn (str | Unset):
-        h (str | Unset):
-        tx_id (str | Unset):
-        lgid (str | Unset):
-    """
+        Attributes:
+            ts (str | Unset):
+            tp (str | Unset):
+            eid (int | Unset): exchange id
+            en (str | Unset): exchange name
+            f (str | Unset): factory address
+            t0a (str | Unset): Base token address
+            t1a (str | Unset): Quote token address
+            t0s (str | Unset):
+            t1s (str | Unset):
+            a0 (float | Unset):
+            a1 (float | Unset):
+            tu (float | Unset):
+            m (str | Unset):
+            txn (str | Unset):
+            h (str | Unset):
+            tx_id (str | Unset):
+            lgid (str | Unset):
+     """
 
     ts: str | Unset = UNSET
     tp: str | Unset = UNSET
@@ -53,6 +61,10 @@ class LiquidityChangeDTO:
     tx_id: str | Unset = UNSET
     lgid: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         ts = self.ts
@@ -89,9 +101,11 @@ class LiquidityChangeDTO:
 
         lgid = self.lgid
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if ts is not UNSET:
             field_dict["ts"] = ts
         if tp is not UNSET:
@@ -128,6 +142,8 @@ class LiquidityChangeDTO:
             field_dict["lgid"] = lgid
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -185,6 +201,7 @@ class LiquidityChangeDTO:
             tx_id=tx_id,
             lgid=lgid,
         )
+
 
         liquidity_change_dto.additional_properties = d
         return liquidity_change_dto

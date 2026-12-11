@@ -1,30 +1,42 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="RangeFilterDto")
+
 
 
 @_attrs_define
 class RangeFilterDto:
-    """Generic range filter structure
+    """ Generic range filter structure
 
-    Attributes:
-        min_ (str | Unset): Minimum value as string, e.g., 1000
-        max_ (str | Unset): Maximum value as string, e.g., 5000
-        type_ (str | Unset): Metric type, e.g. Refer to RangeFilterStatType for valid values. 5m, 1h, 4h, 24h
-    """
+        Attributes:
+            min_ (str | Unset): Minimum value as string, e.g., 1000
+            max_ (str | Unset): Maximum value as string, e.g., 5000
+            type_ (str | Unset): Metric type, e.g. Refer to RangeFilterStatType for valid values. 5m, 1h, 4h, 24h
+     """
 
     min_: str | Unset = UNSET
     max_: str | Unset = UNSET
     type_: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         min_ = self.min_
@@ -33,9 +45,11 @@ class RangeFilterDto:
 
         type_ = self.type_
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if min_ is not UNSET:
             field_dict["min"] = min_
         if max_ is not UNSET:
@@ -44,6 +58,8 @@ class RangeFilterDto:
             field_dict["type"] = type_
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -59,6 +75,7 @@ class RangeFilterDto:
             max_=max_,
             type_=type_,
         )
+
 
         range_filter_dto.additional_properties = d
         return range_filter_dto

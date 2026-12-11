@@ -1,28 +1,36 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="CMC20IndexDetailDTO")
+
 
 
 @_attrs_define
 class CMC20IndexDetailDTO:
-    """
-    Attributes:
-        id (int | Unset): The unique CoinMarketCap ID for this cryptocurrency.
-        name (str | Unset): The name of this cryptocurrency.
-        symbol (str | Unset): The ticker symbol for this cryptocurrency.
-        url (str | Unset): The URL of the detail page on CoinMarketCap for this cryptocurrency.
-        weight (float | Unset): The relative proportion of this constituent within the index expressed as a percentage.
-        price_usd (float | Unset): The price of this cryptocurrency in USD.
-        units (float | Unset): The units of this cryptocurrency.
-    """
+    """ 
+        Attributes:
+            id (int | Unset): The unique CoinMarketCap ID for this cryptocurrency.
+            name (str | Unset): The name of this cryptocurrency.
+            symbol (str | Unset): The ticker symbol for this cryptocurrency.
+            url (str | Unset): The URL of the detail page on CoinMarketCap for this cryptocurrency.
+            weight (float | Unset): The relative proportion of this constituent within the index expressed as a percentage.
+            price_usd (float | Unset): The price of this cryptocurrency in USD.
+            units (float | Unset): The units of this cryptocurrency.
+     """
 
     id: int | Unset = UNSET
     name: str | Unset = UNSET
@@ -32,6 +40,10 @@ class CMC20IndexDetailDTO:
     price_usd: float | Unset = UNSET
     units: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
@@ -48,9 +60,11 @@ class CMC20IndexDetailDTO:
 
         units = self.units
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if id is not UNSET:
             field_dict["id"] = id
         if name is not UNSET:
@@ -67,6 +81,8 @@ class CMC20IndexDetailDTO:
             field_dict["units"] = units
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -94,6 +110,7 @@ class CMC20IndexDetailDTO:
             price_usd=price_usd,
             units=units,
         )
+
 
         cmc20_index_detail_dto.additional_properties = d
         return cmc20_index_detail_dto

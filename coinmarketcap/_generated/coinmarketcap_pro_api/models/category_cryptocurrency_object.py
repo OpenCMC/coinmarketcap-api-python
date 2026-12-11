@@ -1,38 +1,45 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.cryptocurrency_cryptocurrency_object import CryptocurrencyCryptocurrencyObject
+  from ..models.cryptocurrency_cryptocurrency_object import CryptocurrencyCryptocurrencyObject
+
+
+
 
 
 T = TypeVar("T", bound="CategoryCryptocurrencyObject")
 
 
+
 @_attrs_define
 class CategoryCryptocurrencyObject:
-    """A results object for each cryptocurrency found in the category.
+    """ A results object for each cryptocurrency found in the category.
 
-    Attributes:
-        id (str): The unique ID of the category Example: 169267882822616.
-        avg_price_change (float): Average price change of coins within this categry Example: 0.03.
-        market_cap (float): Market cap of coins within this categry Example: 121020662982.
-        market_cap_change (float): Market cap change of coins within this categry Example: 0.03.
-        volume (float): Volume of coins within this categry Example: 121020662982.
-        volume_change (float): Volume change of coins within this categry Example: 0.03.
-        coins (list[CryptocurrencyCryptocurrencyObject]): Array of cryptocurrency objects matching the list options.
-        last_updated (str): Timestamp (ISO 8601) of when this was last updated. Example: 2013-04-28T00:00:00.000Z.
-        name (str | Unset): The name of the category Example: A16Z Portfolio.
-        title (str | Unset): The title of the category Example: A16Z Portfolio.
-        description (str | Unset): The description of the category Example: A16Z Portfolio.
-        num_tokens (int | Unset):  Example: 12.
-    """
+        Attributes:
+            id (str): The unique ID of the category Example: 169267882822616.
+            avg_price_change (float): Average price change of coins within this categry Example: 0.03.
+            market_cap (float): Market cap of coins within this categry Example: 121020662982.
+            market_cap_change (float): Market cap change of coins within this categry Example: 0.03.
+            volume (float): Volume of coins within this categry Example: 121020662982.
+            volume_change (float): Volume change of coins within this categry Example: 0.03.
+            coins (list[CryptocurrencyCryptocurrencyObject]): Array of cryptocurrency objects matching the list options.
+            last_updated (str): Timestamp (ISO 8601) of when this was last updated. Example: 2013-04-28T00:00:00.000Z.
+            name (str | Unset): The name of the category Example: A16Z Portfolio.
+            title (str | Unset): The title of the category Example: A16Z Portfolio.
+            description (str | Unset): The description of the category Example: A16Z Portfolio.
+            num_tokens (int | Unset):  Example: 12.
+     """
 
     id: str
     avg_price_change: float
@@ -48,7 +55,12 @@ class CategoryCryptocurrencyObject:
     num_tokens: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.cryptocurrency_cryptocurrency_object import CryptocurrencyCryptocurrencyObject
         id = self.id
 
         avg_price_change = self.avg_price_change
@@ -63,10 +75,10 @@ class CategoryCryptocurrencyObject:
 
         coins = []
         for componentsschemas_cryptocurrency_results_array_item_data in self.coins:
-            componentsschemas_cryptocurrency_results_array_item = (
-                componentsschemas_cryptocurrency_results_array_item_data.to_dict()
-            )
+            componentsschemas_cryptocurrency_results_array_item = componentsschemas_cryptocurrency_results_array_item_data.to_dict()
             coins.append(componentsschemas_cryptocurrency_results_array_item)
+
+
 
         last_updated = self.last_updated
 
@@ -78,20 +90,19 @@ class CategoryCryptocurrencyObject:
 
         num_tokens = self.num_tokens
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "id": id,
-                "avg_price_change": avg_price_change,
-                "market_cap": market_cap,
-                "market_cap_change": market_cap_change,
-                "volume": volume,
-                "volume_change": volume_change,
-                "coins": coins,
-                "last_updated": last_updated,
-            }
-        )
+        field_dict.update({
+            "id": id,
+            "avg_price_change": avg_price_change,
+            "market_cap": market_cap,
+            "market_cap_change": market_cap_change,
+            "volume": volume,
+            "volume_change": volume_change,
+            "coins": coins,
+            "last_updated": last_updated,
+        })
         if name is not UNSET:
             field_dict["name"] = name
         if title is not UNSET:
@@ -103,10 +114,11 @@ class CategoryCryptocurrencyObject:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.cryptocurrency_cryptocurrency_object import CryptocurrencyCryptocurrencyObject
-
         d = dict(src_dict)
         id = d.pop("id")
 
@@ -122,12 +134,13 @@ class CategoryCryptocurrencyObject:
 
         coins = []
         _coins = d.pop("coins")
-        for componentsschemas_cryptocurrency_results_array_item_data in _coins:
-            componentsschemas_cryptocurrency_results_array_item = CryptocurrencyCryptocurrencyObject.from_dict(
-                componentsschemas_cryptocurrency_results_array_item_data
-            )
+        for componentsschemas_cryptocurrency_results_array_item_data in (_coins):
+            componentsschemas_cryptocurrency_results_array_item = CryptocurrencyCryptocurrencyObject.from_dict(componentsschemas_cryptocurrency_results_array_item_data)
+
+
 
             coins.append(componentsschemas_cryptocurrency_results_array_item)
+
 
         last_updated = d.pop("last_updated")
 
@@ -153,6 +166,7 @@ class CategoryCryptocurrencyObject:
             description=description,
             num_tokens=num_tokens,
         )
+
 
         category_cryptocurrency_object.additional_properties = d
         return category_cryptocurrency_object

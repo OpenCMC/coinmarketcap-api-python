@@ -1,33 +1,40 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from dateutil.parser import isoparse
+from typing import cast
+import datetime
+
 if TYPE_CHECKING:
-    from ..models.index_detail_dto import IndexDetailDTO
+  from ..models.index_detail_dto import IndexDetailDTO
+
+
+
 
 
 T = TypeVar("T", bound="IndexLatestDTO")
 
 
+
 @_attrs_define
 class IndexLatestDTO:
-    """The latest CoinMarketCap 100 Index value is returned in this object.
+    """ The latest CoinMarketCap 100 Index value is returned in this object.
 
-    Attributes:
-        constituents (list[IndexDetailDTO] | Unset): Array detailing the list of constituents and their weightage.
-        last_update (datetime.datetime | Unset): Timestamp (ISO 8601) of the last time this record was updated.
-        next_update (str | Unset): Timestamp (ISO 8601) of the next time this record will be updated.
-        value (float | Unset): Current value of CoinMarketCap 100 Index.
-        value_24h_percentage_change (float | Unset): Percentage change of the CoinMarketCap 100 Index over the past 24h.
-    """
+        Attributes:
+            constituents (list[IndexDetailDTO] | Unset): Array detailing the list of constituents and their weightage.
+            last_update (datetime.datetime | Unset): Timestamp (ISO 8601) of the last time this record was updated.
+            next_update (str | Unset): Timestamp (ISO 8601) of the next time this record will be updated.
+            value (float | Unset): Current value of CoinMarketCap 100 Index.
+            value_24h_percentage_change (float | Unset): Percentage change of the CoinMarketCap 100 Index over the past 24h.
+     """
 
     constituents: list[IndexDetailDTO] | Unset = UNSET
     last_update: datetime.datetime | Unset = UNSET
@@ -36,13 +43,20 @@ class IndexLatestDTO:
     value_24h_percentage_change: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.index_detail_dto import IndexDetailDTO
         constituents: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.constituents, Unset):
             constituents = []
             for constituents_item_data in self.constituents:
                 constituents_item = constituents_item_data.to_dict()
                 constituents.append(constituents_item)
+
+
 
         last_update: str | Unset = UNSET
         if not isinstance(self.last_update, Unset):
@@ -54,9 +68,11 @@ class IndexLatestDTO:
 
         value_24h_percentage_change = self.value_24h_percentage_change
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if constituents is not UNSET:
             field_dict["constituents"] = constituents
         if last_update is not UNSET:
@@ -70,10 +86,11 @@ class IndexLatestDTO:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.index_detail_dto import IndexDetailDTO
-
         d = dict(src_dict)
         _constituents = d.pop("constituents", UNSET)
         constituents: list[IndexDetailDTO] | Unset = UNSET
@@ -82,14 +99,20 @@ class IndexLatestDTO:
             for constituents_item_data in _constituents:
                 constituents_item = IndexDetailDTO.from_dict(constituents_item_data)
 
+
+
                 constituents.append(constituents_item)
+
 
         _last_update = d.pop("last_update", UNSET)
         last_update: datetime.datetime | Unset
-        if isinstance(_last_update, Unset):
+        if isinstance(_last_update,  Unset):
             last_update = UNSET
         else:
             last_update = isoparse(_last_update)
+
+
+
 
         next_update = d.pop("next_update", UNSET)
 
@@ -104,6 +127,7 @@ class IndexLatestDTO:
             value=value,
             value_24h_percentage_change=value_24h_percentage_change,
         )
+
 
         index_latest_dto.additional_properties = d
         return index_latest_dto

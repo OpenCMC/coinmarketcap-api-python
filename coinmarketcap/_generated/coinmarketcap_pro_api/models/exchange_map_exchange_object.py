@@ -1,41 +1,48 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.exchange_map_exchange_object_status import (
-    ExchangeMapExchangeObjectStatus,
-    check_exchange_map_exchange_object_status,
-)
 from ..types import UNSET, Unset
+
+from ..models.exchange_map_exchange_object_status import check_exchange_map_exchange_object_status
+from ..models.exchange_map_exchange_object_status import ExchangeMapExchangeObjectStatus
+from ..types import UNSET, Unset
+from typing import cast
+
+
+
+
+
 
 T = TypeVar("T", bound="ExchangeMapExchangeObject")
 
 
+
 @_attrs_define
 class ExchangeMapExchangeObject:
-    """Exchange object description
+    """ Exchange object description
 
-    Attributes:
-        id (int): The unique CoinMarketCap ID for this exchange. Example: 270.
-        name (str): The name of this exchange. Example: Binance.
-        slug (str): The web URL friendly shorthand version of this exchange name. Example: binance.
-        is_active (int | Unset): 1 if this exchange is still being actively tracked and updated, otherwise 0. Example:
-            1.
-        status (ExchangeMapExchangeObjectStatus | Unset): The listing status of the exchange. *This field is only
-            returned if requested through the `aux` request parameter.* Example: active.
-        first_historical_data (str | Unset): Timestamp (ISO 8601) of the earliest market data record available to query
-            using our historical endpoints. `null` if there is no historical data currently available for this exchange.
-            Example: 2018-04-26T00:45:00.000Z.
-        last_historical_data (str | Unset): Timestamp (ISO 8601) of the latest market data record available to query
-            using our historical endpoints. `null` if there is no historical data currently available for this exchange.
-            Example: 2019-06-02T21:25:00.000Z.
-        is_listed (int | Unset): 1 if this exchange is currently listed on CoinMarketCap, otherwise 0.
-        is_redistributable (int | Unset): 1 if this exchange's data can be redistributed, otherwise 0.
-    """
+        Attributes:
+            id (int): The unique CoinMarketCap ID for this exchange. Example: 270.
+            name (str): The name of this exchange. Example: Binance.
+            slug (str): The web URL friendly shorthand version of this exchange name. Example: binance.
+            is_active (int | Unset): 1 if this exchange is still being actively tracked and updated, otherwise 0. Example:
+                1.
+            status (ExchangeMapExchangeObjectStatus | Unset): The listing status of the exchange. *This field is only
+                returned if requested through the `aux` request parameter.* Example: active.
+            first_historical_data (str | Unset): Timestamp (ISO 8601) of the earliest market data record available to query
+                using our historical endpoints. `null` if there is no historical data currently available for this exchange.
+                Example: 2018-04-26T00:45:00.000Z.
+            last_historical_data (str | Unset): Timestamp (ISO 8601) of the latest market data record available to query
+                using our historical endpoints. `null` if there is no historical data currently available for this exchange.
+                Example: 2019-06-02T21:25:00.000Z.
+            is_listed (int | Unset): 1 if this exchange is currently listed on CoinMarketCap, otherwise 0.
+            is_redistributable (int | Unset): 1 if this exchange's data can be redistributed, otherwise 0.
+     """
 
     id: int
     name: str
@@ -47,6 +54,10 @@ class ExchangeMapExchangeObject:
     is_listed: int | Unset = UNSET
     is_redistributable: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
@@ -61,6 +72,7 @@ class ExchangeMapExchangeObject:
         if not isinstance(self.status, Unset):
             status = self.status
 
+
         first_historical_data = self.first_historical_data
 
         last_historical_data = self.last_historical_data
@@ -69,15 +81,14 @@ class ExchangeMapExchangeObject:
 
         is_redistributable = self.is_redistributable
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "id": id,
-                "name": name,
-                "slug": slug,
-            }
-        )
+        field_dict.update({
+            "id": id,
+            "name": name,
+            "slug": slug,
+        })
         if is_active is not UNSET:
             field_dict["is_active"] = is_active
         if status is not UNSET:
@@ -93,6 +104,8 @@ class ExchangeMapExchangeObject:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
@@ -106,10 +119,13 @@ class ExchangeMapExchangeObject:
 
         _status = d.pop("status", UNSET)
         status: ExchangeMapExchangeObjectStatus | Unset
-        if isinstance(_status, Unset):
+        if isinstance(_status,  Unset):
             status = UNSET
         else:
             status = check_exchange_map_exchange_object_status(_status)
+
+
+
 
         first_historical_data = d.pop("first_historical_data", UNSET)
 
@@ -130,6 +146,7 @@ class ExchangeMapExchangeObject:
             is_listed=is_listed,
             is_redistributable=is_redistributable,
         )
+
 
         exchange_map_exchange_object.additional_properties = d
         return exchange_map_exchange_object

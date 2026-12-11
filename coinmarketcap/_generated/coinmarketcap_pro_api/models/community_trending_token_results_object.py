@@ -1,27 +1,35 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="CommunityTrendingTokenResultsObject")
+
 
 
 @_attrs_define
 class CommunityTrendingTokenResultsObject:
-    """
-    Attributes:
-        id (int): The unique CoinMarketCap ID for this cryptocurrency. Example: 1.
-        name (str): The name of this cryptocurrency. Example: Bitcoin.
-        symbol (str): The ticker symbol for this cryptocurrency. Example: BTC.
-        slug (str): The web URL friendly shorthand version of this cryptocurrency name. Example: bitcoin.
-        rank (float | Unset): The community rank of the coin Example: 1.
-        cmc_rank (int | Unset): The cryptocurrency's CoinMarketCap rank by market cap. Example: 5.
-    """
+    """ 
+        Attributes:
+            id (int): The unique CoinMarketCap ID for this cryptocurrency. Example: 1.
+            name (str): The name of this cryptocurrency. Example: Bitcoin.
+            symbol (str): The ticker symbol for this cryptocurrency. Example: BTC.
+            slug (str): The web URL friendly shorthand version of this cryptocurrency name. Example: bitcoin.
+            rank (float | Unset): The community rank of the coin Example: 1.
+            cmc_rank (int | Unset): The cryptocurrency's CoinMarketCap rank by market cap. Example: 5.
+     """
 
     id: int
     name: str
@@ -30,6 +38,10 @@ class CommunityTrendingTokenResultsObject:
     rank: float | Unset = UNSET
     cmc_rank: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
@@ -44,22 +56,23 @@ class CommunityTrendingTokenResultsObject:
 
         cmc_rank = self.cmc_rank
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "id": id,
-                "name": name,
-                "symbol": symbol,
-                "slug": slug,
-            }
-        )
+        field_dict.update({
+            "id": id,
+            "name": name,
+            "symbol": symbol,
+            "slug": slug,
+        })
         if rank is not UNSET:
             field_dict["rank"] = rank
         if cmc_rank is not UNSET:
             field_dict["cmc_rank"] = cmc_rank
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -84,6 +97,7 @@ class CommunityTrendingTokenResultsObject:
             rank=rank,
             cmc_rank=cmc_rank,
         )
+
 
         community_trending_token_results_object.additional_properties = d
         return community_trending_token_results_object

@@ -1,34 +1,41 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.owner import Owner
+  from ..models.owner import Owner
+
+
+
 
 
 T = TypeVar("T", bound="Model2")
 
 
+
 @_attrs_define
 class Model2:
-    """
-    Attributes:
-        owner (Owner):
-        post_id (str | Unset):
-        text_content (str | Unset):
-        photos (list[str] | Unset):
-        comment_count (str | Unset):
-        like_count (str | Unset):
-        post_time (str | Unset):
-        language_code (str | Unset):
-        comments_url (str | Unset): Returns comments of the current post/comment
-    """
+    """ 
+        Attributes:
+            owner (Owner):
+            post_id (str | Unset):
+            text_content (str | Unset):
+            photos (list[str] | Unset):
+            comment_count (str | Unset):
+            like_count (str | Unset):
+            post_time (str | Unset):
+            language_code (str | Unset):
+            comments_url (str | Unset): Returns comments of the current post/comment
+     """
 
     owner: Owner
     post_id: str | Unset = UNSET
@@ -41,7 +48,12 @@ class Model2:
     comments_url: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.owner import Owner
         owner = self.owner.to_dict()
 
         post_id = self.post_id
@@ -51,6 +63,8 @@ class Model2:
         photos: list[str] | Unset = UNSET
         if not isinstance(self.photos, Unset):
             photos = self.photos
+
+
 
         comment_count = self.comment_count
 
@@ -62,13 +76,12 @@ class Model2:
 
         comments_url = self.comments_url
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "owner": owner,
-            }
-        )
+        field_dict.update({
+            "owner": owner,
+        })
         if post_id is not UNSET:
             field_dict["post_id"] = post_id
         if text_content is not UNSET:
@@ -88,18 +101,23 @@ class Model2:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.owner import Owner
-
         d = dict(src_dict)
         owner = Owner.from_dict(d.pop("owner"))
+
+
+
 
         post_id = d.pop("post_id", UNSET)
 
         text_content = d.pop("text_content", UNSET)
 
         photos = cast(list[str], d.pop("photos", UNSET))
+
 
         comment_count = d.pop("comment_count", UNSET)
 
@@ -122,6 +140,7 @@ class Model2:
             language_code=language_code,
             comments_url=comments_url,
         )
+
 
         model_2.additional_properties = d
         return model_2

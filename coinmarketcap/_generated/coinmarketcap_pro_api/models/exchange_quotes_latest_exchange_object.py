@@ -1,39 +1,46 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.exchange_quotes_latest_quote_map import ExchangeQuotesLatestQuoteMap
+  from ..models.exchange_quotes_latest_quote_map import ExchangeQuotesLatestQuoteMap
+
+
+
 
 
 T = TypeVar("T", bound="ExchangeQuotesLatestExchangeObject")
 
 
+
 @_attrs_define
 class ExchangeQuotesLatestExchangeObject:
-    """An exchange object for each requested.
+    """ An exchange object for each requested.
 
-    Attributes:
-        id (int): The CoinMarketCap exchange ID. Example: 1.
-        name (str): The exchange name. Example: Binance.
-        slug (str): The exchange slug. Example: binance.
-        num_market_pairs (int): The number of active trading pairs available for this exchange. Example: 500.
-        last_updated (str): Timestamp (ISO 8601) of the last time this exchange's market data was updated. Example:
-            2018-06-02T00:00:00.000Z.
-        quote (ExchangeQuotesLatestQuoteMap): A map of market quotes in different currency conversions. The default map
-            included is USD.
-        exchange_score (float | None | Unset): The exchange score. Example: 9.8.
-        liquidity_score (float | Unset): The liquidity score. Example: 9.8.
-        rank (int | Unset): The exchange rank. Example: 5.
-        traffic_score (float | Unset): The traffic score. Example: 1000.
-        num_coins (int | Unset): Number of distinct coins traded on this exchange.
-    """
+        Attributes:
+            id (int): The CoinMarketCap exchange ID. Example: 1.
+            name (str): The exchange name. Example: Binance.
+            slug (str): The exchange slug. Example: binance.
+            num_market_pairs (int): The number of active trading pairs available for this exchange. Example: 500.
+            last_updated (str): Timestamp (ISO 8601) of the last time this exchange's market data was updated. Example:
+                2018-06-02T00:00:00.000Z.
+            quote (ExchangeQuotesLatestQuoteMap): A map of market quotes in different currency conversions. The default map
+                included is USD.
+            exchange_score (float | None | Unset): The exchange score. Example: 9.8.
+            liquidity_score (float | Unset): The liquidity score. Example: 9.8.
+            rank (int | Unset): The exchange rank. Example: 5.
+            traffic_score (float | Unset): The traffic score. Example: 1000.
+            num_coins (int | Unset): Number of distinct coins traded on this exchange.
+     """
 
     id: int
     name: str
@@ -48,7 +55,12 @@ class ExchangeQuotesLatestExchangeObject:
     num_coins: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.exchange_quotes_latest_quote_map import ExchangeQuotesLatestQuoteMap
         id = self.id
 
         name = self.name
@@ -75,18 +87,17 @@ class ExchangeQuotesLatestExchangeObject:
 
         num_coins = self.num_coins
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "id": id,
-                "name": name,
-                "slug": slug,
-                "num_market_pairs": num_market_pairs,
-                "last_updated": last_updated,
-                "quote": quote,
-            }
-        )
+        field_dict.update({
+            "id": id,
+            "name": name,
+            "slug": slug,
+            "num_market_pairs": num_market_pairs,
+            "last_updated": last_updated,
+            "quote": quote,
+        })
         if exchange_score is not UNSET:
             field_dict["exchange_score"] = exchange_score
         if liquidity_score is not UNSET:
@@ -100,10 +111,11 @@ class ExchangeQuotesLatestExchangeObject:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.exchange_quotes_latest_quote_map import ExchangeQuotesLatestQuoteMap
-
         d = dict(src_dict)
         id = d.pop("id")
 
@@ -117,6 +129,9 @@ class ExchangeQuotesLatestExchangeObject:
 
         quote = ExchangeQuotesLatestQuoteMap.from_dict(d.pop("quote"))
 
+
+
+
         def _parse_exchange_score(data: object) -> float | None | Unset:
             if data is None:
                 return data
@@ -125,6 +140,7 @@ class ExchangeQuotesLatestExchangeObject:
             return cast(float | None | Unset, data)
 
         exchange_score = _parse_exchange_score(d.pop("exchange_score", UNSET))
+
 
         liquidity_score = d.pop("liquidity_score", UNSET)
 
@@ -147,6 +163,7 @@ class ExchangeQuotesLatestExchangeObject:
             traffic_score=traffic_score,
             num_coins=num_coins,
         )
+
 
         exchange_quotes_latest_exchange_object.additional_properties = d
         return exchange_quotes_latest_exchange_object

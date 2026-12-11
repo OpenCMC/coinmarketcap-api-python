@@ -1,29 +1,41 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="HolderCountVO")
+
 
 
 @_attrs_define
 class HolderCountVO:
-    """
-    Attributes:
-        platform_id (int | Unset):
-        count (str | Unset):
-        token_address (str | Unset):
-    """
+    """ 
+        Attributes:
+            platform_id (int | Unset):
+            count (str | Unset):
+            token_address (str | Unset):
+     """
 
     platform_id: int | Unset = UNSET
     count: str | Unset = UNSET
     token_address: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         platform_id = self.platform_id
@@ -32,9 +44,11 @@ class HolderCountVO:
 
         token_address = self.token_address
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if platform_id is not UNSET:
             field_dict["platformId"] = platform_id
         if count is not UNSET:
@@ -43,6 +57,8 @@ class HolderCountVO:
             field_dict["tokenAddress"] = token_address
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -58,6 +74,7 @@ class HolderCountVO:
             count=count,
             token_address=token_address,
         )
+
 
         holder_count_vo.additional_properties = d
         return holder_count_vo

@@ -1,42 +1,50 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="HolderTrendVO")
+
 
 
 @_attrs_define
 class HolderTrendVO:
-    """
-    Attributes:
-        ts (str | Unset):
-        end_ts (str | Unset):
-        platform (int | Unset):
-        token_address (str | Unset):
-        holders (str | Unset):
-        holding_ratio_of_top_100 (str | Unset):
-        holding_ratio_of_top_50 (str | Unset):
-        holding_ratio_of_top_10 (str | Unset):
-        total_balance_of_top_100 (str | Unset):
-        total_balance_of_top_50 (str | Unset):
-        total_balance_of_top_10 (str | Unset):
-        bigger_than_10d_holders (str | Unset):
-        avg_balance_all_holders (str | Unset):
-        avg_balance_of_top_100 (str | Unset):
-        avg_position_cost_of_top_100 (str | Unset):
-        avg_sell_price_of_top_100 (str | Unset):
-        tag_holder (str | Unset):
-        avg_balance_usd_all_holders (str | Unset):
-        avg_balance_usd_of_top_100 (str | Unset):
-        tag_holder_tthm (str | Unset):
-        price (str | Unset):
-    """
+    """ 
+        Attributes:
+            ts (str | Unset):
+            end_ts (str | Unset):
+            platform (int | Unset):
+            token_address (str | Unset):
+            holders (str | Unset):
+            holding_ratio_of_top_100 (str | Unset):
+            holding_ratio_of_top_50 (str | Unset):
+            holding_ratio_of_top_10 (str | Unset):
+            total_balance_of_top_100 (str | Unset):
+            total_balance_of_top_50 (str | Unset):
+            total_balance_of_top_10 (str | Unset):
+            bigger_than_10d_holders (str | Unset):
+            avg_balance_all_holders (str | Unset):
+            avg_balance_of_top_100 (str | Unset):
+            avg_position_cost_of_top_100 (str | Unset):
+            avg_sell_price_of_top_100 (str | Unset):
+            tag_holder (str | Unset):
+            avg_balance_usd_all_holders (str | Unset):
+            avg_balance_usd_of_top_100 (str | Unset):
+            tag_holder_tthm (str | Unset):
+            price (str | Unset):
+     """
 
     ts: str | Unset = UNSET
     end_ts: str | Unset = UNSET
@@ -60,6 +68,10 @@ class HolderTrendVO:
     tag_holder_tthm: str | Unset = UNSET
     price: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         ts = self.ts
@@ -104,9 +116,11 @@ class HolderTrendVO:
 
         price = self.price
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if ts is not UNSET:
             field_dict["ts"] = ts
         if end_ts is not UNSET:
@@ -151,6 +165,8 @@ class HolderTrendVO:
             field_dict["price"] = price
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -220,6 +236,7 @@ class HolderTrendVO:
             tag_holder_tthm=tag_holder_tthm,
             price=price,
         )
+
 
         holder_trend_vo.additional_properties = d
         return holder_trend_vo

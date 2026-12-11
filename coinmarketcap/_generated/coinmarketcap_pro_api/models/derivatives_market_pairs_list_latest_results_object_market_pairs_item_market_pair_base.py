@@ -1,39 +1,48 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.derivatives_market_pairs_list_latest_results_object_market_pairs_item_market_pair_base_currency_type import (
-    DerivativesMarketPairsListLatestResultsObjectMarketPairsItemMarketPairBaseCurrencyType,
-    check_derivatives_market_pairs_list_latest_results_object_market_pairs_item_market_pair_base_currency_type,
-)
 from ..types import UNSET, Unset
+
+from ..models.derivatives_market_pairs_list_latest_results_object_market_pairs_item_market_pair_base_currency_type import check_derivatives_market_pairs_list_latest_results_object_market_pairs_item_market_pair_base_currency_type
+from ..models.derivatives_market_pairs_list_latest_results_object_market_pairs_item_market_pair_base_currency_type import DerivativesMarketPairsListLatestResultsObjectMarketPairsItemMarketPairBaseCurrencyType
+from ..types import UNSET, Unset
+from typing import cast
+
+
+
+
+
 
 T = TypeVar("T", bound="DerivativesMarketPairsListLatestResultsObjectMarketPairsItemMarketPairBase")
 
 
+
 @_attrs_define
 class DerivativesMarketPairsListLatestResultsObjectMarketPairsItemMarketPairBase:
-    """Base currency of the market pair.
+    """ Base currency of the market pair.
 
-    Attributes:
-        exchange_symbol (str | Unset): Symbol as listed on the exchange. Example: BTC.
-        symbol (str | Unset): CoinMarketCap canonical symbol. Example: BTC.
-        crypto_id (int | Unset): CoinMarketCap ID for the base currency. Example: 1.
-        currency_type (DerivativesMarketPairsListLatestResultsObjectMarketPairsItemMarketPairBaseCurrencyType | Unset):
-            Currency type. Example: cryptocurrency.
-    """
+        Attributes:
+            exchange_symbol (str | Unset): Symbol as listed on the exchange. Example: BTC.
+            symbol (str | Unset): CoinMarketCap canonical symbol. Example: BTC.
+            crypto_id (int | Unset): CoinMarketCap ID for the base currency. Example: 1.
+            currency_type (DerivativesMarketPairsListLatestResultsObjectMarketPairsItemMarketPairBaseCurrencyType | Unset):
+                Currency type. Example: cryptocurrency.
+     """
 
     exchange_symbol: str | Unset = UNSET
     symbol: str | Unset = UNSET
     crypto_id: int | Unset = UNSET
-    currency_type: DerivativesMarketPairsListLatestResultsObjectMarketPairsItemMarketPairBaseCurrencyType | Unset = (
-        UNSET
-    )
+    currency_type: DerivativesMarketPairsListLatestResultsObjectMarketPairsItemMarketPairBaseCurrencyType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         exchange_symbol = self.exchange_symbol
@@ -46,9 +55,12 @@ class DerivativesMarketPairsListLatestResultsObjectMarketPairsItemMarketPairBase
         if not isinstance(self.currency_type, Unset):
             currency_type = self.currency_type
 
+
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if exchange_symbol is not UNSET:
             field_dict["exchange_symbol"] = exchange_symbol
         if symbol is not UNSET:
@@ -59,6 +71,8 @@ class DerivativesMarketPairsListLatestResultsObjectMarketPairsItemMarketPairBase
             field_dict["currency_type"] = currency_type
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -71,12 +85,13 @@ class DerivativesMarketPairsListLatestResultsObjectMarketPairsItemMarketPairBase
 
         _currency_type = d.pop("currency_type", UNSET)
         currency_type: DerivativesMarketPairsListLatestResultsObjectMarketPairsItemMarketPairBaseCurrencyType | Unset
-        if isinstance(_currency_type, Unset):
+        if isinstance(_currency_type,  Unset):
             currency_type = UNSET
         else:
-            currency_type = check_derivatives_market_pairs_list_latest_results_object_market_pairs_item_market_pair_base_currency_type(
-                _currency_type
-            )
+            currency_type = check_derivatives_market_pairs_list_latest_results_object_market_pairs_item_market_pair_base_currency_type(_currency_type)
+
+
+
 
         derivatives_market_pairs_list_latest_results_object_market_pairs_item_market_pair_base = cls(
             exchange_symbol=exchange_symbol,
@@ -84,6 +99,7 @@ class DerivativesMarketPairsListLatestResultsObjectMarketPairsItemMarketPairBase
             crypto_id=crypto_id,
             currency_type=currency_type,
         )
+
 
         derivatives_market_pairs_list_latest_results_object_market_pairs_item_market_pair_base.additional_properties = d
         return derivatives_market_pairs_list_latest_results_object_market_pairs_item_market_pair_base

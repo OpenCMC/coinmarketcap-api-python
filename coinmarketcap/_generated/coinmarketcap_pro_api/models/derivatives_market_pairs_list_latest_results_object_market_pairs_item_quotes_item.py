@@ -1,30 +1,39 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
+
+from ..types import UNSET, Unset
+from dateutil.parser import isoparse
+from typing import cast
+import datetime
+
+
+
+
+
 
 T = TypeVar("T", bound="DerivativesMarketPairsListLatestResultsObjectMarketPairsItemQuotesItem")
 
 
+
 @_attrs_define
 class DerivativesMarketPairsListLatestResultsObjectMarketPairsItemQuotesItem:
-    """
-    Attributes:
-        convert_id (int | Unset): CoinMarketCap ID of the conversion currency. Example: 2781.
-        convert_symbol (str | Unset): Symbol of the conversion currency. Example: USD.
-        price (float | Unset): Normalized last price in the conversion currency. Example: 80504.01770192.
-        volume_24h (float | Unset): Normalized 24h trade volume in the conversion currency. Example: 14860136175.4951.
-        open_interest (float | Unset): Normalized open interest in the conversion currency. Example: 5000000.
-        last_updated (datetime.datetime | Unset): Timestamp (RFC 3339 UTC) of the last update. Example:
-            2026-05-15T06:54:18.743Z.
-    """
+    """ 
+        Attributes:
+            convert_id (int | Unset): CoinMarketCap ID of the conversion currency. Example: 2781.
+            convert_symbol (str | Unset): Symbol of the conversion currency. Example: USD.
+            price (float | Unset): Normalized last price in the conversion currency. Example: 80504.01770192.
+            volume_24h (float | Unset): Normalized 24h trade volume in the conversion currency. Example: 14860136175.4951.
+            open_interest (float | Unset): Normalized open interest in the conversion currency. Example: 5000000.
+            last_updated (datetime.datetime | Unset): Timestamp (RFC 3339 UTC) of the last update. Example:
+                2026-05-15T06:54:18.743Z.
+     """
 
     convert_id: int | Unset = UNSET
     convert_symbol: str | Unset = UNSET
@@ -33,6 +42,10 @@ class DerivativesMarketPairsListLatestResultsObjectMarketPairsItemQuotesItem:
     open_interest: float | Unset = UNSET
     last_updated: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         convert_id = self.convert_id
@@ -49,9 +62,11 @@ class DerivativesMarketPairsListLatestResultsObjectMarketPairsItemQuotesItem:
         if not isinstance(self.last_updated, Unset):
             last_updated = self.last_updated.isoformat()
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if convert_id is not UNSET:
             field_dict["convert_id"] = convert_id
         if convert_symbol is not UNSET:
@@ -66,6 +81,8 @@ class DerivativesMarketPairsListLatestResultsObjectMarketPairsItemQuotesItem:
             field_dict["last_updated"] = last_updated
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -82,10 +99,13 @@ class DerivativesMarketPairsListLatestResultsObjectMarketPairsItemQuotesItem:
 
         _last_updated = d.pop("last_updated", UNSET)
         last_updated: datetime.datetime | Unset
-        if isinstance(_last_updated, Unset):
+        if isinstance(_last_updated,  Unset):
             last_updated = UNSET
         else:
             last_updated = isoparse(_last_updated)
+
+
+
 
         derivatives_market_pairs_list_latest_results_object_market_pairs_item_quotes_item = cls(
             convert_id=convert_id,
@@ -95,6 +115,7 @@ class DerivativesMarketPairsListLatestResultsObjectMarketPairsItemQuotesItem:
             open_interest=open_interest,
             last_updated=last_updated,
         )
+
 
         derivatives_market_pairs_list_latest_results_object_market_pairs_item_quotes_item.additional_properties = d
         return derivatives_market_pairs_list_latest_results_object_market_pairs_item_quotes_item

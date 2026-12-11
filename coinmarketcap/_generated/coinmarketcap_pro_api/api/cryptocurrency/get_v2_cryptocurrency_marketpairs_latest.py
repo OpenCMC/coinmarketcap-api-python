@@ -1,29 +1,30 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.cryptocurrency_market_pairs_latest_response_model import CryptocurrencyMarketPairsLatestResponseModel
-from ...models.get_v2_cryptocurrency_marketpairs_latest_category import (
-    GetV2CryptocurrencyMarketpairsLatestCategory,
-)
-from ...models.get_v2_cryptocurrency_marketpairs_latest_fee_type import (
-    GetV2CryptocurrencyMarketpairsLatestFeeType,
-)
-from ...models.get_v2_cryptocurrency_marketpairs_latest_sort import (
-    GetV2CryptocurrencyMarketpairsLatestSort,
-)
-from ...models.get_v2_cryptocurrency_marketpairs_latest_sort_dir import (
-    GetV2CryptocurrencyMarketpairsLatestSortDir,
-)
+from ...models.get_v2_cryptocurrency_marketpairs_latest_category import check_get_v2_cryptocurrency_marketpairs_latest_category
+from ...models.get_v2_cryptocurrency_marketpairs_latest_category import GetV2CryptocurrencyMarketpairsLatestCategory
+from ...models.get_v2_cryptocurrency_marketpairs_latest_fee_type import check_get_v2_cryptocurrency_marketpairs_latest_fee_type
+from ...models.get_v2_cryptocurrency_marketpairs_latest_fee_type import GetV2CryptocurrencyMarketpairsLatestFeeType
+from ...models.get_v2_cryptocurrency_marketpairs_latest_sort import check_get_v2_cryptocurrency_marketpairs_latest_sort
+from ...models.get_v2_cryptocurrency_marketpairs_latest_sort import GetV2CryptocurrencyMarketpairsLatestSort
+from ...models.get_v2_cryptocurrency_marketpairs_latest_sort_dir import check_get_v2_cryptocurrency_marketpairs_latest_sort_dir
+from ...models.get_v2_cryptocurrency_marketpairs_latest_sort_dir import GetV2CryptocurrencyMarketpairsLatestSortDir
 from ...models.http_status_400_error_object import HTTPStatus400ErrorObject
 from ...models.http_status_401_error_object import HTTPStatus401ErrorObject
 from ...models.http_status_403_error_object import HTTPStatus403ErrorObject
 from ...models.http_status_429_error_object import HTTPStatus429ErrorObject
 from ...models.http_status_500_error_object import HTTPStatus500ErrorObject
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
@@ -33,16 +34,20 @@ def _get_kwargs(
     symbol: str | Unset = UNSET,
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    sort_dir: GetV2CryptocurrencyMarketpairsLatestSortDir | Unset = "desc",
-    sort: GetV2CryptocurrencyMarketpairsLatestSort | Unset = "volume_24h_strict",
-    aux: str | Unset = "num_market_pairs,category,fee_type",
+    sort_dir: GetV2CryptocurrencyMarketpairsLatestSortDir | Unset = 'desc',
+    sort: GetV2CryptocurrencyMarketpairsLatestSort | Unset = 'volume_24h_strict',
+    aux: str | Unset = 'num_market_pairs,category,fee_type',
     matched_id: str | Unset = UNSET,
     matched_symbol: str | Unset = UNSET,
-    category: GetV2CryptocurrencyMarketpairsLatestCategory | Unset = "all",
-    fee_type: GetV2CryptocurrencyMarketpairsLatestFeeType | Unset = "all",
+    category: GetV2CryptocurrencyMarketpairsLatestCategory | Unset = 'all',
+    fee_type: GetV2CryptocurrencyMarketpairsLatestFeeType | Unset = 'all',
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -90,7 +95,9 @@ def _get_kwargs(
 
     params["convert_id"] = convert_id
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -98,47 +105,51 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> (
-    CryptocurrencyMarketPairsLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | None
-):
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> CryptocurrencyMarketPairsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
     if response.status_code == 200:
         response_200 = CryptocurrencyMarketPairsLatestResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
     if response.status_code == 400:
         response_400 = HTTPStatus400ErrorObject.from_dict(response.json())
 
+
+
         return response_400
 
     if response.status_code == 401:
         response_401 = HTTPStatus401ErrorObject.from_dict(response.json())
+
+
 
         return response_401
 
     if response.status_code == 403:
         response_403 = HTTPStatus403ErrorObject.from_dict(response.json())
 
+
+
         return response_403
 
     if response.status_code == 429:
         response_429 = HTTPStatus429ErrorObject.from_dict(response.json())
 
+
+
         return response_429
 
     if response.status_code == 500:
         response_500 = HTTPStatus500ErrorObject.from_dict(response.json())
+
+
 
         return response_500
 
@@ -148,16 +159,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[
-    CryptocurrencyMarketPairsLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[CryptocurrencyMarketPairsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -174,24 +176,18 @@ def sync_detailed(
     symbol: str | Unset = UNSET,
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    sort_dir: GetV2CryptocurrencyMarketpairsLatestSortDir | Unset = "desc",
-    sort: GetV2CryptocurrencyMarketpairsLatestSort | Unset = "volume_24h_strict",
-    aux: str | Unset = "num_market_pairs,category,fee_type",
+    sort_dir: GetV2CryptocurrencyMarketpairsLatestSortDir | Unset = 'desc',
+    sort: GetV2CryptocurrencyMarketpairsLatestSort | Unset = 'volume_24h_strict',
+    aux: str | Unset = 'num_market_pairs,category,fee_type',
     matched_id: str | Unset = UNSET,
     matched_symbol: str | Unset = UNSET,
-    category: GetV2CryptocurrencyMarketpairsLatestCategory | Unset = "all",
-    fee_type: GetV2CryptocurrencyMarketpairsLatestFeeType | Unset = "all",
+    category: GetV2CryptocurrencyMarketpairsLatestCategory | Unset = 'all',
+    fee_type: GetV2CryptocurrencyMarketpairsLatestFeeType | Unset = 'all',
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-) -> Response[
-    CryptocurrencyMarketPairsLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-]:
-    r"""Market Pairs Latest
+
+) -> Response[CryptocurrencyMarketPairsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
+    r""" Market Pairs Latest
 
      Lists all active market pairs that CoinMarketCap tracks for a given cryptocurrency or fiat currency.
     All markets with this currency as the pair base *or* pair quote will be returned. The latest price
@@ -241,23 +237,25 @@ def sync_detailed(
 
     Returns:
         Response[CryptocurrencyMarketPairsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         id=id,
-        slug=slug,
-        symbol=symbol,
-        start=start,
-        limit=limit,
-        sort_dir=sort_dir,
-        sort=sort,
-        aux=aux,
-        matched_id=matched_id,
-        matched_symbol=matched_symbol,
-        category=category,
-        fee_type=fee_type,
-        convert=convert,
-        convert_id=convert_id,
+slug=slug,
+symbol=symbol,
+start=start,
+limit=limit,
+sort_dir=sort_dir,
+sort=sort,
+aux=aux,
+matched_id=matched_id,
+matched_symbol=matched_symbol,
+category=category,
+fee_type=fee_type,
+convert=convert,
+convert_id=convert_id,
+
     )
 
     response = client.get_httpx_client().request(
@@ -265,7 +263,6 @@ def sync_detailed(
     )
 
     return _build_response(client=client, response=response)
-
 
 def sync(
     *,
@@ -275,25 +272,18 @@ def sync(
     symbol: str | Unset = UNSET,
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    sort_dir: GetV2CryptocurrencyMarketpairsLatestSortDir | Unset = "desc",
-    sort: GetV2CryptocurrencyMarketpairsLatestSort | Unset = "volume_24h_strict",
-    aux: str | Unset = "num_market_pairs,category,fee_type",
+    sort_dir: GetV2CryptocurrencyMarketpairsLatestSortDir | Unset = 'desc',
+    sort: GetV2CryptocurrencyMarketpairsLatestSort | Unset = 'volume_24h_strict',
+    aux: str | Unset = 'num_market_pairs,category,fee_type',
     matched_id: str | Unset = UNSET,
     matched_symbol: str | Unset = UNSET,
-    category: GetV2CryptocurrencyMarketpairsLatestCategory | Unset = "all",
-    fee_type: GetV2CryptocurrencyMarketpairsLatestFeeType | Unset = "all",
+    category: GetV2CryptocurrencyMarketpairsLatestCategory | Unset = 'all',
+    fee_type: GetV2CryptocurrencyMarketpairsLatestFeeType | Unset = 'all',
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-) -> (
-    CryptocurrencyMarketPairsLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | None
-):
-    r"""Market Pairs Latest
+
+) -> CryptocurrencyMarketPairsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
+    r""" Market Pairs Latest
 
      Lists all active market pairs that CoinMarketCap tracks for a given cryptocurrency or fiat currency.
     All markets with this currency as the pair base *or* pair quote will be returned. The latest price
@@ -343,26 +333,27 @@ def sync(
 
     Returns:
         CryptocurrencyMarketPairsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        id=id,
-        slug=slug,
-        symbol=symbol,
-        start=start,
-        limit=limit,
-        sort_dir=sort_dir,
-        sort=sort,
-        aux=aux,
-        matched_id=matched_id,
-        matched_symbol=matched_symbol,
-        category=category,
-        fee_type=fee_type,
-        convert=convert,
-        convert_id=convert_id,
-    ).parsed
+id=id,
+slug=slug,
+symbol=symbol,
+start=start,
+limit=limit,
+sort_dir=sort_dir,
+sort=sort,
+aux=aux,
+matched_id=matched_id,
+matched_symbol=matched_symbol,
+category=category,
+fee_type=fee_type,
+convert=convert,
+convert_id=convert_id,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
@@ -372,24 +363,18 @@ async def asyncio_detailed(
     symbol: str | Unset = UNSET,
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    sort_dir: GetV2CryptocurrencyMarketpairsLatestSortDir | Unset = "desc",
-    sort: GetV2CryptocurrencyMarketpairsLatestSort | Unset = "volume_24h_strict",
-    aux: str | Unset = "num_market_pairs,category,fee_type",
+    sort_dir: GetV2CryptocurrencyMarketpairsLatestSortDir | Unset = 'desc',
+    sort: GetV2CryptocurrencyMarketpairsLatestSort | Unset = 'volume_24h_strict',
+    aux: str | Unset = 'num_market_pairs,category,fee_type',
     matched_id: str | Unset = UNSET,
     matched_symbol: str | Unset = UNSET,
-    category: GetV2CryptocurrencyMarketpairsLatestCategory | Unset = "all",
-    fee_type: GetV2CryptocurrencyMarketpairsLatestFeeType | Unset = "all",
+    category: GetV2CryptocurrencyMarketpairsLatestCategory | Unset = 'all',
+    fee_type: GetV2CryptocurrencyMarketpairsLatestFeeType | Unset = 'all',
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-) -> Response[
-    CryptocurrencyMarketPairsLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-]:
-    r"""Market Pairs Latest
+
+) -> Response[CryptocurrencyMarketPairsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
+    r""" Market Pairs Latest
 
      Lists all active market pairs that CoinMarketCap tracks for a given cryptocurrency or fiat currency.
     All markets with this currency as the pair base *or* pair quote will be returned. The latest price
@@ -439,29 +424,32 @@ async def asyncio_detailed(
 
     Returns:
         Response[CryptocurrencyMarketPairsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         id=id,
-        slug=slug,
-        symbol=symbol,
-        start=start,
-        limit=limit,
-        sort_dir=sort_dir,
-        sort=sort,
-        aux=aux,
-        matched_id=matched_id,
-        matched_symbol=matched_symbol,
-        category=category,
-        fee_type=fee_type,
-        convert=convert,
-        convert_id=convert_id,
+slug=slug,
+symbol=symbol,
+start=start,
+limit=limit,
+sort_dir=sort_dir,
+sort=sort,
+aux=aux,
+matched_id=matched_id,
+matched_symbol=matched_symbol,
+category=category,
+fee_type=fee_type,
+convert=convert,
+convert_id=convert_id,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
@@ -471,25 +459,18 @@ async def asyncio(
     symbol: str | Unset = UNSET,
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    sort_dir: GetV2CryptocurrencyMarketpairsLatestSortDir | Unset = "desc",
-    sort: GetV2CryptocurrencyMarketpairsLatestSort | Unset = "volume_24h_strict",
-    aux: str | Unset = "num_market_pairs,category,fee_type",
+    sort_dir: GetV2CryptocurrencyMarketpairsLatestSortDir | Unset = 'desc',
+    sort: GetV2CryptocurrencyMarketpairsLatestSort | Unset = 'volume_24h_strict',
+    aux: str | Unset = 'num_market_pairs,category,fee_type',
     matched_id: str | Unset = UNSET,
     matched_symbol: str | Unset = UNSET,
-    category: GetV2CryptocurrencyMarketpairsLatestCategory | Unset = "all",
-    fee_type: GetV2CryptocurrencyMarketpairsLatestFeeType | Unset = "all",
+    category: GetV2CryptocurrencyMarketpairsLatestCategory | Unset = 'all',
+    fee_type: GetV2CryptocurrencyMarketpairsLatestFeeType | Unset = 'all',
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-) -> (
-    CryptocurrencyMarketPairsLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | None
-):
-    r"""Market Pairs Latest
+
+) -> CryptocurrencyMarketPairsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
+    r""" Market Pairs Latest
 
      Lists all active market pairs that CoinMarketCap tracks for a given cryptocurrency or fiat currency.
     All markets with this currency as the pair base *or* pair quote will be returned. The latest price
@@ -539,24 +520,24 @@ async def asyncio(
 
     Returns:
         CryptocurrencyMarketPairsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            id=id,
-            slug=slug,
-            symbol=symbol,
-            start=start,
-            limit=limit,
-            sort_dir=sort_dir,
-            sort=sort,
-            aux=aux,
-            matched_id=matched_id,
-            matched_symbol=matched_symbol,
-            category=category,
-            fee_type=fee_type,
-            convert=convert,
-            convert_id=convert_id,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+id=id,
+slug=slug,
+symbol=symbol,
+start=start,
+limit=limit,
+sort_dir=sort_dir,
+sort=sort,
+aux=aux,
+matched_id=matched_id,
+matched_symbol=matched_symbol,
+category=category,
+fee_type=fee_type,
+convert=convert,
+convert_id=convert_id,
+
+    )).parsed

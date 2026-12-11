@@ -1,33 +1,42 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
+
+from ..types import UNSET, Unset
+from dateutil.parser import isoparse
+from typing import cast
+import datetime
+
+
+
+
+
 
 T = TypeVar("T", bound="DexInfoQuote")
 
 
+
 @_attrs_define
 class DexInfoQuote:
-    """DEX exchange quote information
+    """ DEX exchange quote information
 
-    Attributes:
-        convert_id (str | Unset): id of specified currency.
-        market_type (str | Unset): Type of market data being returned, such as Spot, Perpetual, and Futures.
-        last_updated (datetime.datetime | Unset): Timestamp (ISO 8601) of when the conversion currency's current value
-            was referenced for this conversion.
-        volume_24h (float | Unset): Reported 24 hour volume in the specified currency.
-        percent_change_volume_24h (float | Unset): 24 hour volume change percentage in the specified currency. Only
-            applicable for fiat conversions.
-        num_transactions_24h (float | Unset): Total number of transactions in the past 24 hours. This field will return
-            null if not available.
-    """
+        Attributes:
+            convert_id (str | Unset): id of specified currency.
+            market_type (str | Unset): Type of market data being returned, such as Spot, Perpetual, and Futures.
+            last_updated (datetime.datetime | Unset): Timestamp (ISO 8601) of when the conversion currency's current value
+                was referenced for this conversion.
+            volume_24h (float | Unset): Reported 24 hour volume in the specified currency.
+            percent_change_volume_24h (float | Unset): 24 hour volume change percentage in the specified currency. Only
+                applicable for fiat conversions.
+            num_transactions_24h (float | Unset): Total number of transactions in the past 24 hours. This field will return
+                null if not available.
+     """
 
     convert_id: str | Unset = UNSET
     market_type: str | Unset = UNSET
@@ -36,6 +45,10 @@ class DexInfoQuote:
     percent_change_volume_24h: float | Unset = UNSET
     num_transactions_24h: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         convert_id = self.convert_id
@@ -52,9 +65,11 @@ class DexInfoQuote:
 
         num_transactions_24h = self.num_transactions_24h
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if convert_id is not UNSET:
             field_dict["convert_id"] = convert_id
         if market_type is not UNSET:
@@ -70,6 +85,8 @@ class DexInfoQuote:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
@@ -79,10 +96,13 @@ class DexInfoQuote:
 
         _last_updated = d.pop("last_updated", UNSET)
         last_updated: datetime.datetime | Unset
-        if isinstance(_last_updated, Unset):
+        if isinstance(_last_updated,  Unset):
             last_updated = UNSET
         else:
             last_updated = isoparse(_last_updated)
+
+
+
 
         volume_24h = d.pop("volume_24h", UNSET)
 
@@ -98,6 +118,7 @@ class DexInfoQuote:
             percent_change_volume_24h=percent_change_volume_24h,
             num_transactions_24h=num_transactions_24h,
         )
+
 
         dex_info_quote.additional_properties = d
         return dex_info_quote

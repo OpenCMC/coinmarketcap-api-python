@@ -1,78 +1,85 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.crypto_currency_exchange_dto import CryptoCurrencyExchangeDTO
-    from ..models.dex_token_signal_dto import DexTokenSignalDTO
-    from ..models.token_stats_dto import TokenStatsDTO
-    from ..models.token_top_pool_dto import TokenTopPoolDTO
+  from ..models.crypto_currency_exchange_dto import CryptoCurrencyExchangeDTO
+  from ..models.dex_token_signal_dto import DexTokenSignalDTO
+  from ..models.token_stats_dto import TokenStatsDTO
+  from ..models.token_top_pool_dto import TokenTopPoolDTO
+
+
+
 
 
 T = TypeVar("T", bound="TokenDetailDTO")
 
 
+
 @_attrs_define
 class TokenDetailDTO:
-    """Detailed token information
+    """ Detailed token information
 
-    Attributes:
-        n (str | Unset): Token name
-        sym (str | Unset): Token symbol
-        addr (str | Unset): Token address
-        plt (str | Unset): Platform name
-        pdex (str | Unset): Token platform dexer name (pdex)
-        pcid (int | Unset): Token platform crypto ID (pcid)
-        pid (int | Unset): Platform ID
-        dec (int | Unset): Token decimals
-        crt (str | Unset): Token creator address
-        own (str | Unset): Token owner address
-        rnc (str | Unset): Renounced address
-        web (str | Unset): Project website
-        tw (str | Unset): Twitter URL
-        tg (str | Unset): Telegram URL
-        lg (str | Unset): Logo URL
-        pub_at (str | Unset): Token publish timestamp
-        lch_at (str | Unset): Token launched timestamp
-        fdv (str | Unset): Fully Diluted Valuation
-        mcap (str | Unset): Market capitalization
-        ts (str | Unset): Total token supply
-        bs (str | Unset): Burned supply
-        cs (str | Unset): Circulating supply
-        liq_usd (str | Unset): Liquidity (USD)
-        liq (str | Unset): Liquidity (native)
-        hld (str | Unset): Holder count
-        p (str | Unset): Token price in USD
-        ph24h (str | Unset): 24h price high
-        pl24h (str | Unset): 24h price low
-        pt (str | Unset): Price last updated timestamp
-        fpt (str | Unset): Timestamp of the first time this token had a price
-        fpct (str | Unset): Timestamp when the first pool for this token was created
-        bcr (float | Unset): Bonding curve ratio
-        sts (list[TokenStatsDTO] | Unset): Token statistics
-        pls (list[TokenTopPoolDTO] | Unset): Top liquidity pools
-        turl (str | Unset): DEX trading URL
-        nps (str | Unset): Number of top pools
-        tsrc (str | Unset): Pool source
-        rl (str | Unset): Token risk level
-        lf (int | Unset): Listed flag (1 = listed, 0 = unlisted)
-        cid (int | Unset): Crypto currency ID
-        lmc (str | Unset): Listing market capitalization
-        lsmc (str | Unset): Listing self-reported market capitalization
-        lsrcs (str | Unset): Listing self-reported circulating supply
-        ltcs (str | Unset): Listing circulating supply
-        ltda (str | Unset): Listing token date added
-        cexs (list[CryptoCurrencyExchangeDTO] | Unset): Centralized exchange listings
-        sig (DexTokenSignalDTO | Unset): Token signal
-        ecs (int | Unset): Binance exclusive code, 1 - exclusive
-        la (int | Unset): show listed alert, 1-show,0-hide
-    """
+        Attributes:
+            n (str | Unset): Token name
+            sym (str | Unset): Token symbol
+            addr (str | Unset): Token address
+            plt (str | Unset): Platform name
+            pdex (str | Unset): Token platform dexer name (pdex)
+            pcid (int | Unset): Token platform crypto ID (pcid)
+            pid (int | Unset): Platform ID
+            dec (int | Unset): Token decimals
+            crt (str | Unset): Token creator address
+            own (str | Unset): Token owner address
+            rnc (str | Unset): Renounced address
+            web (str | Unset): Project website
+            tw (str | Unset): Twitter URL
+            tg (str | Unset): Telegram URL
+            lg (str | Unset): Logo URL
+            pub_at (str | Unset): Token publish timestamp
+            lch_at (str | Unset): Token launched timestamp
+            fdv (str | Unset): Fully Diluted Valuation
+            mcap (str | Unset): Market capitalization
+            ts (str | Unset): Total token supply
+            bs (str | Unset): Burned supply
+            cs (str | Unset): Circulating supply
+            liq_usd (str | Unset): Liquidity (USD)
+            liq (str | Unset): Liquidity (native)
+            hld (str | Unset): Holder count
+            p (str | Unset): Token price in USD
+            ph24h (str | Unset): 24h price high
+            pl24h (str | Unset): 24h price low
+            pt (str | Unset): Price last updated timestamp
+            fpt (str | Unset): Timestamp of the first time this token had a price
+            fpct (str | Unset): Timestamp when the first pool for this token was created
+            bcr (float | Unset): Bonding curve ratio
+            sts (list[TokenStatsDTO] | Unset): Token statistics
+            pls (list[TokenTopPoolDTO] | Unset): Top liquidity pools
+            turl (str | Unset): DEX trading URL
+            nps (str | Unset): Number of top pools
+            tsrc (str | Unset): Pool source
+            rl (str | Unset): Token risk level
+            lf (int | Unset): Listed flag (1 = listed, 0 = unlisted)
+            cid (int | Unset): Crypto currency ID
+            lmc (str | Unset): Listing market capitalization
+            lsmc (str | Unset): Listing self-reported market capitalization
+            lsrcs (str | Unset): Listing self-reported circulating supply
+            ltcs (str | Unset): Listing circulating supply
+            ltda (str | Unset): Listing token date added
+            cexs (list[CryptoCurrencyExchangeDTO] | Unset): Centralized exchange listings
+            sig (DexTokenSignalDTO | Unset): Token signal
+            ecs (int | Unset): Binance exclusive code, 1 - exclusive
+            la (int | Unset): show listed alert, 1-show,0-hide
+     """
 
     n: str | Unset = UNSET
     sym: str | Unset = UNSET
@@ -125,7 +132,15 @@ class TokenDetailDTO:
     la: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.crypto_currency_exchange_dto import CryptoCurrencyExchangeDTO
+        from ..models.dex_token_signal_dto import DexTokenSignalDTO
+        from ..models.token_stats_dto import TokenStatsDTO
+        from ..models.token_top_pool_dto import TokenTopPoolDTO
         n = self.n
 
         sym = self.sym
@@ -197,12 +212,16 @@ class TokenDetailDTO:
                 sts_item = sts_item_data.to_dict()
                 sts.append(sts_item)
 
+
+
         pls: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.pls, Unset):
             pls = []
             for pls_item_data in self.pls:
                 pls_item = pls_item_data.to_dict()
                 pls.append(pls_item)
+
+
 
         turl = self.turl
 
@@ -233,6 +252,8 @@ class TokenDetailDTO:
                 cexs_item = cexs_item_data.to_dict()
                 cexs.append(cexs_item)
 
+
+
         sig: dict[str, Any] | Unset = UNSET
         if not isinstance(self.sig, Unset):
             sig = self.sig.to_dict()
@@ -241,9 +262,11 @@ class TokenDetailDTO:
 
         la = self.la
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if n is not UNSET:
             field_dict["n"] = n
         if sym is not UNSET:
@@ -345,13 +368,14 @@ class TokenDetailDTO:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.crypto_currency_exchange_dto import CryptoCurrencyExchangeDTO
         from ..models.dex_token_signal_dto import DexTokenSignalDTO
         from ..models.token_stats_dto import TokenStatsDTO
         from ..models.token_top_pool_dto import TokenTopPoolDTO
-
         d = dict(src_dict)
         n = d.pop("n", UNSET)
 
@@ -424,7 +448,10 @@ class TokenDetailDTO:
             for sts_item_data in _sts:
                 sts_item = TokenStatsDTO.from_dict(sts_item_data)
 
+
+
                 sts.append(sts_item)
+
 
         _pls = d.pop("pls", UNSET)
         pls: list[TokenTopPoolDTO] | Unset = UNSET
@@ -433,7 +460,10 @@ class TokenDetailDTO:
             for pls_item_data in _pls:
                 pls_item = TokenTopPoolDTO.from_dict(pls_item_data)
 
+
+
                 pls.append(pls_item)
+
 
         turl = d.pop("turl", UNSET)
 
@@ -464,14 +494,20 @@ class TokenDetailDTO:
             for cexs_item_data in _cexs:
                 cexs_item = CryptoCurrencyExchangeDTO.from_dict(cexs_item_data)
 
+
+
                 cexs.append(cexs_item)
+
 
         _sig = d.pop("sig", UNSET)
         sig: DexTokenSignalDTO | Unset
-        if isinstance(_sig, Unset):
+        if isinstance(_sig,  Unset):
             sig = UNSET
         else:
             sig = DexTokenSignalDTO.from_dict(_sig)
+
+
+
 
         ecs = d.pop("ecs", UNSET)
 
@@ -528,6 +564,7 @@ class TokenDetailDTO:
             ecs=ecs,
             la=la,
         )
+
 
         token_detail_dto.additional_properties = d
         return token_detail_dto

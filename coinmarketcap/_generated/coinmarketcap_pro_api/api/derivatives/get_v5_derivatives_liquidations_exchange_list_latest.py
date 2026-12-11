@@ -1,23 +1,26 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.get_v5_derivatives_liquidations_exchange_list_latest_sort import (
-    GetV5DerivativesLiquidationsExchangeListLatestSort,
-)
-from ...models.get_v5_derivatives_liquidations_exchange_list_latest_sort_dir import (
-    GetV5DerivativesLiquidationsExchangeListLatestSortDir,
-)
+from ...types import Response, UNSET
+from ... import errors
+
+from ...models.get_v5_derivatives_liquidations_exchange_list_latest_sort import check_get_v5_derivatives_liquidations_exchange_list_latest_sort
+from ...models.get_v5_derivatives_liquidations_exchange_list_latest_sort import GetV5DerivativesLiquidationsExchangeListLatestSort
+from ...models.get_v5_derivatives_liquidations_exchange_list_latest_sort_dir import check_get_v5_derivatives_liquidations_exchange_list_latest_sort_dir
+from ...models.get_v5_derivatives_liquidations_exchange_list_latest_sort_dir import GetV5DerivativesLiquidationsExchangeListLatestSortDir
 from ...models.http_status_400_error_object import HTTPStatus400ErrorObject
 from ...models.http_status_401_error_object import HTTPStatus401ErrorObject
 from ...models.http_status_403_error_object import HTTPStatus403ErrorObject
 from ...models.http_status_429_error_object import HTTPStatus429ErrorObject
 from ...models.http_status_500_error_object import HTTPStatus500ErrorObject
 from ...models.liquidations_by_exchange_response_model import LiquidationsByExchangeResponseModel
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
@@ -25,13 +28,17 @@ def _get_kwargs(
     exchange_id: str | Unset = UNSET,
     exchange_slug: str | Unset = UNSET,
     skip_invalid: bool | Unset = False,
-    sort: GetV5DerivativesLiquidationsExchangeListLatestSort | Unset = "total_liquidations_24h",
-    sort_dir: GetV5DerivativesLiquidationsExchangeListLatestSortDir | Unset = "desc",
+    sort: GetV5DerivativesLiquidationsExchangeListLatestSort | Unset = 'total_liquidations_24h',
+    sort_dir: GetV5DerivativesLiquidationsExchangeListLatestSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    convert: str | Unset = "USD",
+    convert: str | Unset = 'USD',
     convert_id: str | Unset = UNSET,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -61,7 +68,9 @@ def _get_kwargs(
 
     params["convert_id"] = convert_id
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -69,47 +78,51 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> (
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | LiquidationsByExchangeResponseModel
-    | None
-):
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByExchangeResponseModel | None:
     if response.status_code == 200:
         response_200 = LiquidationsByExchangeResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
     if response.status_code == 400:
         response_400 = HTTPStatus400ErrorObject.from_dict(response.json())
 
+
+
         return response_400
 
     if response.status_code == 401:
         response_401 = HTTPStatus401ErrorObject.from_dict(response.json())
+
+
 
         return response_401
 
     if response.status_code == 403:
         response_403 = HTTPStatus403ErrorObject.from_dict(response.json())
 
+
+
         return response_403
 
     if response.status_code == 429:
         response_429 = HTTPStatus429ErrorObject.from_dict(response.json())
 
+
+
         return response_429
 
     if response.status_code == 500:
         response_500 = HTTPStatus500ErrorObject.from_dict(response.json())
+
+
 
         return response_500
 
@@ -119,16 +132,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | LiquidationsByExchangeResponseModel
-]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByExchangeResponseModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -143,21 +147,15 @@ def sync_detailed(
     exchange_id: str | Unset = UNSET,
     exchange_slug: str | Unset = UNSET,
     skip_invalid: bool | Unset = False,
-    sort: GetV5DerivativesLiquidationsExchangeListLatestSort | Unset = "total_liquidations_24h",
-    sort_dir: GetV5DerivativesLiquidationsExchangeListLatestSortDir | Unset = "desc",
+    sort: GetV5DerivativesLiquidationsExchangeListLatestSort | Unset = 'total_liquidations_24h',
+    sort_dir: GetV5DerivativesLiquidationsExchangeListLatestSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    convert: str | Unset = "USD",
+    convert: str | Unset = 'USD',
     convert_id: str | Unset = UNSET,
-) -> Response[
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | LiquidationsByExchangeResponseModel
-]:
-    """Latest Liquidations by Exchange
+
+) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByExchangeResponseModel]:
+    """ Latest Liquidations by Exchange
 
      Returns a paginated, sorted list of the derivatives exchanges that CoinMarketCap tracks, each with
     its perpetual and futures liquidation values over rolling 1-hour, 4-hour, and 24-hour windows. This
@@ -208,18 +206,20 @@ def sync_detailed(
 
     Returns:
         Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByExchangeResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         exchange_id=exchange_id,
-        exchange_slug=exchange_slug,
-        skip_invalid=skip_invalid,
-        sort=sort,
-        sort_dir=sort_dir,
-        start=start,
-        limit=limit,
-        convert=convert,
-        convert_id=convert_id,
+exchange_slug=exchange_slug,
+skip_invalid=skip_invalid,
+sort=sort,
+sort_dir=sort_dir,
+start=start,
+limit=limit,
+convert=convert,
+convert_id=convert_id,
+
     )
 
     response = client.get_httpx_client().request(
@@ -228,29 +228,21 @@ def sync_detailed(
 
     return _build_response(client=client, response=response)
 
-
 def sync(
     *,
     client: AuthenticatedClient | Client,
     exchange_id: str | Unset = UNSET,
     exchange_slug: str | Unset = UNSET,
     skip_invalid: bool | Unset = False,
-    sort: GetV5DerivativesLiquidationsExchangeListLatestSort | Unset = "total_liquidations_24h",
-    sort_dir: GetV5DerivativesLiquidationsExchangeListLatestSortDir | Unset = "desc",
+    sort: GetV5DerivativesLiquidationsExchangeListLatestSort | Unset = 'total_liquidations_24h',
+    sort_dir: GetV5DerivativesLiquidationsExchangeListLatestSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    convert: str | Unset = "USD",
+    convert: str | Unset = 'USD',
     convert_id: str | Unset = UNSET,
-) -> (
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | LiquidationsByExchangeResponseModel
-    | None
-):
-    """Latest Liquidations by Exchange
+
+) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByExchangeResponseModel | None:
+    """ Latest Liquidations by Exchange
 
      Returns a paginated, sorted list of the derivatives exchanges that CoinMarketCap tracks, each with
     its perpetual and futures liquidation values over rolling 1-hour, 4-hour, and 24-hour windows. This
@@ -301,21 +293,22 @@ def sync(
 
     Returns:
         HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByExchangeResponseModel
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        exchange_id=exchange_id,
-        exchange_slug=exchange_slug,
-        skip_invalid=skip_invalid,
-        sort=sort,
-        sort_dir=sort_dir,
-        start=start,
-        limit=limit,
-        convert=convert,
-        convert_id=convert_id,
-    ).parsed
+exchange_id=exchange_id,
+exchange_slug=exchange_slug,
+skip_invalid=skip_invalid,
+sort=sort,
+sort_dir=sort_dir,
+start=start,
+limit=limit,
+convert=convert,
+convert_id=convert_id,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
@@ -323,21 +316,15 @@ async def asyncio_detailed(
     exchange_id: str | Unset = UNSET,
     exchange_slug: str | Unset = UNSET,
     skip_invalid: bool | Unset = False,
-    sort: GetV5DerivativesLiquidationsExchangeListLatestSort | Unset = "total_liquidations_24h",
-    sort_dir: GetV5DerivativesLiquidationsExchangeListLatestSortDir | Unset = "desc",
+    sort: GetV5DerivativesLiquidationsExchangeListLatestSort | Unset = 'total_liquidations_24h',
+    sort_dir: GetV5DerivativesLiquidationsExchangeListLatestSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    convert: str | Unset = "USD",
+    convert: str | Unset = 'USD',
     convert_id: str | Unset = UNSET,
-) -> Response[
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | LiquidationsByExchangeResponseModel
-]:
-    """Latest Liquidations by Exchange
+
+) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByExchangeResponseModel]:
+    """ Latest Liquidations by Exchange
 
      Returns a paginated, sorted list of the derivatives exchanges that CoinMarketCap tracks, each with
     its perpetual and futures liquidation values over rolling 1-hour, 4-hour, and 24-hour windows. This
@@ -388,24 +375,27 @@ async def asyncio_detailed(
 
     Returns:
         Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByExchangeResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         exchange_id=exchange_id,
-        exchange_slug=exchange_slug,
-        skip_invalid=skip_invalid,
-        sort=sort,
-        sort_dir=sort_dir,
-        start=start,
-        limit=limit,
-        convert=convert,
-        convert_id=convert_id,
+exchange_slug=exchange_slug,
+skip_invalid=skip_invalid,
+sort=sort,
+sort_dir=sort_dir,
+start=start,
+limit=limit,
+convert=convert,
+convert_id=convert_id,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
@@ -413,22 +403,15 @@ async def asyncio(
     exchange_id: str | Unset = UNSET,
     exchange_slug: str | Unset = UNSET,
     skip_invalid: bool | Unset = False,
-    sort: GetV5DerivativesLiquidationsExchangeListLatestSort | Unset = "total_liquidations_24h",
-    sort_dir: GetV5DerivativesLiquidationsExchangeListLatestSortDir | Unset = "desc",
+    sort: GetV5DerivativesLiquidationsExchangeListLatestSort | Unset = 'total_liquidations_24h',
+    sort_dir: GetV5DerivativesLiquidationsExchangeListLatestSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    convert: str | Unset = "USD",
+    convert: str | Unset = 'USD',
     convert_id: str | Unset = UNSET,
-) -> (
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | LiquidationsByExchangeResponseModel
-    | None
-):
-    """Latest Liquidations by Exchange
+
+) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByExchangeResponseModel | None:
+    """ Latest Liquidations by Exchange
 
      Returns a paginated, sorted list of the derivatives exchanges that CoinMarketCap tracks, each with
     its perpetual and futures liquidation values over rolling 1-hour, 4-hour, and 24-hour windows. This
@@ -479,19 +462,19 @@ async def asyncio(
 
     Returns:
         HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByExchangeResponseModel
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            exchange_id=exchange_id,
-            exchange_slug=exchange_slug,
-            skip_invalid=skip_invalid,
-            sort=sort,
-            sort_dir=sort_dir,
-            start=start,
-            limit=limit,
-            convert=convert,
-            convert_id=convert_id,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+exchange_id=exchange_id,
+exchange_slug=exchange_slug,
+skip_invalid=skip_invalid,
+sort=sort,
+sort_dir=sort_dir,
+start=start,
+limit=limit,
+convert=convert,
+convert_id=convert_id,
+
+    )).parsed

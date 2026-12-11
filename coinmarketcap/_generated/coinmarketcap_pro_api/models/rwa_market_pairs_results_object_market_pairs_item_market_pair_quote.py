@@ -1,37 +1,48 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.rwa_market_pairs_results_object_market_pairs_item_market_pair_quote_currency_type import (
-    RWAMarketPairsResultsObjectMarketPairsItemMarketPairQuoteCurrencyType,
-    check_rwa_market_pairs_results_object_market_pairs_item_market_pair_quote_currency_type,
-)
 from ..types import UNSET, Unset
+
+from ..models.rwa_market_pairs_results_object_market_pairs_item_market_pair_quote_currency_type import check_rwa_market_pairs_results_object_market_pairs_item_market_pair_quote_currency_type
+from ..models.rwa_market_pairs_results_object_market_pairs_item_market_pair_quote_currency_type import RWAMarketPairsResultsObjectMarketPairsItemMarketPairQuoteCurrencyType
+from ..types import UNSET, Unset
+from typing import cast
+
+
+
+
+
 
 T = TypeVar("T", bound="RWAMarketPairsResultsObjectMarketPairsItemMarketPairQuote")
 
 
+
 @_attrs_define
 class RWAMarketPairsResultsObjectMarketPairsItemMarketPairQuote:
-    """Quote side of the pair.
+    """ Quote side of the pair.
 
-    Attributes:
-        crypto_id (int | Unset): Underlying token's CoinMarketCap cryptocurrency ID. Example: 825.
-        symbol (str | Unset): Symbol. Example: USDT.
-        exchange_symbol (str | Unset): Symbol as the exchange labels it. Example: USDT.
-        currency_type (RWAMarketPairsResultsObjectMarketPairsItemMarketPairQuoteCurrencyType | Unset): Currency type.
-            One of `cryptocurrency`, `fiat`. Example: cryptocurrency.
-    """
+        Attributes:
+            crypto_id (int | Unset): Underlying token's CoinMarketCap cryptocurrency ID. Example: 825.
+            symbol (str | Unset): Symbol. Example: USDT.
+            exchange_symbol (str | Unset): Symbol as the exchange labels it. Example: USDT.
+            currency_type (RWAMarketPairsResultsObjectMarketPairsItemMarketPairQuoteCurrencyType | Unset): Currency type.
+                One of `cryptocurrency`, `fiat`. Example: cryptocurrency.
+     """
 
     crypto_id: int | Unset = UNSET
     symbol: str | Unset = UNSET
     exchange_symbol: str | Unset = UNSET
     currency_type: RWAMarketPairsResultsObjectMarketPairsItemMarketPairQuoteCurrencyType | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         crypto_id = self.crypto_id
@@ -44,9 +55,12 @@ class RWAMarketPairsResultsObjectMarketPairsItemMarketPairQuote:
         if not isinstance(self.currency_type, Unset):
             currency_type = self.currency_type
 
+
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if crypto_id is not UNSET:
             field_dict["crypto_id"] = crypto_id
         if symbol is not UNSET:
@@ -57,6 +71,8 @@ class RWAMarketPairsResultsObjectMarketPairsItemMarketPairQuote:
             field_dict["currency_type"] = currency_type
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -69,12 +85,13 @@ class RWAMarketPairsResultsObjectMarketPairsItemMarketPairQuote:
 
         _currency_type = d.pop("currency_type", UNSET)
         currency_type: RWAMarketPairsResultsObjectMarketPairsItemMarketPairQuoteCurrencyType | Unset
-        if isinstance(_currency_type, Unset):
+        if isinstance(_currency_type,  Unset):
             currency_type = UNSET
         else:
-            currency_type = check_rwa_market_pairs_results_object_market_pairs_item_market_pair_quote_currency_type(
-                _currency_type
-            )
+            currency_type = check_rwa_market_pairs_results_object_market_pairs_item_market_pair_quote_currency_type(_currency_type)
+
+
+
 
         rwa_market_pairs_results_object_market_pairs_item_market_pair_quote = cls(
             crypto_id=crypto_id,
@@ -82,6 +99,7 @@ class RWAMarketPairsResultsObjectMarketPairsItemMarketPairQuote:
             exchange_symbol=exchange_symbol,
             currency_type=currency_type,
         )
+
 
         rwa_market_pairs_results_object_market_pairs_item_market_pair_quote.additional_properties = d
         return rwa_market_pairs_results_object_market_pairs_item_market_pair_quote

@@ -1,41 +1,48 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.bn_security_extra_info_dto import BnSecurityExtraInfoDTO
-    from ..models.display_item import DisplayItem
-    from ..models.security_item import SecurityItem
+  from ..models.bn_security_extra_info_dto import BnSecurityExtraInfoDTO
+  from ..models.display_item import DisplayItem
+  from ..models.security_item import SecurityItem
+
+
+
 
 
 T = TypeVar("T", bound="TokenSecurityResponseDTO")
 
 
+
 @_attrs_define
 class TokenSecurityResponseDTO:
-    """Token security response
+    """ Token security response
 
-    Attributes:
-        platform_name (str | Unset): Platform name Example: ethereum.
-        platform_id (int | Unset): Platform ID Example: 1.
-        token_contract_address (str | Unset): Token contract address Example: 0xabc123....
-        security_level (str | Unset): Overall security level
-        category_level (str | Unset): Overall category level
-        security_batch_level (int | Unset): Overall security batch level
-        extra (BnSecurityExtraInfoDTO | Unset): Extra security metadata provided by external vendors or on-chain
-            analysis
-        security_items (list[SecurityItem] | Unset): Detailed security items
-        evm_display (DisplayItem | Unset): Security item display flags for EVM or Solana
-        solana_display (DisplayItem | Unset): Security item display flags for EVM or Solana
-        exist (bool | Unset): token security exist
-        tags (list[str] | Unset): token security exist
-    """
+        Attributes:
+            platform_name (str | Unset): Platform name Example: ethereum.
+            platform_id (int | Unset): Platform ID Example: 1.
+            token_contract_address (str | Unset): Token contract address Example: 0xabc123....
+            security_level (str | Unset): Overall security level
+            category_level (str | Unset): Overall category level
+            security_batch_level (int | Unset): Overall security batch level
+            extra (BnSecurityExtraInfoDTO | Unset): Extra security metadata provided by external vendors or on-chain
+                analysis
+            security_items (list[SecurityItem] | Unset): Detailed security items
+            evm_display (DisplayItem | Unset): Security item display flags for EVM or Solana
+            solana_display (DisplayItem | Unset): Security item display flags for EVM or Solana
+            exist (bool | Unset): token security exist
+            tags (list[str] | Unset): token security exist
+     """
 
     platform_name: str | Unset = UNSET
     platform_id: int | Unset = UNSET
@@ -51,7 +58,14 @@ class TokenSecurityResponseDTO:
     tags: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.bn_security_extra_info_dto import BnSecurityExtraInfoDTO
+        from ..models.display_item import DisplayItem
+        from ..models.security_item import SecurityItem
         platform_name = self.platform_name
 
         platform_id = self.platform_id
@@ -75,6 +89,8 @@ class TokenSecurityResponseDTO:
                 security_items_item = security_items_item_data.to_dict()
                 security_items.append(security_items_item)
 
+
+
         evm_display: dict[str, Any] | Unset = UNSET
         if not isinstance(self.evm_display, Unset):
             evm_display = self.evm_display.to_dict()
@@ -89,9 +105,13 @@ class TokenSecurityResponseDTO:
         if not isinstance(self.tags, Unset):
             tags = self.tags
 
+
+
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if platform_name is not UNSET:
             field_dict["platformName"] = platform_name
         if platform_id is not UNSET:
@@ -119,12 +139,13 @@ class TokenSecurityResponseDTO:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.bn_security_extra_info_dto import BnSecurityExtraInfoDTO
         from ..models.display_item import DisplayItem
         from ..models.security_item import SecurityItem
-
         d = dict(src_dict)
         platform_name = d.pop("platformName", UNSET)
 
@@ -140,10 +161,13 @@ class TokenSecurityResponseDTO:
 
         _extra = d.pop("extra", UNSET)
         extra: BnSecurityExtraInfoDTO | Unset
-        if isinstance(_extra, Unset):
+        if isinstance(_extra,  Unset):
             extra = UNSET
         else:
             extra = BnSecurityExtraInfoDTO.from_dict(_extra)
+
+
+
 
         _security_items = d.pop("securityItems", UNSET)
         security_items: list[SecurityItem] | Unset = UNSET
@@ -152,25 +176,35 @@ class TokenSecurityResponseDTO:
             for security_items_item_data in _security_items:
                 security_items_item = SecurityItem.from_dict(security_items_item_data)
 
+
+
                 security_items.append(security_items_item)
+
 
         _evm_display = d.pop("evmDisplay", UNSET)
         evm_display: DisplayItem | Unset
-        if isinstance(_evm_display, Unset):
+        if isinstance(_evm_display,  Unset):
             evm_display = UNSET
         else:
             evm_display = DisplayItem.from_dict(_evm_display)
 
+
+
+
         _solana_display = d.pop("solanaDisplay", UNSET)
         solana_display: DisplayItem | Unset
-        if isinstance(_solana_display, Unset):
+        if isinstance(_solana_display,  Unset):
             solana_display = UNSET
         else:
             solana_display = DisplayItem.from_dict(_solana_display)
 
+
+
+
         exist = d.pop("exist", UNSET)
 
         tags = cast(list[str], d.pop("tags", UNSET))
+
 
         token_security_response_dto = cls(
             platform_name=platform_name,
@@ -186,6 +220,7 @@ class TokenSecurityResponseDTO:
             exist=exist,
             tags=tags,
         )
+
 
         token_security_response_dto.additional_properties = d
         return token_security_response_dto

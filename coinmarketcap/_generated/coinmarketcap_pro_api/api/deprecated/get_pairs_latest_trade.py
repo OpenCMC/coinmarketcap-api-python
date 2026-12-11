@@ -1,12 +1,17 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.v4dex_pairs_trade_latest_response_model import V4DEXPairsTradeLatestResponseModel
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
@@ -16,9 +21,13 @@ def _get_kwargs(
     network_slug: str | Unset = UNSET,
     aux: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-    skip_invalid: str | Unset = "true",
-    reverse_order: str | Unset = "false",
+    skip_invalid: str | Unset = 'true',
+    reverse_order: str | Unset = 'false',
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -36,7 +45,9 @@ def _get_kwargs(
 
     params["reverse_order"] = reverse_order
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -44,14 +55,16 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> V4DEXPairsTradeLatestResponseModel | None:
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> V4DEXPairsTradeLatestResponseModel | None:
     if response.status_code == 200:
         response_200 = V4DEXPairsTradeLatestResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
@@ -61,9 +74,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[V4DEXPairsTradeLatestResponseModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[V4DEXPairsTradeLatestResponseModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -80,10 +91,11 @@ def sync_detailed(
     network_slug: str | Unset = UNSET,
     aux: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-    skip_invalid: str | Unset = "true",
-    reverse_order: str | Unset = "false",
+    skip_invalid: str | Unset = 'true',
+    reverse_order: str | Unset = 'false',
+
 ) -> Response[V4DEXPairsTradeLatestResponseModel]:
-    r"""Trades Latest
+    r""" Trades Latest
 
      Returns up to the latest 100 trades for 1 spot pair. Use the \"convert\" option to return market
     values in multiple fiat and cryptocurrency conversions in the same call.
@@ -103,16 +115,18 @@ def sync_detailed(
 
     Returns:
         Response[V4DEXPairsTradeLatestResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         contract_address=contract_address,
-        network_id=network_id,
-        network_slug=network_slug,
-        aux=aux,
-        convert_id=convert_id,
-        skip_invalid=skip_invalid,
-        reverse_order=reverse_order,
+network_id=network_id,
+network_slug=network_slug,
+aux=aux,
+convert_id=convert_id,
+skip_invalid=skip_invalid,
+reverse_order=reverse_order,
+
     )
 
     response = client.get_httpx_client().request(
@@ -120,7 +134,6 @@ def sync_detailed(
     )
 
     return _build_response(client=client, response=response)
-
 
 def sync(
     *,
@@ -130,10 +143,11 @@ def sync(
     network_slug: str | Unset = UNSET,
     aux: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-    skip_invalid: str | Unset = "true",
-    reverse_order: str | Unset = "false",
+    skip_invalid: str | Unset = 'true',
+    reverse_order: str | Unset = 'false',
+
 ) -> V4DEXPairsTradeLatestResponseModel | None:
-    r"""Trades Latest
+    r""" Trades Latest
 
      Returns up to the latest 100 trades for 1 spot pair. Use the \"convert\" option to return market
     values in multiple fiat and cryptocurrency conversions in the same call.
@@ -153,19 +167,20 @@ def sync(
 
     Returns:
         V4DEXPairsTradeLatestResponseModel
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        contract_address=contract_address,
-        network_id=network_id,
-        network_slug=network_slug,
-        aux=aux,
-        convert_id=convert_id,
-        skip_invalid=skip_invalid,
-        reverse_order=reverse_order,
-    ).parsed
+contract_address=contract_address,
+network_id=network_id,
+network_slug=network_slug,
+aux=aux,
+convert_id=convert_id,
+skip_invalid=skip_invalid,
+reverse_order=reverse_order,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
@@ -175,10 +190,11 @@ async def asyncio_detailed(
     network_slug: str | Unset = UNSET,
     aux: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-    skip_invalid: str | Unset = "true",
-    reverse_order: str | Unset = "false",
+    skip_invalid: str | Unset = 'true',
+    reverse_order: str | Unset = 'false',
+
 ) -> Response[V4DEXPairsTradeLatestResponseModel]:
-    r"""Trades Latest
+    r""" Trades Latest
 
      Returns up to the latest 100 trades for 1 spot pair. Use the \"convert\" option to return market
     values in multiple fiat and cryptocurrency conversions in the same call.
@@ -198,22 +214,25 @@ async def asyncio_detailed(
 
     Returns:
         Response[V4DEXPairsTradeLatestResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         contract_address=contract_address,
-        network_id=network_id,
-        network_slug=network_slug,
-        aux=aux,
-        convert_id=convert_id,
-        skip_invalid=skip_invalid,
-        reverse_order=reverse_order,
+network_id=network_id,
+network_slug=network_slug,
+aux=aux,
+convert_id=convert_id,
+skip_invalid=skip_invalid,
+reverse_order=reverse_order,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
@@ -223,10 +242,11 @@ async def asyncio(
     network_slug: str | Unset = UNSET,
     aux: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-    skip_invalid: str | Unset = "true",
-    reverse_order: str | Unset = "false",
+    skip_invalid: str | Unset = 'true',
+    reverse_order: str | Unset = 'false',
+
 ) -> V4DEXPairsTradeLatestResponseModel | None:
-    r"""Trades Latest
+    r""" Trades Latest
 
      Returns up to the latest 100 trades for 1 spot pair. Use the \"convert\" option to return market
     values in multiple fiat and cryptocurrency conversions in the same call.
@@ -246,17 +266,17 @@ async def asyncio(
 
     Returns:
         V4DEXPairsTradeLatestResponseModel
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            contract_address=contract_address,
-            network_id=network_id,
-            network_slug=network_slug,
-            aux=aux,
-            convert_id=convert_id,
-            skip_invalid=skip_invalid,
-            reverse_order=reverse_order,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+contract_address=contract_address,
+network_id=network_id,
+network_slug=network_slug,
+aux=aux,
+convert_id=convert_id,
+skip_invalid=skip_invalid,
+reverse_order=reverse_order,
+
+    )).parsed

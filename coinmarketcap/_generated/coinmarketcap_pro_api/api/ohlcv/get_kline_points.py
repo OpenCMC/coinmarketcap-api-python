@@ -1,12 +1,17 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.v1k_line_points_response_model import V1KLinePointsResponseModel
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
@@ -19,7 +24,11 @@ def _get_kwargs(
     unit: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     pm: str | Unset = UNSET,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -39,7 +48,9 @@ def _get_kwargs(
 
     params["pm"] = pm
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -47,14 +58,16 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> V1KLinePointsResponseModel | None:
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> V1KLinePointsResponseModel | None:
     if response.status_code == 200:
         response_200 = V1KLinePointsResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
@@ -64,9 +77,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[V1KLinePointsResponseModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[V1KLinePointsResponseModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -86,8 +97,9 @@ def sync_detailed(
     unit: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     pm: str | Unset = UNSET,
+
 ) -> Response[V1KLinePointsResponseModel]:
-    r"""Get K-line points
+    r""" Get K-line points
 
      Get K-line price points for a token.
 
@@ -128,17 +140,19 @@ def sync_detailed(
 
     Returns:
         Response[V1KLinePointsResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         platform=platform,
-        address=address,
-        interval=interval,
-        from_=from_,
-        to=to,
-        unit=unit,
-        limit=limit,
-        pm=pm,
+address=address,
+interval=interval,
+from_=from_,
+to=to,
+unit=unit,
+limit=limit,
+pm=pm,
+
     )
 
     response = client.get_httpx_client().request(
@@ -146,7 +160,6 @@ def sync_detailed(
     )
 
     return _build_response(client=client, response=response)
-
 
 def sync(
     *,
@@ -159,8 +172,9 @@ def sync(
     unit: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     pm: str | Unset = UNSET,
+
 ) -> V1KLinePointsResponseModel | None:
-    r"""Get K-line points
+    r""" Get K-line points
 
      Get K-line price points for a token.
 
@@ -201,20 +215,21 @@ def sync(
 
     Returns:
         V1KLinePointsResponseModel
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        platform=platform,
-        address=address,
-        interval=interval,
-        from_=from_,
-        to=to,
-        unit=unit,
-        limit=limit,
-        pm=pm,
-    ).parsed
+platform=platform,
+address=address,
+interval=interval,
+from_=from_,
+to=to,
+unit=unit,
+limit=limit,
+pm=pm,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
@@ -227,8 +242,9 @@ async def asyncio_detailed(
     unit: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     pm: str | Unset = UNSET,
+
 ) -> Response[V1KLinePointsResponseModel]:
-    r"""Get K-line points
+    r""" Get K-line points
 
      Get K-line price points for a token.
 
@@ -269,23 +285,26 @@ async def asyncio_detailed(
 
     Returns:
         Response[V1KLinePointsResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         platform=platform,
-        address=address,
-        interval=interval,
-        from_=from_,
-        to=to,
-        unit=unit,
-        limit=limit,
-        pm=pm,
+address=address,
+interval=interval,
+from_=from_,
+to=to,
+unit=unit,
+limit=limit,
+pm=pm,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
@@ -298,8 +317,9 @@ async def asyncio(
     unit: str | Unset = UNSET,
     limit: int | Unset = UNSET,
     pm: str | Unset = UNSET,
+
 ) -> V1KLinePointsResponseModel | None:
-    r"""Get K-line points
+    r""" Get K-line points
 
      Get K-line price points for a token.
 
@@ -340,18 +360,18 @@ async def asyncio(
 
     Returns:
         V1KLinePointsResponseModel
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            platform=platform,
-            address=address,
-            interval=interval,
-            from_=from_,
-            to=to,
-            unit=unit,
-            limit=limit,
-            pm=pm,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+platform=platform,
+address=address,
+interval=interval,
+from_=from_,
+to=to,
+unit=unit,
+limit=limit,
+pm=pm,
+
+    )).parsed

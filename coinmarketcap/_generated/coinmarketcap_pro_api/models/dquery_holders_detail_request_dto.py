@@ -1,33 +1,45 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="DqueryHoldersDetailRequestDTO")
+
 
 
 @_attrs_define
 class DqueryHoldersDetailRequestDTO:
-    """holders detail request
+    """ holders detail request
 
-    Attributes:
-        token_address (str | Unset): Token contract address Example: 0x1234567890abcdef1234567890abcdef12345678.
-        wallet_address (str | Unset): Wallet address Example: 0xabcdef1234567890abcdef1234567890abcdef12.
-        platform (str | Unset): Blockchain platform Example: ethereum.
-        tag (str | Unset): tag enum [tag_all, tag_kol, tag_smart_money, tag_whale, tag_bot, tag_sniper, tag_dev]
-            Example: tag_all.
-    """
+        Attributes:
+            token_address (str | Unset): Token contract address Example: 0x1234567890abcdef1234567890abcdef12345678.
+            wallet_address (str | Unset): Wallet address Example: 0xabcdef1234567890abcdef1234567890abcdef12.
+            platform (str | Unset): Blockchain platform Example: ethereum.
+            tag (str | Unset): tag enum [tag_all, tag_kol, tag_smart_money, tag_whale, tag_bot, tag_sniper, tag_dev]
+                Example: tag_all.
+     """
 
     token_address: str | Unset = UNSET
     wallet_address: str | Unset = UNSET
     platform: str | Unset = UNSET
     tag: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         token_address = self.token_address
@@ -38,9 +50,11 @@ class DqueryHoldersDetailRequestDTO:
 
         tag = self.tag
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if token_address is not UNSET:
             field_dict["tokenAddress"] = token_address
         if wallet_address is not UNSET:
@@ -51,6 +65,8 @@ class DqueryHoldersDetailRequestDTO:
             field_dict["tag"] = tag
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -69,6 +85,7 @@ class DqueryHoldersDetailRequestDTO:
             platform=platform,
             tag=tag,
         )
+
 
         dquery_holders_detail_request_dto.additional_properties = d
         return dquery_holders_detail_request_dto

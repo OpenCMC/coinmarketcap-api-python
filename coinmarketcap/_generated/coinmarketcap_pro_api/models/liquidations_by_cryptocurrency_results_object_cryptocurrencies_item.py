@@ -1,34 +1,39 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.liquidations_by_cryptocurrency_results_object_cryptocurrencies_item_quotes_item import (
-        LiquidationsByCryptocurrencyResultsObjectCryptocurrenciesItemQuotesItem,
-    )
+  from ..models.liquidations_by_cryptocurrency_results_object_cryptocurrencies_item_quotes_item import LiquidationsByCryptocurrencyResultsObjectCryptocurrenciesItemQuotesItem
+
+
+
 
 
 T = TypeVar("T", bound="LiquidationsByCryptocurrencyResultsObjectCryptocurrenciesItem")
 
 
+
 @_attrs_define
 class LiquidationsByCryptocurrencyResultsObjectCryptocurrenciesItem:
-    """
-    Attributes:
-        crypto_id (int | Unset): CoinMarketCap cryptocurrency ID. Example: 1.
-        name (str | Unset): Cryptocurrency name. Example: Bitcoin.
-        symbol (str | Unset): Cryptocurrency symbol. Example: BTC.
-        slug (str | Unset): Cryptocurrency slug. Example: bitcoin.
-        cmc_rank (int | Unset): The coin's CoinMarketCap market-cap rank. Example: 1.
-        quotes (list[LiquidationsByCryptocurrencyResultsObjectCryptocurrenciesItemQuotesItem] | Unset): One entry per
-            requested convert currency.
-    """
+    """ 
+        Attributes:
+            crypto_id (int | Unset): CoinMarketCap cryptocurrency ID. Example: 1.
+            name (str | Unset): Cryptocurrency name. Example: Bitcoin.
+            symbol (str | Unset): Cryptocurrency symbol. Example: BTC.
+            slug (str | Unset): Cryptocurrency slug. Example: bitcoin.
+            cmc_rank (int | Unset): The coin's CoinMarketCap market-cap rank. Example: 1.
+            quotes (list[LiquidationsByCryptocurrencyResultsObjectCryptocurrenciesItemQuotesItem] | Unset): One entry per
+                requested convert currency.
+     """
 
     crypto_id: int | Unset = UNSET
     name: str | Unset = UNSET
@@ -38,7 +43,12 @@ class LiquidationsByCryptocurrencyResultsObjectCryptocurrenciesItem:
     quotes: list[LiquidationsByCryptocurrencyResultsObjectCryptocurrenciesItemQuotesItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.liquidations_by_cryptocurrency_results_object_cryptocurrencies_item_quotes_item import LiquidationsByCryptocurrencyResultsObjectCryptocurrenciesItemQuotesItem
         crypto_id = self.crypto_id
 
         name = self.name
@@ -56,9 +66,13 @@ class LiquidationsByCryptocurrencyResultsObjectCryptocurrenciesItem:
                 quotes_item = quotes_item_data.to_dict()
                 quotes.append(quotes_item)
 
+
+
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if crypto_id is not UNSET:
             field_dict["crypto_id"] = crypto_id
         if name is not UNSET:
@@ -74,12 +88,11 @@ class LiquidationsByCryptocurrencyResultsObjectCryptocurrenciesItem:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.liquidations_by_cryptocurrency_results_object_cryptocurrencies_item_quotes_item import (
-            LiquidationsByCryptocurrencyResultsObjectCryptocurrenciesItemQuotesItem,
-        )
-
+        from ..models.liquidations_by_cryptocurrency_results_object_cryptocurrencies_item_quotes_item import LiquidationsByCryptocurrencyResultsObjectCryptocurrenciesItemQuotesItem
         d = dict(src_dict)
         crypto_id = d.pop("crypto_id", UNSET)
 
@@ -96,11 +109,12 @@ class LiquidationsByCryptocurrencyResultsObjectCryptocurrenciesItem:
         if _quotes is not UNSET:
             quotes = []
             for quotes_item_data in _quotes:
-                quotes_item = LiquidationsByCryptocurrencyResultsObjectCryptocurrenciesItemQuotesItem.from_dict(
-                    quotes_item_data
-                )
+                quotes_item = LiquidationsByCryptocurrencyResultsObjectCryptocurrenciesItemQuotesItem.from_dict(quotes_item_data)
+
+
 
                 quotes.append(quotes_item)
+
 
         liquidations_by_cryptocurrency_results_object_cryptocurrencies_item = cls(
             crypto_id=crypto_id,
@@ -110,6 +124,7 @@ class LiquidationsByCryptocurrencyResultsObjectCryptocurrenciesItem:
             cmc_rank=cmc_rank,
             quotes=quotes,
         )
+
 
         liquidations_by_cryptocurrency_results_object_cryptocurrencies_item.additional_properties = d
         return liquidations_by_cryptocurrency_results_object_cryptocurrencies_item

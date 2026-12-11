@@ -1,37 +1,46 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
+
+from ..types import UNSET, Unset
+from dateutil.parser import isoparse
+from typing import cast
+import datetime
+
+
+
+
+
 
 T = TypeVar("T", bound="LiquidationsTotalResultsObjectQuotesItem")
 
 
+
 @_attrs_define
 class LiquidationsTotalResultsObjectQuotesItem:
-    """
-    Attributes:
-        crypto_id (int | Unset): CoinMarketCap ID of the convert currency (e.g. `2781` for USD). Always present.
-            Example: 2781.
-        symbol (str | Unset): Symbol of the convert currency (e.g. `USD`). Always present. Example: USD.
-        total_liquidations_1h (float | Unset): Total notional liquidated in the rolling 1h window, in the convert
-            currency.
-        long_liquidations_1h (float | Unset): Longs liquidated (forced sells) in the rolling 1h window.
-        short_liquidations_1h (float | Unset): Shorts liquidated (forced buys) in the rolling 1h window.
-        total_liquidations_4h (float | Unset): Total notional liquidated in the rolling 4h window.
-        long_liquidations_4h (float | Unset): Longs liquidated (forced sells) in the rolling 4h window.
-        short_liquidations_4h (float | Unset): Shorts liquidated (forced buys) in the rolling 4h window.
-        total_liquidations_24h (float | Unset): Total notional liquidated in the rolling 24h window.
-        long_liquidations_24h (float | Unset): Longs liquidated (forced sells) in the rolling 24h window.
-        short_liquidations_24h (float | Unset): Shorts liquidated (forced buys) in the rolling 24h window.
-        last_updated (datetime.datetime | Unset): ISO 8601 timestamp of the last aggregation for this quote.
-    """
+    """ 
+        Attributes:
+            crypto_id (int | Unset): CoinMarketCap ID of the convert currency (e.g. `2781` for USD). Always present.
+                Example: 2781.
+            symbol (str | Unset): Symbol of the convert currency (e.g. `USD`). Always present. Example: USD.
+            total_liquidations_1h (float | Unset): Total notional liquidated in the rolling 1h window, in the convert
+                currency.
+            long_liquidations_1h (float | Unset): Longs liquidated (forced sells) in the rolling 1h window.
+            short_liquidations_1h (float | Unset): Shorts liquidated (forced buys) in the rolling 1h window.
+            total_liquidations_4h (float | Unset): Total notional liquidated in the rolling 4h window.
+            long_liquidations_4h (float | Unset): Longs liquidated (forced sells) in the rolling 4h window.
+            short_liquidations_4h (float | Unset): Shorts liquidated (forced buys) in the rolling 4h window.
+            total_liquidations_24h (float | Unset): Total notional liquidated in the rolling 24h window.
+            long_liquidations_24h (float | Unset): Longs liquidated (forced sells) in the rolling 24h window.
+            short_liquidations_24h (float | Unset): Shorts liquidated (forced buys) in the rolling 24h window.
+            last_updated (datetime.datetime | Unset): ISO 8601 timestamp of the last aggregation for this quote.
+     """
 
     crypto_id: int | Unset = UNSET
     symbol: str | Unset = UNSET
@@ -46,6 +55,10 @@ class LiquidationsTotalResultsObjectQuotesItem:
     short_liquidations_24h: float | Unset = UNSET
     last_updated: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         crypto_id = self.crypto_id
@@ -74,9 +87,11 @@ class LiquidationsTotalResultsObjectQuotesItem:
         if not isinstance(self.last_updated, Unset):
             last_updated = self.last_updated.isoformat()
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if crypto_id is not UNSET:
             field_dict["crypto_id"] = crypto_id
         if symbol is not UNSET:
@@ -103,6 +118,8 @@ class LiquidationsTotalResultsObjectQuotesItem:
             field_dict["last_updated"] = last_updated
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -131,10 +148,13 @@ class LiquidationsTotalResultsObjectQuotesItem:
 
         _last_updated = d.pop("last_updated", UNSET)
         last_updated: datetime.datetime | Unset
-        if isinstance(_last_updated, Unset):
+        if isinstance(_last_updated,  Unset):
             last_updated = UNSET
         else:
             last_updated = isoparse(_last_updated)
+
+
+
 
         liquidations_total_results_object_quotes_item = cls(
             crypto_id=crypto_id,
@@ -150,6 +170,7 @@ class LiquidationsTotalResultsObjectQuotesItem:
             short_liquidations_24h=short_liquidations_24h,
             last_updated=last_updated,
         )
+
 
         liquidations_total_results_object_quotes_item.additional_properties = d
         return liquidations_total_results_object_quotes_item

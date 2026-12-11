@@ -1,30 +1,43 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
+
 T = TypeVar("T", bound="FiatMapFiatObject")
+
 
 
 @_attrs_define
 class FiatMapFiatObject:
-    """Fiat object for each result
+    """ Fiat object for each result
 
-    Attributes:
-        id (int): The unique CoinMarketCap ID for this asset. Example: 2781.
-        name (str): The name of this asset. Example: United States Dollar.
-        sign (str): The currency sign for this asset. Example: $.
-        symbol (str): The ticker symbol for this asset, always in all caps. Example: USD.
-    """
+        Attributes:
+            id (int): The unique CoinMarketCap ID for this asset. Example: 2781.
+            name (str): The name of this asset. Example: United States Dollar.
+            sign (str): The currency sign for this asset. Example: $.
+            symbol (str): The ticker symbol for this asset, always in all caps. Example: USD.
+     """
 
     id: int
     name: str
     sign: str
     symbol: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
@@ -35,18 +48,19 @@ class FiatMapFiatObject:
 
         symbol = self.symbol
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "id": id,
-                "name": name,
-                "sign": sign,
-                "symbol": symbol,
-            }
-        )
+        field_dict.update({
+            "id": id,
+            "name": name,
+            "sign": sign,
+            "symbol": symbol,
+        })
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -65,6 +79,7 @@ class FiatMapFiatObject:
             sign=sign,
             symbol=symbol,
         )
+
 
         fiat_map_fiat_object.additional_properties = d
         return fiat_map_fiat_object

@@ -1,50 +1,58 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="SearchResultDTO")
+
 
 
 @_attrs_define
 class SearchResultDTO:
-    """
-    Attributes:
-        plt_id (int | Unset):
-        plt (str | Unset):
-        plti (int | Unset):
-        n (str | Unset):
-        s (str | Unset):
-        addr (str | Unset):
-        pt (str | Unset):
-        lt (str | Unset):
-        w (str | Unset):
-        x (str | Unset):
-        l (str | Unset):
-        pu (str | Unset):
-        pc24h (float | Unset):
-        dec (int | Unset):
-        tsup (str | Unset):
-        fpt (str | Unset):
-        fpct (str | Unset):
-        v24h (float | Unset):
-        fdv (float | Unset):
-        mc (float | Unset):
-        liq (float | Unset):
-        ts (str | Unset):
-        lf (int | Unset):
-        cid (int | Unset):
-        bn_cid (str | Unset):
-        ut24h (str | Unset):
-        ecs (int | Unset): Binance exclusive code, 1 - exclusive
-        ssc (float | Unset): Search relevance score
-        pin (str | Unset): Comma-separated pinned types based on sort fields: ido,alpha,trending or null
-    """
+    """ 
+        Attributes:
+            plt_id (int | Unset):
+            plt (str | Unset):
+            plti (int | Unset):
+            n (str | Unset):
+            s (str | Unset):
+            addr (str | Unset):
+            pt (str | Unset):
+            lt (str | Unset):
+            w (str | Unset):
+            x (str | Unset):
+            l (str | Unset):
+            pu (str | Unset):
+            pc24h (float | Unset):
+            dec (int | Unset):
+            tsup (str | Unset):
+            fpt (str | Unset):
+            fpct (str | Unset):
+            v24h (float | Unset):
+            fdv (float | Unset):
+            mc (float | Unset):
+            liq (float | Unset):
+            ts (str | Unset):
+            lf (int | Unset):
+            cid (int | Unset):
+            bn_cid (str | Unset):
+            ut24h (str | Unset):
+            ecs (int | Unset): Binance exclusive code, 1 - exclusive
+            ssc (float | Unset): Search relevance score
+            pin (str | Unset): Comma-separated pinned types based on sort fields: ido,alpha,trending or null
+     """
 
     plt_id: int | Unset = UNSET
     plt: str | Unset = UNSET
@@ -76,6 +84,10 @@ class SearchResultDTO:
     ssc: float | Unset = UNSET
     pin: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         plt_id = self.plt_id
@@ -136,9 +148,11 @@ class SearchResultDTO:
 
         pin = self.pin
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if plt_id is not UNSET:
             field_dict["pltId"] = plt_id
         if plt is not UNSET:
@@ -199,6 +213,8 @@ class SearchResultDTO:
             field_dict["pin"] = pin
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -292,6 +308,7 @@ class SearchResultDTO:
             ssc=ssc,
             pin=pin,
         )
+
 
         search_result_dto.additional_properties = d
         return search_result_dto

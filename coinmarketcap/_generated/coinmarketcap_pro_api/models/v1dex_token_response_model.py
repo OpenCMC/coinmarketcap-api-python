@@ -1,71 +1,91 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.api_status_object import APIStatusObject
-    from ..models.token_detail_dto import TokenDetailDTO
+  from ..models.api_status_object import APIStatusObject
+  from ..models.token_detail_dto import TokenDetailDTO
+
+
+
 
 
 T = TypeVar("T", bound="V1DEXTokenResponseModel")
 
 
+
 @_attrs_define
 class V1DEXTokenResponseModel:
-    """
-    Attributes:
-        data (TokenDetailDTO): Detailed token information
-        status (APIStatusObject | Unset): Standardized status object for API calls.
-    """
+    """ 
+        Attributes:
+            data (TokenDetailDTO): Detailed token information
+            status (APIStatusObject | Unset): Standardized status object for API calls.
+     """
 
     data: TokenDetailDTO
     status: APIStatusObject | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.api_status_object import APIStatusObject
+        from ..models.token_detail_dto import TokenDetailDTO
         data = self.data.to_dict()
 
         status: dict[str, Any] | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.to_dict()
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "data": data,
-            }
-        )
+        field_dict.update({
+            "data": data,
+        })
         if status is not UNSET:
             field_dict["status"] = status
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.api_status_object import APIStatusObject
         from ..models.token_detail_dto import TokenDetailDTO
-
         d = dict(src_dict)
         data = TokenDetailDTO.from_dict(d.pop("data"))
 
+
+
+
         _status = d.pop("status", UNSET)
         status: APIStatusObject | Unset
-        if isinstance(_status, Unset):
+        if isinstance(_status,  Unset):
             status = UNSET
         else:
             status = APIStatusObject.from_dict(_status)
+
+
+
 
         v1dex_token_response_model = cls(
             data=data,
             status=status,
         )
+
 
         v1dex_token_response_model.additional_properties = d
         return v1dex_token_response_model

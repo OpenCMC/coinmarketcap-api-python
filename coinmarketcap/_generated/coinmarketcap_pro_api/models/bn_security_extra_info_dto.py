@@ -1,28 +1,36 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="BnSecurityExtraInfoDTO")
+
 
 
 @_attrs_define
 class BnSecurityExtraInfoDTO:
-    """Extra security metadata provided by external vendors or on-chain analysis
+    """ Extra security metadata provided by external vendors or on-chain analysis
 
-    Attributes:
-        buy_tax (str | Unset): Buy tax
-        sell_tax (str | Unset): Sell tax
-        is_flagged_by_vendor (bool | Unset): Whether the token is flagged by third-party security vendors
-        is_verified (bool | Unset): Whether the token contract is verified Example: True.
-        is_reported (bool | Unset): Whether the token has been reported by users or security platforms
-        source (str | Unset): Data source of the security information Example: GoPlus.
-    """
+        Attributes:
+            buy_tax (str | Unset): Buy tax
+            sell_tax (str | Unset): Sell tax
+            is_flagged_by_vendor (bool | Unset): Whether the token is flagged by third-party security vendors
+            is_verified (bool | Unset): Whether the token contract is verified Example: True.
+            is_reported (bool | Unset): Whether the token has been reported by users or security platforms
+            source (str | Unset): Data source of the security information Example: GoPlus.
+     """
 
     buy_tax: str | Unset = UNSET
     sell_tax: str | Unset = UNSET
@@ -31,6 +39,10 @@ class BnSecurityExtraInfoDTO:
     is_reported: bool | Unset = UNSET
     source: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         buy_tax = self.buy_tax
@@ -45,9 +57,11 @@ class BnSecurityExtraInfoDTO:
 
         source = self.source
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if buy_tax is not UNSET:
             field_dict["buyTax"] = buy_tax
         if sell_tax is not UNSET:
@@ -62,6 +76,8 @@ class BnSecurityExtraInfoDTO:
             field_dict["source"] = source
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -86,6 +102,7 @@ class BnSecurityExtraInfoDTO:
             is_reported=is_reported,
             source=source,
         )
+
 
         bn_security_extra_info_dto.additional_properties = d
         return bn_security_extra_info_dto

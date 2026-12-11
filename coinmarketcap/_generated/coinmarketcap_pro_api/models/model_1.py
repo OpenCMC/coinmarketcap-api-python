@@ -1,37 +1,44 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.assets import Assets
+  from ..models.assets import Assets
+
+
+
 
 
 T = TypeVar("T", bound="Model1")
 
 
+
 @_attrs_define
 class Model1:
-    """
-    Attributes:
-        cover (str | Unset):
-        title (str | Unset):
-        subtitle (str | Unset):
-        source_name (str | Unset):
-        source_url (str | Unset):
-        type_ (str | Unset):
-        assets (list[Assets] | Unset):
-        created_at (str | Unset): Timestamp (ISO 8601) of the time this was created. Example: 2018-06-02T23:59:59.999Z.
-        released_at (str | Unset): Timestamp (ISO 8601) of the time this was released. Example:
-            2018-06-02T23:59:59.999Z.
-        language (str | Unset): Language code of this content item, for example `en`.
-        news_type (str | Unset): Type of this content item, for example `news`. Matches the `news_type` filter.
-    """
+    """ 
+        Attributes:
+            cover (str | Unset):
+            title (str | Unset):
+            subtitle (str | Unset):
+            source_name (str | Unset):
+            source_url (str | Unset):
+            type_ (str | Unset):
+            assets (list[Assets] | Unset):
+            created_at (str | Unset): Timestamp (ISO 8601) of the time this was created. Example: 2018-06-02T23:59:59.999Z.
+            released_at (str | Unset): Timestamp (ISO 8601) of the time this was released. Example:
+                2018-06-02T23:59:59.999Z.
+            language (str | Unset): Language code of this content item, for example `en`.
+            news_type (str | Unset): Type of this content item, for example `news`. Matches the `news_type` filter.
+     """
 
     cover: str | Unset = UNSET
     title: str | Unset = UNSET
@@ -46,7 +53,12 @@ class Model1:
     news_type: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.assets import Assets
         cover = self.cover
 
         title = self.title
@@ -66,6 +78,8 @@ class Model1:
                 componentsschemasassets_array_item = componentsschemasassets_array_item_data.to_dict()
                 assets.append(componentsschemasassets_array_item)
 
+
+
         created_at = self.created_at
 
         released_at = self.released_at
@@ -74,9 +88,11 @@ class Model1:
 
         news_type = self.news_type
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if cover is not UNSET:
             field_dict["cover"] = cover
         if title is not UNSET:
@@ -102,10 +118,11 @@ class Model1:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.assets import Assets
-
         d = dict(src_dict)
         cover = d.pop("cover", UNSET)
 
@@ -126,7 +143,10 @@ class Model1:
             for componentsschemasassets_array_item_data in _assets:
                 componentsschemasassets_array_item = Assets.from_dict(componentsschemasassets_array_item_data)
 
+
+
                 assets.append(componentsschemasassets_array_item)
+
 
         created_at = d.pop("created_at", UNSET)
 
@@ -149,6 +169,7 @@ class Model1:
             language=language,
             news_type=news_type,
         )
+
 
         model_1.additional_properties = d
         return model_1

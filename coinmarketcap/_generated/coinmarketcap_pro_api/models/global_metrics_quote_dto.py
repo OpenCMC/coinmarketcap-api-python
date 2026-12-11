@@ -1,46 +1,54 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="GlobalMetricsQuoteDTO")
+
 
 
 @_attrs_define
 class GlobalMetricsQuoteDTO:
-    """
-    Attributes:
-        score (int | Unset): Score value for sorting or ranking
-        id (int | Unset): Unique identifier
-        market_cap_by_available_supply_usd (float | Unset): Total market capitalization by available supply in USD
-        market_cap_by_total_supply_usd (float | Unset): Total market capitalization by total supply in USD
-        volume_usd (float | Unset): 24-hour trading volume in USD
-        volume_usd_reported (float | Unset): Reported 24-hour trading volume in USD
-        alt_coin_market_cap_by_available_supply_usd (float | Unset): Altcoin market capitalization by available supply
-            in USD
-        alt_coin_volume_usd (float | Unset): Altcoin 24-hour trading volume in USD
-        alt_coin_volume_usd_reported (float | Unset): Reported altcoin 24-hour trading volume in USD
-        bitcoin_percentage_of_market_cap (float | Unset): Bitcoin percentage of total market cap
-        eth_percentage_of_market_cap (float | Unset): Ethereum percentage of total market cap
-        active_cryptocurrencies (int | Unset): Number of active cryptocurrencies
-        active_exchanges (int | Unset): Number of active exchanges
-        active_market_pairs (int | Unset): Number of active market pairs
-        defi_volume_24_h (float | Unset): DeFi 24-hour trading volume
-        defi_volume_24_h_reported (float | Unset): Reported DeFi 24-hour trading volume
-        defi_market_cap (float | Unset): DeFi market capitalization
-        stable_coin_volume_24_h (float | Unset): Stablecoin 24-hour trading volume
-        stable_coin_volume_24_h_reported (float | Unset): Reported stablecoin 24-hour trading volume
-        stable_coin_market_cap (float | Unset): Stablecoin market capitalization
-        derivatives_volume_24_h (float | Unset): Derivatives 24-hour trading volume
-        derivatives_volume_24_h_reported (float | Unset): Reported derivatives 24-hour trading volume
-        total_cryptocurrencies (int | Unset): Total number of cryptocurrencies
-        total_exchanges (int | Unset): Total number of exchanges
-    """
+    """ 
+        Attributes:
+            score (int | Unset): Score value for sorting or ranking
+            id (int | Unset): Unique identifier
+            market_cap_by_available_supply_usd (float | Unset): Total market capitalization by available supply in USD
+            market_cap_by_total_supply_usd (float | Unset): Total market capitalization by total supply in USD
+            volume_usd (float | Unset): 24-hour trading volume in USD
+            volume_usd_reported (float | Unset): Reported 24-hour trading volume in USD
+            alt_coin_market_cap_by_available_supply_usd (float | Unset): Altcoin market capitalization by available supply
+                in USD
+            alt_coin_volume_usd (float | Unset): Altcoin 24-hour trading volume in USD
+            alt_coin_volume_usd_reported (float | Unset): Reported altcoin 24-hour trading volume in USD
+            bitcoin_percentage_of_market_cap (float | Unset): Bitcoin percentage of total market cap
+            eth_percentage_of_market_cap (float | Unset): Ethereum percentage of total market cap
+            active_cryptocurrencies (int | Unset): Number of active cryptocurrencies
+            active_exchanges (int | Unset): Number of active exchanges
+            active_market_pairs (int | Unset): Number of active market pairs
+            defi_volume_24_h (float | Unset): DeFi 24-hour trading volume
+            defi_volume_24_h_reported (float | Unset): Reported DeFi 24-hour trading volume
+            defi_market_cap (float | Unset): DeFi market capitalization
+            stable_coin_volume_24_h (float | Unset): Stablecoin 24-hour trading volume
+            stable_coin_volume_24_h_reported (float | Unset): Reported stablecoin 24-hour trading volume
+            stable_coin_market_cap (float | Unset): Stablecoin market capitalization
+            derivatives_volume_24_h (float | Unset): Derivatives 24-hour trading volume
+            derivatives_volume_24_h_reported (float | Unset): Reported derivatives 24-hour trading volume
+            total_cryptocurrencies (int | Unset): Total number of cryptocurrencies
+            total_exchanges (int | Unset): Total number of exchanges
+     """
 
     score: int | Unset = UNSET
     id: int | Unset = UNSET
@@ -67,6 +75,10 @@ class GlobalMetricsQuoteDTO:
     total_cryptocurrencies: int | Unset = UNSET
     total_exchanges: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         score = self.score
@@ -117,9 +129,11 @@ class GlobalMetricsQuoteDTO:
 
         total_exchanges = self.total_exchanges
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if score is not UNSET:
             field_dict["score"] = score
         if id is not UNSET:
@@ -170,6 +184,8 @@ class GlobalMetricsQuoteDTO:
             field_dict["totalExchanges"] = total_exchanges
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -248,6 +264,7 @@ class GlobalMetricsQuoteDTO:
             total_cryptocurrencies=total_cryptocurrencies,
             total_exchanges=total_exchanges,
         )
+
 
         global_metrics_quote_dto.additional_properties = d
         return global_metrics_quote_dto

@@ -1,76 +1,83 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from dateutil.parser import isoparse
+from typing import cast
+import datetime
+
 if TYPE_CHECKING:
-    from ..models.dex_ohlcv_quote import DexOhlcvQuote
-    from ..models.security_scan_result import SecurityScanResult
+  from ..models.dex_ohlcv_quote import DexOhlcvQuote
+  from ..models.security_scan_result import SecurityScanResult
+
+
+
 
 
 T = TypeVar("T", bound="DexPairsOhlcvDTO")
 
 
+
 @_attrs_define
 class DexPairsOhlcvDTO:
-    """
-    Attributes:
-        quote (list[DexOhlcvQuote] | Unset): A map of market quotes in different currency conversions. The default map
-            included is USD.
-        contract_address (str | Unset): The unique contract address for this spot pair.
-        name (str | Unset): The name of this spot pair.
-        base_asset_id (str | Unset): The id of this base asset in the spot pair.
-        base_asset_ucid (str | Unset): The ucid of this base asset in the spot pair.
-        base_asset_name (str | Unset): The name of this base asset in the spot pair.
-        base_asset_symbol (str | Unset): The symbol of this base asset in the spot pair.
-        base_asset_contract_address (str | Unset): The contract addres of this base asset in the spot pair.
-        quote_asset_id (str | Unset): The id of this quote asset in the spot pair.
-        quote_asset_ucid (str | Unset): The ucid of this quote asset in the spot pair.
-        quote_asset_name (str | Unset): The name of this quote asset in the spot pair.
-        quote_asset_symbol (str | Unset): The symbol of this quote asset in the spot pair.
-        quote_asset_contract_address (str | Unset): The contract addresss of this quote asset in the spot pair.
-        dex_id (str | Unset): The id of this dex the spot pair is on.
-        dex_slug (str | Unset): The name of this dex the spot pair is on.
-        network_id (str | Unset): The id of the network the spot pair is on.
-        network_slug (str | Unset): The slug of the network the spot pair is on.
-        last_updated (datetime.datetime | Unset): Timestamp (ISO 8601) of the last time this record was updated.
-        created_at (datetime.datetime | Unset): Timestamp (ISO 8601) when we started tracking this asset.
-        num_transactions_24h (int | Unset): Number of transactions in past 24 hours
-        holders (int | Unset): Number of holders of the asset
-        field_24h_no_of_buys (int | Unset): Number of asset buys in the past 24 hours
-        field_24h_no_of_sells (int | Unset): Number of asset sells in the past 24 hours
-        pool_created (datetime.datetime | Unset): When the pool of the asset was created
-        buy_tax (float | Unset): Buy tax on the asset
-        sell_tax (float | Unset): Sell tax on the asset
-        security_scan (list[SecurityScanResult] | Unset): Security scan by Go+.
+    """ 
+        Attributes:
+            quote (list[DexOhlcvQuote] | Unset): A map of market quotes in different currency conversions. The default map
+                included is USD.
+            contract_address (str | Unset): The unique contract address for this spot pair.
+            name (str | Unset): The name of this spot pair.
+            base_asset_id (str | Unset): The id of this base asset in the spot pair.
+            base_asset_ucid (str | Unset): The ucid of this base asset in the spot pair.
+            base_asset_name (str | Unset): The name of this base asset in the spot pair.
+            base_asset_symbol (str | Unset): The symbol of this base asset in the spot pair.
+            base_asset_contract_address (str | Unset): The contract addres of this base asset in the spot pair.
+            quote_asset_id (str | Unset): The id of this quote asset in the spot pair.
+            quote_asset_ucid (str | Unset): The ucid of this quote asset in the spot pair.
+            quote_asset_name (str | Unset): The name of this quote asset in the spot pair.
+            quote_asset_symbol (str | Unset): The symbol of this quote asset in the spot pair.
+            quote_asset_contract_address (str | Unset): The contract addresss of this quote asset in the spot pair.
+            dex_id (str | Unset): The id of this dex the spot pair is on.
+            dex_slug (str | Unset): The name of this dex the spot pair is on.
+            network_id (str | Unset): The id of the network the spot pair is on.
+            network_slug (str | Unset): The slug of the network the spot pair is on.
+            last_updated (datetime.datetime | Unset): Timestamp (ISO 8601) of the last time this record was updated.
+            created_at (datetime.datetime | Unset): Timestamp (ISO 8601) when we started tracking this asset.
+            num_transactions_24h (int | Unset): Number of transactions in past 24 hours
+            holders (int | Unset): Number of holders of the asset
+            field_24h_no_of_buys (int | Unset): Number of asset buys in the past 24 hours
+            field_24h_no_of_sells (int | Unset): Number of asset sells in the past 24 hours
+            pool_created (datetime.datetime | Unset): When the pool of the asset was created
+            buy_tax (float | Unset): Buy tax on the asset
+            sell_tax (float | Unset): Sell tax on the asset
+            security_scan (list[SecurityScanResult] | Unset): Security scan by Go+.
 
 
-            All infomation and data relating to contract detection are based on public third party information.
-            CoinMarketCap does not confirm or verify the accuracy or timeliness of such information and data.
+                All infomation and data relating to contract detection are based on public third party information.
+                CoinMarketCap does not confirm or verify the accuracy or timeliness of such information and data.
 
-            CoinMarketCap shall have no responsibility or liability for the accuracy of data, nor have the duty to review,
-            confirm, verify or otherwise perform any inquiry or investigation as to the completeness, accuracy, sufficiency,
-            integrity, reliability or timeliness of any such information or data provided.
+                CoinMarketCap shall have no responsibility or liability for the accuracy of data, nor have the duty to review,
+                confirm, verify or otherwise perform any inquiry or investigation as to the completeness, accuracy, sufficiency,
+                integrity, reliability or timeliness of any such information or data provided.
 
-            Only returned if passed in aux.
-        pool_base_asset (float | Unset): Base asset in the pool
-        pool_quote_asset (float | Unset): Quote asset in the pool
-        percent_pooled_base_asset (float | Unset): Percentage of the base asset in the pool
-        field_24h_volume_quote_asset (float | Unset): 24 hours volume of the quote asset
-        total_supply_quote_asset (float | Unset): Total supply of the quote asset
-        total_supply_base_asset (float | Unset): Total supply of the quote asset
-        date_launched (datetime.datetime | Unset): Timestamp (ISO 8601) of the launch date for this exchange.
-        time_open (str | Unset): Timestamp (ISO 8601) of the start of this OHLCV period.
-        time_close (str | Unset): Timestamp (ISO 8601) of the end of this OHLCV period. Always null as the current day
-            is incomplete. See last_updated for the last UTC time included in the current OHLCV calculation.
-    """
+                Only returned if passed in aux.
+            pool_base_asset (float | Unset): Base asset in the pool
+            pool_quote_asset (float | Unset): Quote asset in the pool
+            percent_pooled_base_asset (float | Unset): Percentage of the base asset in the pool
+            field_24h_volume_quote_asset (float | Unset): 24 hours volume of the quote asset
+            total_supply_quote_asset (float | Unset): Total supply of the quote asset
+            total_supply_base_asset (float | Unset): Total supply of the quote asset
+            date_launched (datetime.datetime | Unset): Timestamp (ISO 8601) of the launch date for this exchange.
+            time_open (str | Unset): Timestamp (ISO 8601) of the start of this OHLCV period.
+            time_close (str | Unset): Timestamp (ISO 8601) of the end of this OHLCV period. Always null as the current day
+                is incomplete. See last_updated for the last UTC time included in the current OHLCV calculation.
+     """
 
     quote: list[DexOhlcvQuote] | Unset = UNSET
     contract_address: str | Unset = UNSET
@@ -110,13 +117,21 @@ class DexPairsOhlcvDTO:
     time_close: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.dex_ohlcv_quote import DexOhlcvQuote
+        from ..models.security_scan_result import SecurityScanResult
         quote: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.quote, Unset):
             quote = []
             for quote_item_data in self.quote:
                 quote_item = quote_item_data.to_dict()
                 quote.append(quote_item)
+
+
 
         contract_address = self.contract_address
 
@@ -181,6 +196,8 @@ class DexPairsOhlcvDTO:
                 security_scan_item = security_scan_item_data.to_dict()
                 security_scan.append(security_scan_item)
 
+
+
         pool_base_asset = self.pool_base_asset
 
         pool_quote_asset = self.pool_quote_asset
@@ -201,9 +218,11 @@ class DexPairsOhlcvDTO:
 
         time_close = self.time_close
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if quote is not UNSET:
             field_dict["quote"] = quote
         if contract_address is not UNSET:
@@ -279,11 +298,12 @@ class DexPairsOhlcvDTO:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.dex_ohlcv_quote import DexOhlcvQuote
         from ..models.security_scan_result import SecurityScanResult
-
         d = dict(src_dict)
         _quote = d.pop("quote", UNSET)
         quote: list[DexOhlcvQuote] | Unset = UNSET
@@ -292,7 +312,10 @@ class DexPairsOhlcvDTO:
             for quote_item_data in _quote:
                 quote_item = DexOhlcvQuote.from_dict(quote_item_data)
 
+
+
                 quote.append(quote_item)
+
 
         contract_address = d.pop("contract_address", UNSET)
 
@@ -328,17 +351,23 @@ class DexPairsOhlcvDTO:
 
         _last_updated = d.pop("last_updated", UNSET)
         last_updated: datetime.datetime | Unset
-        if isinstance(_last_updated, Unset):
+        if isinstance(_last_updated,  Unset):
             last_updated = UNSET
         else:
             last_updated = isoparse(_last_updated)
 
+
+
+
         _created_at = d.pop("created_at", UNSET)
         created_at: datetime.datetime | Unset
-        if isinstance(_created_at, Unset):
+        if isinstance(_created_at,  Unset):
             created_at = UNSET
         else:
             created_at = isoparse(_created_at)
+
+
+
 
         num_transactions_24h = d.pop("num_transactions_24h", UNSET)
 
@@ -350,10 +379,13 @@ class DexPairsOhlcvDTO:
 
         _pool_created = d.pop("pool_created", UNSET)
         pool_created: datetime.datetime | Unset
-        if isinstance(_pool_created, Unset):
+        if isinstance(_pool_created,  Unset):
             pool_created = UNSET
         else:
             pool_created = isoparse(_pool_created)
+
+
+
 
         buy_tax = d.pop("buy_tax", UNSET)
 
@@ -366,7 +398,10 @@ class DexPairsOhlcvDTO:
             for security_scan_item_data in _security_scan:
                 security_scan_item = SecurityScanResult.from_dict(security_scan_item_data)
 
+
+
                 security_scan.append(security_scan_item)
+
 
         pool_base_asset = d.pop("pool_base_asset", UNSET)
 
@@ -382,10 +417,13 @@ class DexPairsOhlcvDTO:
 
         _date_launched = d.pop("date_launched", UNSET)
         date_launched: datetime.datetime | Unset
-        if isinstance(_date_launched, Unset):
+        if isinstance(_date_launched,  Unset):
             date_launched = UNSET
         else:
             date_launched = isoparse(_date_launched)
+
+
+
 
         time_open = d.pop("time_open", UNSET)
 
@@ -429,6 +467,7 @@ class DexPairsOhlcvDTO:
             time_open=time_open,
             time_close=time_close,
         )
+
 
         dex_pairs_ohlcv_dto.additional_properties = d
         return dex_pairs_ohlcv_dto

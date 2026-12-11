@@ -1,67 +1,74 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.dex_token_signal_dto import DexTokenSignalDTO
-    from ..models.token_stats_dto import TokenStatsDTO
+  from ..models.dex_token_signal_dto import DexTokenSignalDTO
+  from ..models.token_stats_dto import TokenStatsDTO
+
+
+
 
 
 T = TypeVar("T", bound="TokenLeaderboardDTO")
 
 
+
 @_attrs_define
 class TokenLeaderboardDTO:
-    """Token leaderboard response DTO
+    """ Token leaderboard response DTO
 
-    Attributes:
-        n (str | Unset): Token name (n)
-        sym (str | Unset): Token symbol (sym)
-        addr (str | Unset): Token address (addr)
-        plt (str | Unset): Token platform name (plt)
-        pid (int | Unset): Token platform ID (pid)
-        pdex (str | Unset): Token platform dexer name (pdex)
-        pcid (int | Unset): Token platform crypto ID (pcid)
-        web (str | Unset): Token website (web)
-        tw (str | Unset): Twitter (tw)
-        tg (str | Unset): Telegram (tg)
-        lg (str | Unset): Logo URL (lg)
-        pub_at (str | Unset): Publish timestamp in ms (pubAt)
-        lch_at (str | Unset): Launch timestamp in ms (lchAt)
-        fdv (str | Unset): Fully Diluted Valuation (fdv)
-        mcap (str | Unset): Market Cap (mcap)
-        liq_usd (str | Unset): Liquidity USD (liqUsd)
-        liq (str | Unset): Liquidity (liq)
-        hld (int | Unset): Holder count (hld)
-        p (str | Unset): Price USD (p)
-        np (str | Unset): native Price (np)
-        pt (str | Unset): Price timestamp (pt)
-        v24h (str | Unset): 24h Volume USD (v24h)
-        t24h (str | Unset): 24h Transactions (t24h)
-        ch24h (str | Unset): 24h Price Change (ch24h)
-        thr (str | Unset): Top Holder Rate (thr)
-        dhr (str | Unset): Developer Holder Rate (dhr)
-        bcr (str | Unset): Bonding Curve Ratio (bcr)
-        hcnt (int | Unset): Holder Count (hcnt)
-        tsrc (str | Unset): token Source (src) — e.g. four.meme, pump.fun, moonshot
-        sts (list[TokenStatsDTO] | Unset): Token statistics (sts)
-        rl (str | Unset): Token security status
-        ts (str | Unset): total supply (ts)
-        bs (str | Unset): burn supply (bs)
-        dec (int | Unset): decimals
-        sig (DexTokenSignalDTO | Unset): Token signal
-        be_score (float | Unset): Meme binance exclusive Score
-        be_rank (int | Unset): Meme binance exclusive rank
-        plt_a (str | Unset): Token platform acronym name
-        ecs (int | Unset): Binance exclusive code, 1 - exclusive
-        tags (list[str] | Unset): Token tags
-    """
+        Attributes:
+            n (str | Unset): Token name (n)
+            sym (str | Unset): Token symbol (sym)
+            addr (str | Unset): Token address (addr)
+            plt (str | Unset): Token platform name (plt)
+            pid (int | Unset): Token platform ID (pid)
+            pdex (str | Unset): Token platform dexer name (pdex)
+            pcid (int | Unset): Token platform crypto ID (pcid)
+            web (str | Unset): Token website (web)
+            tw (str | Unset): Twitter (tw)
+            tg (str | Unset): Telegram (tg)
+            lg (str | Unset): Logo URL (lg)
+            pub_at (str | Unset): Publish timestamp in ms (pubAt)
+            lch_at (str | Unset): Launch timestamp in ms (lchAt)
+            fdv (str | Unset): Fully Diluted Valuation (fdv)
+            mcap (str | Unset): Market Cap (mcap)
+            liq_usd (str | Unset): Liquidity USD (liqUsd)
+            liq (str | Unset): Liquidity (liq)
+            hld (int | Unset): Holder count (hld)
+            p (str | Unset): Price USD (p)
+            np (str | Unset): native Price (np)
+            pt (str | Unset): Price timestamp (pt)
+            v24h (str | Unset): 24h Volume USD (v24h)
+            t24h (str | Unset): 24h Transactions (t24h)
+            ch24h (str | Unset): 24h Price Change (ch24h)
+            thr (str | Unset): Top Holder Rate (thr)
+            dhr (str | Unset): Developer Holder Rate (dhr)
+            bcr (str | Unset): Bonding Curve Ratio (bcr)
+            hcnt (int | Unset): Holder Count (hcnt)
+            tsrc (str | Unset): token Source (src) — e.g. four.meme, pump.fun, moonshot
+            sts (list[TokenStatsDTO] | Unset): Token statistics (sts)
+            rl (str | Unset): Token security status
+            ts (str | Unset): total supply (ts)
+            bs (str | Unset): burn supply (bs)
+            dec (int | Unset): decimals
+            sig (DexTokenSignalDTO | Unset): Token signal
+            be_score (float | Unset): Meme binance exclusive Score
+            be_rank (int | Unset): Meme binance exclusive rank
+            plt_a (str | Unset): Token platform acronym name
+            ecs (int | Unset): Binance exclusive code, 1 - exclusive
+            tags (list[str] | Unset): Token tags
+     """
 
     n: str | Unset = UNSET
     sym: str | Unset = UNSET
@@ -105,7 +112,13 @@ class TokenLeaderboardDTO:
     tags: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.dex_token_signal_dto import DexTokenSignalDTO
+        from ..models.token_stats_dto import TokenStatsDTO
         n = self.n
 
         sym = self.sym
@@ -171,6 +184,8 @@ class TokenLeaderboardDTO:
                 sts_item = sts_item_data.to_dict()
                 sts.append(sts_item)
 
+
+
         rl = self.rl
 
         ts = self.ts
@@ -195,9 +210,13 @@ class TokenLeaderboardDTO:
         if not isinstance(self.tags, Unset):
             tags = self.tags
 
+
+
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if n is not UNSET:
             field_dict["n"] = n
         if sym is not UNSET:
@@ -281,11 +300,12 @@ class TokenLeaderboardDTO:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.dex_token_signal_dto import DexTokenSignalDTO
         from ..models.token_stats_dto import TokenStatsDTO
-
         d = dict(src_dict)
         n = d.pop("n", UNSET)
 
@@ -352,7 +372,10 @@ class TokenLeaderboardDTO:
             for sts_item_data in _sts:
                 sts_item = TokenStatsDTO.from_dict(sts_item_data)
 
+
+
                 sts.append(sts_item)
+
 
         rl = d.pop("rl", UNSET)
 
@@ -364,10 +387,13 @@ class TokenLeaderboardDTO:
 
         _sig = d.pop("sig", UNSET)
         sig: DexTokenSignalDTO | Unset
-        if isinstance(_sig, Unset):
+        if isinstance(_sig,  Unset):
             sig = UNSET
         else:
             sig = DexTokenSignalDTO.from_dict(_sig)
+
+
+
 
         be_score = d.pop("beScore", UNSET)
 
@@ -378,6 +404,7 @@ class TokenLeaderboardDTO:
         ecs = d.pop("ecs", UNSET)
 
         tags = cast(list[str], d.pop("tags", UNSET))
+
 
         token_leaderboard_dto = cls(
             n=n,
@@ -421,6 +448,7 @@ class TokenLeaderboardDTO:
             ecs=ecs,
             tags=tags,
         )
+
 
         token_leaderboard_dto.additional_properties = d
         return token_leaderboard_dto

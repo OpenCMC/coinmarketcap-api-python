@@ -1,68 +1,82 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..types import UNSET, Unset
+
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.exchange_market_pairs_latest_market_pair_exchange_reported_quote import (
-        ExchangeMarketPairsLatestMarketPairExchangeReportedQuote,
-    )
-    from ..models.exchange_market_pairs_latest_market_pair_quote import ExchangeMarketPairsLatestMarketPairQuote
+  from ..models.exchange_market_pairs_latest_market_pair_exchange_reported_quote import ExchangeMarketPairsLatestMarketPairExchangeReportedQuote
+  from ..models.exchange_market_pairs_latest_market_pair_quote import ExchangeMarketPairsLatestMarketPairQuote
+
+
+
 
 
 T = TypeVar("T", bound="ExchangeMarketPairsLatestMarketPairQuoteObject")
 
 
+
 @_attrs_define
 class ExchangeMarketPairsLatestMarketPairQuoteObject:
-    """Market Pair quotes object containing key->quote objects for each convert option requested. USD and
+    """ Market Pair quotes object containing key->quote objects for each convert option requested. USD and
     "exchange_reported" are defaults.
 
         Attributes:
             exchange_reported (ExchangeMarketPairsLatestMarketPairExchangeReportedQuote): A default exchange reported quote
                 containing raw exchange reported values.
-    """
+     """
 
     exchange_reported: ExchangeMarketPairsLatestMarketPairExchangeReportedQuote
     additional_properties: dict[str, ExchangeMarketPairsLatestMarketPairQuote] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.exchange_market_pairs_latest_market_pair_exchange_reported_quote import ExchangeMarketPairsLatestMarketPairExchangeReportedQuote
+        from ..models.exchange_market_pairs_latest_market_pair_quote import ExchangeMarketPairsLatestMarketPairQuote
         exchange_reported = self.exchange_reported.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         for prop_name, prop in self.additional_properties.items():
             field_dict[prop_name] = prop.to_dict()
 
-        field_dict.update(
-            {
-                "exchange_reported": exchange_reported,
-            }
-        )
+        field_dict.update({
+            "exchange_reported": exchange_reported,
+        })
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.exchange_market_pairs_latest_market_pair_exchange_reported_quote import (
-            ExchangeMarketPairsLatestMarketPairExchangeReportedQuote,
-        )
+        from ..models.exchange_market_pairs_latest_market_pair_exchange_reported_quote import ExchangeMarketPairsLatestMarketPairExchangeReportedQuote
         from ..models.exchange_market_pairs_latest_market_pair_quote import ExchangeMarketPairsLatestMarketPairQuote
-
         d = dict(src_dict)
-        exchange_reported = ExchangeMarketPairsLatestMarketPairExchangeReportedQuote.from_dict(
-            d.pop("exchange_reported")
-        )
+        exchange_reported = ExchangeMarketPairsLatestMarketPairExchangeReportedQuote.from_dict(d.pop("exchange_reported"))
+
+
+
 
         exchange_market_pairs_latest_market_pair_quote_object = cls(
             exchange_reported=exchange_reported,
         )
 
+
         additional_properties = {}
         for prop_name, prop_dict in d.items():
             additional_property = ExchangeMarketPairsLatestMarketPairQuote.from_dict(prop_dict)
+
+
 
             additional_properties[prop_name] = additional_property
 

@@ -1,26 +1,28 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.cryptocurrency_listings_latest_response_model import CryptocurrencyListingsLatestResponseModel
-from ...models.get_v1_cryptocurrency_listings_historical_cryptocurrency_type import (
-    GetV1CryptocurrencyListingsHistoricalCryptocurrencyType,
-)
-from ...models.get_v1_cryptocurrency_listings_historical_sort import (
-    GetV1CryptocurrencyListingsHistoricalSort,
-)
-from ...models.get_v1_cryptocurrency_listings_historical_sort_dir import (
-    GetV1CryptocurrencyListingsHistoricalSortDir,
-)
+from ...models.get_v1_cryptocurrency_listings_historical_cryptocurrency_type import check_get_v1_cryptocurrency_listings_historical_cryptocurrency_type
+from ...models.get_v1_cryptocurrency_listings_historical_cryptocurrency_type import GetV1CryptocurrencyListingsHistoricalCryptocurrencyType
+from ...models.get_v1_cryptocurrency_listings_historical_sort import check_get_v1_cryptocurrency_listings_historical_sort
+from ...models.get_v1_cryptocurrency_listings_historical_sort import GetV1CryptocurrencyListingsHistoricalSort
+from ...models.get_v1_cryptocurrency_listings_historical_sort_dir import check_get_v1_cryptocurrency_listings_historical_sort_dir
+from ...models.get_v1_cryptocurrency_listings_historical_sort_dir import GetV1CryptocurrencyListingsHistoricalSortDir
 from ...models.http_status_400_error_object import HTTPStatus400ErrorObject
 from ...models.http_status_401_error_object import HTTPStatus401ErrorObject
 from ...models.http_status_403_error_object import HTTPStatus403ErrorObject
 from ...models.http_status_429_error_object import HTTPStatus429ErrorObject
 from ...models.http_status_500_error_object import HTTPStatus500ErrorObject
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
@@ -30,11 +32,15 @@ def _get_kwargs(
     limit: int | Unset = 100,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-    sort: GetV1CryptocurrencyListingsHistoricalSort | Unset = "cmc_rank",
+    sort: GetV1CryptocurrencyListingsHistoricalSort | Unset = 'cmc_rank',
     sort_dir: GetV1CryptocurrencyListingsHistoricalSortDir | Unset = UNSET,
-    cryptocurrency_type: GetV1CryptocurrencyListingsHistoricalCryptocurrencyType | Unset = "all",
-    aux: str | Unset = "platform,tags,date_added,circulating_supply,total_supply,max_supply,cmc_rank,num_market_pairs",
+    cryptocurrency_type: GetV1CryptocurrencyListingsHistoricalCryptocurrencyType | Unset = 'all',
+    aux: str | Unset = 'platform,tags,date_added,circulating_supply,total_supply,max_supply,cmc_rank,num_market_pairs',
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -68,7 +74,9 @@ def _get_kwargs(
 
     params["aux"] = aux
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -76,47 +84,51 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> (
-    CryptocurrencyListingsLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | None
-):
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> CryptocurrencyListingsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
     if response.status_code == 200:
         response_200 = CryptocurrencyListingsLatestResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
     if response.status_code == 400:
         response_400 = HTTPStatus400ErrorObject.from_dict(response.json())
 
+
+
         return response_400
 
     if response.status_code == 401:
         response_401 = HTTPStatus401ErrorObject.from_dict(response.json())
+
+
 
         return response_401
 
     if response.status_code == 403:
         response_403 = HTTPStatus403ErrorObject.from_dict(response.json())
 
+
+
         return response_403
 
     if response.status_code == 429:
         response_429 = HTTPStatus429ErrorObject.from_dict(response.json())
 
+
+
         return response_429
 
     if response.status_code == 500:
         response_500 = HTTPStatus500ErrorObject.from_dict(response.json())
+
+
 
         return response_500
 
@@ -126,16 +138,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[
-    CryptocurrencyListingsLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[CryptocurrencyListingsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -152,19 +155,13 @@ def sync_detailed(
     limit: int | Unset = 100,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-    sort: GetV1CryptocurrencyListingsHistoricalSort | Unset = "cmc_rank",
+    sort: GetV1CryptocurrencyListingsHistoricalSort | Unset = 'cmc_rank',
     sort_dir: GetV1CryptocurrencyListingsHistoricalSortDir | Unset = UNSET,
-    cryptocurrency_type: GetV1CryptocurrencyListingsHistoricalCryptocurrencyType | Unset = "all",
-    aux: str | Unset = "platform,tags,date_added,circulating_supply,total_supply,max_supply,cmc_rank,num_market_pairs",
-) -> Response[
-    CryptocurrencyListingsLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-]:
-    r"""Listings Historical
+    cryptocurrency_type: GetV1CryptocurrencyListingsHistoricalCryptocurrencyType | Unset = 'all',
+    aux: str | Unset = 'platform,tags,date_added,circulating_supply,total_supply,max_supply,cmc_rank,num_market_pairs',
+
+) -> Response[CryptocurrencyListingsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
+    r""" Listings Historical
 
      Returns a ranked and sorted list of all cryptocurrencies for a historical UTC date.
 
@@ -237,18 +234,20 @@ def sync_detailed(
 
     Returns:
         Response[CryptocurrencyListingsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         date=date,
-        start=start,
-        limit=limit,
-        convert=convert,
-        convert_id=convert_id,
-        sort=sort,
-        sort_dir=sort_dir,
-        cryptocurrency_type=cryptocurrency_type,
-        aux=aux,
+start=start,
+limit=limit,
+convert=convert,
+convert_id=convert_id,
+sort=sort,
+sort_dir=sort_dir,
+cryptocurrency_type=cryptocurrency_type,
+aux=aux,
+
     )
 
     response = client.get_httpx_client().request(
@@ -256,7 +255,6 @@ def sync_detailed(
     )
 
     return _build_response(client=client, response=response)
-
 
 def sync(
     *,
@@ -266,20 +264,13 @@ def sync(
     limit: int | Unset = 100,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-    sort: GetV1CryptocurrencyListingsHistoricalSort | Unset = "cmc_rank",
+    sort: GetV1CryptocurrencyListingsHistoricalSort | Unset = 'cmc_rank',
     sort_dir: GetV1CryptocurrencyListingsHistoricalSortDir | Unset = UNSET,
-    cryptocurrency_type: GetV1CryptocurrencyListingsHistoricalCryptocurrencyType | Unset = "all",
-    aux: str | Unset = "platform,tags,date_added,circulating_supply,total_supply,max_supply,cmc_rank,num_market_pairs",
-) -> (
-    CryptocurrencyListingsLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | None
-):
-    r"""Listings Historical
+    cryptocurrency_type: GetV1CryptocurrencyListingsHistoricalCryptocurrencyType | Unset = 'all',
+    aux: str | Unset = 'platform,tags,date_added,circulating_supply,total_supply,max_supply,cmc_rank,num_market_pairs',
+
+) -> CryptocurrencyListingsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
+    r""" Listings Historical
 
      Returns a ranked and sorted list of all cryptocurrencies for a historical UTC date.
 
@@ -352,21 +343,22 @@ def sync(
 
     Returns:
         CryptocurrencyListingsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        date=date,
-        start=start,
-        limit=limit,
-        convert=convert,
-        convert_id=convert_id,
-        sort=sort,
-        sort_dir=sort_dir,
-        cryptocurrency_type=cryptocurrency_type,
-        aux=aux,
-    ).parsed
+date=date,
+start=start,
+limit=limit,
+convert=convert,
+convert_id=convert_id,
+sort=sort,
+sort_dir=sort_dir,
+cryptocurrency_type=cryptocurrency_type,
+aux=aux,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
@@ -376,19 +368,13 @@ async def asyncio_detailed(
     limit: int | Unset = 100,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-    sort: GetV1CryptocurrencyListingsHistoricalSort | Unset = "cmc_rank",
+    sort: GetV1CryptocurrencyListingsHistoricalSort | Unset = 'cmc_rank',
     sort_dir: GetV1CryptocurrencyListingsHistoricalSortDir | Unset = UNSET,
-    cryptocurrency_type: GetV1CryptocurrencyListingsHistoricalCryptocurrencyType | Unset = "all",
-    aux: str | Unset = "platform,tags,date_added,circulating_supply,total_supply,max_supply,cmc_rank,num_market_pairs",
-) -> Response[
-    CryptocurrencyListingsLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-]:
-    r"""Listings Historical
+    cryptocurrency_type: GetV1CryptocurrencyListingsHistoricalCryptocurrencyType | Unset = 'all',
+    aux: str | Unset = 'platform,tags,date_added,circulating_supply,total_supply,max_supply,cmc_rank,num_market_pairs',
+
+) -> Response[CryptocurrencyListingsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
+    r""" Listings Historical
 
      Returns a ranked and sorted list of all cryptocurrencies for a historical UTC date.
 
@@ -461,24 +447,27 @@ async def asyncio_detailed(
 
     Returns:
         Response[CryptocurrencyListingsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         date=date,
-        start=start,
-        limit=limit,
-        convert=convert,
-        convert_id=convert_id,
-        sort=sort,
-        sort_dir=sort_dir,
-        cryptocurrency_type=cryptocurrency_type,
-        aux=aux,
+start=start,
+limit=limit,
+convert=convert,
+convert_id=convert_id,
+sort=sort,
+sort_dir=sort_dir,
+cryptocurrency_type=cryptocurrency_type,
+aux=aux,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
@@ -488,20 +477,13 @@ async def asyncio(
     limit: int | Unset = 100,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-    sort: GetV1CryptocurrencyListingsHistoricalSort | Unset = "cmc_rank",
+    sort: GetV1CryptocurrencyListingsHistoricalSort | Unset = 'cmc_rank',
     sort_dir: GetV1CryptocurrencyListingsHistoricalSortDir | Unset = UNSET,
-    cryptocurrency_type: GetV1CryptocurrencyListingsHistoricalCryptocurrencyType | Unset = "all",
-    aux: str | Unset = "platform,tags,date_added,circulating_supply,total_supply,max_supply,cmc_rank,num_market_pairs",
-) -> (
-    CryptocurrencyListingsLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | None
-):
-    r"""Listings Historical
+    cryptocurrency_type: GetV1CryptocurrencyListingsHistoricalCryptocurrencyType | Unset = 'all',
+    aux: str | Unset = 'platform,tags,date_added,circulating_supply,total_supply,max_supply,cmc_rank,num_market_pairs',
+
+) -> CryptocurrencyListingsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
+    r""" Listings Historical
 
      Returns a ranked and sorted list of all cryptocurrencies for a historical UTC date.
 
@@ -574,19 +556,19 @@ async def asyncio(
 
     Returns:
         CryptocurrencyListingsLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            date=date,
-            start=start,
-            limit=limit,
-            convert=convert,
-            convert_id=convert_id,
-            sort=sort,
-            sort_dir=sort_dir,
-            cryptocurrency_type=cryptocurrency_type,
-            aux=aux,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+date=date,
+start=start,
+limit=limit,
+convert=convert,
+convert_id=convert_id,
+sort=sort,
+sort_dir=sort_dir,
+cryptocurrency_type=cryptocurrency_type,
+aux=aux,
+
+    )).parsed

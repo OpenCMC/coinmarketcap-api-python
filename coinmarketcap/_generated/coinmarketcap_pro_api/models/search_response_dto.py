@@ -1,33 +1,45 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.search_result_dto import SearchResultDTO
+  from ..models.search_result_dto import SearchResultDTO
+
+
+
 
 
 T = TypeVar("T", bound="SearchResponseDTO")
 
 
+
 @_attrs_define
 class SearchResponseDTO:
-    """
-    Attributes:
-        total (int | Unset):
-        tks (list[SearchResultDTO] | Unset):
-    """
+    """ 
+        Attributes:
+            total (int | Unset):
+            tks (list[SearchResultDTO] | Unset):
+     """
 
     total: int | Unset = UNSET
     tks: list[SearchResultDTO] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.search_result_dto import SearchResultDTO
         total = self.total
 
         tks: list[dict[str, Any]] | Unset = UNSET
@@ -37,9 +49,13 @@ class SearchResponseDTO:
                 tks_item = tks_item_data.to_dict()
                 tks.append(tks_item)
 
+
+
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if total is not UNSET:
             field_dict["total"] = total
         if tks is not UNSET:
@@ -47,10 +63,11 @@ class SearchResponseDTO:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.search_result_dto import SearchResultDTO
-
         d = dict(src_dict)
         total = d.pop("total", UNSET)
 
@@ -61,12 +78,16 @@ class SearchResponseDTO:
             for tks_item_data in _tks:
                 tks_item = SearchResultDTO.from_dict(tks_item_data)
 
+
+
                 tks.append(tks_item)
+
 
         search_response_dto = cls(
             total=total,
             tks=tks,
         )
+
 
         search_response_dto.additional_properties = d
         return search_response_dto

@@ -1,30 +1,37 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.liquidity_change_dto import LiquidityChangeDTO
+  from ..models.liquidity_change_dto import LiquidityChangeDTO
+
+
+
 
 
 T = TypeVar("T", bound="LiquidityChangeListResponseDTO")
 
 
+
 @_attrs_define
 class LiquidityChangeListResponseDTO:
-    """Swap list response data
+    """ Swap list response data
 
-    Attributes:
-        last_id (str | Unset): Last ID for pagination
-        lcs (list[LiquidityChangeDTO] | Unset): List of liquidity change transactions
-        tlu (float | Unset): total liquidity usd value
-        lpc (str | Unset): liquidity pool count
-    """
+        Attributes:
+            last_id (str | Unset): Last ID for pagination
+            lcs (list[LiquidityChangeDTO] | Unset): List of liquidity change transactions
+            tlu (float | Unset): total liquidity usd value
+            lpc (str | Unset): liquidity pool count
+     """
 
     last_id: str | Unset = UNSET
     lcs: list[LiquidityChangeDTO] | Unset = UNSET
@@ -32,7 +39,12 @@ class LiquidityChangeListResponseDTO:
     lpc: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.liquidity_change_dto import LiquidityChangeDTO
         last_id = self.last_id
 
         lcs: list[dict[str, Any]] | Unset = UNSET
@@ -42,13 +54,17 @@ class LiquidityChangeListResponseDTO:
                 lcs_item = lcs_item_data.to_dict()
                 lcs.append(lcs_item)
 
+
+
         tlu = self.tlu
 
         lpc = self.lpc
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if last_id is not UNSET:
             field_dict["lastId"] = last_id
         if lcs is not UNSET:
@@ -60,10 +76,11 @@ class LiquidityChangeListResponseDTO:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.liquidity_change_dto import LiquidityChangeDTO
-
         d = dict(src_dict)
         last_id = d.pop("lastId", UNSET)
 
@@ -74,7 +91,10 @@ class LiquidityChangeListResponseDTO:
             for lcs_item_data in _lcs:
                 lcs_item = LiquidityChangeDTO.from_dict(lcs_item_data)
 
+
+
                 lcs.append(lcs_item)
+
 
         tlu = d.pop("tlu", UNSET)
 
@@ -86,6 +106,7 @@ class LiquidityChangeListResponseDTO:
             tlu=tlu,
             lpc=lpc,
         )
+
 
         liquidity_change_list_response_dto.additional_properties = d
         return liquidity_change_list_response_dto

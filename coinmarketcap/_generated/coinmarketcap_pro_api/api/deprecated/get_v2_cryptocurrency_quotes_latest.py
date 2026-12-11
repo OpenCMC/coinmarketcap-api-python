@@ -1,17 +1,22 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.cryptocurrency_quotes_latest_response_model import CryptocurrencyQuotesLatestResponseModel
 from ...models.http_status_400_error_object import HTTPStatus400ErrorObject
 from ...models.http_status_401_error_object import HTTPStatus401ErrorObject
 from ...models.http_status_403_error_object import HTTPStatus403ErrorObject
 from ...models.http_status_429_error_object import HTTPStatus429ErrorObject
 from ...models.http_status_500_error_object import HTTPStatus500ErrorObject
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
@@ -21,10 +26,13 @@ def _get_kwargs(
     symbol: str | Unset = UNSET,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-    aux: str
-    | Unset = "num_market_pairs,cmc_rank,date_added,tags,platform,max_supply,circulating_supply,total_supply,is_active,is_fiat",
+    aux: str | Unset = 'num_market_pairs,cmc_rank,date_added,tags,platform,max_supply,circulating_supply,total_supply,is_active,is_fiat',
     skip_invalid: bool | Unset = True,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -42,7 +50,9 @@ def _get_kwargs(
 
     params["skip_invalid"] = skip_invalid
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -50,47 +60,51 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> (
-    CryptocurrencyQuotesLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | None
-):
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> CryptocurrencyQuotesLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
     if response.status_code == 200:
         response_200 = CryptocurrencyQuotesLatestResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
     if response.status_code == 400:
         response_400 = HTTPStatus400ErrorObject.from_dict(response.json())
 
+
+
         return response_400
 
     if response.status_code == 401:
         response_401 = HTTPStatus401ErrorObject.from_dict(response.json())
+
+
 
         return response_401
 
     if response.status_code == 403:
         response_403 = HTTPStatus403ErrorObject.from_dict(response.json())
 
+
+
         return response_403
 
     if response.status_code == 429:
         response_429 = HTTPStatus429ErrorObject.from_dict(response.json())
 
+
+
         return response_429
 
     if response.status_code == 500:
         response_500 = HTTPStatus500ErrorObject.from_dict(response.json())
+
+
 
         return response_500
 
@@ -100,16 +114,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[
-    CryptocurrencyQuotesLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[CryptocurrencyQuotesLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -126,18 +131,11 @@ def sync_detailed(
     symbol: str | Unset = UNSET,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-    aux: str
-    | Unset = "num_market_pairs,cmc_rank,date_added,tags,platform,max_supply,circulating_supply,total_supply,is_active,is_fiat",
+    aux: str | Unset = 'num_market_pairs,cmc_rank,date_added,tags,platform,max_supply,circulating_supply,total_supply,is_active,is_fiat',
     skip_invalid: bool | Unset = True,
-) -> Response[
-    CryptocurrencyQuotesLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-]:
-    r"""Quotes Latest v2
+
+) -> Response[CryptocurrencyQuotesLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
+    r""" Quotes Latest v2
 
      Returns the latest market quote for 1 or more cryptocurrencies. Use the \"convert\" option to return
     market values in multiple fiat and cryptocurrency conversions in the same call.
@@ -155,7 +153,8 @@ def sync_detailed(
     - Professional
     - Enterprise
 
-    **Cache / Update frequency:** Every 60 seconds.
+    **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to
+    500), and every 15 seconds for the others.
     **Plan credit use:** 1 call credit per 100 cryptocurrencies returned (rounded up) and 1 call credit
     per `convert` option beyond the first.
     **CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like
@@ -181,16 +180,18 @@ def sync_detailed(
 
     Returns:
         Response[CryptocurrencyQuotesLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         id=id,
-        slug=slug,
-        symbol=symbol,
-        convert=convert,
-        convert_id=convert_id,
-        aux=aux,
-        skip_invalid=skip_invalid,
+slug=slug,
+symbol=symbol,
+convert=convert,
+convert_id=convert_id,
+aux=aux,
+skip_invalid=skip_invalid,
+
     )
 
     response = client.get_httpx_client().request(
@@ -198,7 +199,6 @@ def sync_detailed(
     )
 
     return _build_response(client=client, response=response)
-
 
 def sync(
     *,
@@ -208,19 +208,11 @@ def sync(
     symbol: str | Unset = UNSET,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-    aux: str
-    | Unset = "num_market_pairs,cmc_rank,date_added,tags,platform,max_supply,circulating_supply,total_supply,is_active,is_fiat",
+    aux: str | Unset = 'num_market_pairs,cmc_rank,date_added,tags,platform,max_supply,circulating_supply,total_supply,is_active,is_fiat',
     skip_invalid: bool | Unset = True,
-) -> (
-    CryptocurrencyQuotesLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | None
-):
-    r"""Quotes Latest v2
+
+) -> CryptocurrencyQuotesLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
+    r""" Quotes Latest v2
 
      Returns the latest market quote for 1 or more cryptocurrencies. Use the \"convert\" option to return
     market values in multiple fiat and cryptocurrency conversions in the same call.
@@ -238,7 +230,8 @@ def sync(
     - Professional
     - Enterprise
 
-    **Cache / Update frequency:** Every 60 seconds.
+    **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to
+    500), and every 15 seconds for the others.
     **Plan credit use:** 1 call credit per 100 cryptocurrencies returned (rounded up) and 1 call credit
     per `convert` option beyond the first.
     **CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like
@@ -264,19 +257,20 @@ def sync(
 
     Returns:
         CryptocurrencyQuotesLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        id=id,
-        slug=slug,
-        symbol=symbol,
-        convert=convert,
-        convert_id=convert_id,
-        aux=aux,
-        skip_invalid=skip_invalid,
-    ).parsed
+id=id,
+slug=slug,
+symbol=symbol,
+convert=convert,
+convert_id=convert_id,
+aux=aux,
+skip_invalid=skip_invalid,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
@@ -286,18 +280,11 @@ async def asyncio_detailed(
     symbol: str | Unset = UNSET,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-    aux: str
-    | Unset = "num_market_pairs,cmc_rank,date_added,tags,platform,max_supply,circulating_supply,total_supply,is_active,is_fiat",
+    aux: str | Unset = 'num_market_pairs,cmc_rank,date_added,tags,platform,max_supply,circulating_supply,total_supply,is_active,is_fiat',
     skip_invalid: bool | Unset = True,
-) -> Response[
-    CryptocurrencyQuotesLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-]:
-    r"""Quotes Latest v2
+
+) -> Response[CryptocurrencyQuotesLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
+    r""" Quotes Latest v2
 
      Returns the latest market quote for 1 or more cryptocurrencies. Use the \"convert\" option to return
     market values in multiple fiat and cryptocurrency conversions in the same call.
@@ -315,7 +302,8 @@ async def asyncio_detailed(
     - Professional
     - Enterprise
 
-    **Cache / Update frequency:** Every 60 seconds.
+    **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to
+    500), and every 15 seconds for the others.
     **Plan credit use:** 1 call credit per 100 cryptocurrencies returned (rounded up) and 1 call credit
     per `convert` option beyond the first.
     **CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like
@@ -341,22 +329,25 @@ async def asyncio_detailed(
 
     Returns:
         Response[CryptocurrencyQuotesLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         id=id,
-        slug=slug,
-        symbol=symbol,
-        convert=convert,
-        convert_id=convert_id,
-        aux=aux,
-        skip_invalid=skip_invalid,
+slug=slug,
+symbol=symbol,
+convert=convert,
+convert_id=convert_id,
+aux=aux,
+skip_invalid=skip_invalid,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
@@ -366,19 +357,11 @@ async def asyncio(
     symbol: str | Unset = UNSET,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-    aux: str
-    | Unset = "num_market_pairs,cmc_rank,date_added,tags,platform,max_supply,circulating_supply,total_supply,is_active,is_fiat",
+    aux: str | Unset = 'num_market_pairs,cmc_rank,date_added,tags,platform,max_supply,circulating_supply,total_supply,is_active,is_fiat',
     skip_invalid: bool | Unset = True,
-) -> (
-    CryptocurrencyQuotesLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | None
-):
-    r"""Quotes Latest v2
+
+) -> CryptocurrencyQuotesLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
+    r""" Quotes Latest v2
 
      Returns the latest market quote for 1 or more cryptocurrencies. Use the \"convert\" option to return
     market values in multiple fiat and cryptocurrency conversions in the same call.
@@ -396,7 +379,8 @@ async def asyncio(
     - Professional
     - Enterprise
 
-    **Cache / Update frequency:** Every 60 seconds.
+    **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to
+    500), and every 15 seconds for the others.
     **Plan credit use:** 1 call credit per 100 cryptocurrencies returned (rounded up) and 1 call credit
     per `convert` option beyond the first.
     **CMC equivalent pages:** Latest market data pages for specific cryptocurrencies like
@@ -422,17 +406,17 @@ async def asyncio(
 
     Returns:
         CryptocurrencyQuotesLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            id=id,
-            slug=slug,
-            symbol=symbol,
-            convert=convert,
-            convert_id=convert_id,
-            aux=aux,
-            skip_invalid=skip_invalid,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+id=id,
+slug=slug,
+symbol=symbol,
+convert=convert,
+convert_id=convert_id,
+aux=aux,
+skip_invalid=skip_invalid,
+
+    )).parsed

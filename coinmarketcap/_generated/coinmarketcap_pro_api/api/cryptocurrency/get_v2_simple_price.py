@@ -1,17 +1,22 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.http_status_400_error_object import HTTPStatus400ErrorObject
 from ...models.http_status_401_error_object import HTTPStatus401ErrorObject
 from ...models.http_status_403_error_object import HTTPStatus403ErrorObject
 from ...models.http_status_429_error_object import HTTPStatus429ErrorObject
 from ...models.http_status_500_error_object import HTTPStatus500ErrorObject
 from ...models.v2_simple_price_response_model import V2SimplePriceResponseModel
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
@@ -19,7 +24,7 @@ def _get_kwargs(
     id: str | Unset = UNSET,
     slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
-    convert: str | Unset = "USD",
+    convert: str | Unset = 'USD',
     convert_id: str | Unset = UNSET,
     include_market_cap: bool | Unset = False,
     include_24h_volume: bool | Unset = False,
@@ -28,7 +33,11 @@ def _get_kwargs(
     include_all: bool | Unset = False,
     precision: int | Unset = UNSET,
     skip_invalid: bool | Unset = True,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -56,7 +65,9 @@ def _get_kwargs(
 
     params["skip_invalid"] = skip_invalid
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -64,47 +75,51 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> (
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | V2SimplePriceResponseModel
-    | None
-):
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | V2SimplePriceResponseModel | None:
     if response.status_code == 200:
         response_200 = V2SimplePriceResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
     if response.status_code == 400:
         response_400 = HTTPStatus400ErrorObject.from_dict(response.json())
 
+
+
         return response_400
 
     if response.status_code == 401:
         response_401 = HTTPStatus401ErrorObject.from_dict(response.json())
+
+
 
         return response_401
 
     if response.status_code == 403:
         response_403 = HTTPStatus403ErrorObject.from_dict(response.json())
 
+
+
         return response_403
 
     if response.status_code == 429:
         response_429 = HTTPStatus429ErrorObject.from_dict(response.json())
 
+
+
         return response_429
 
     if response.status_code == 500:
         response_500 = HTTPStatus500ErrorObject.from_dict(response.json())
+
+
 
         return response_500
 
@@ -114,16 +129,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | V2SimplePriceResponseModel
-]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | V2SimplePriceResponseModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -138,7 +144,7 @@ def sync_detailed(
     id: str | Unset = UNSET,
     slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
-    convert: str | Unset = "USD",
+    convert: str | Unset = 'USD',
     convert_id: str | Unset = UNSET,
     include_market_cap: bool | Unset = False,
     include_24h_volume: bool | Unset = False,
@@ -147,15 +153,9 @@ def sync_detailed(
     include_all: bool | Unset = False,
     precision: int | Unset = UNSET,
     skip_invalid: bool | Unset = True,
-) -> Response[
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | V2SimplePriceResponseModel
-]:
-    r"""Simple Price
+
+) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | V2SimplePriceResponseModel]:
+    r""" Simple Price
 
      Returns a lightweight latest price for one or more cryptocurrencies, with optional inline market
     cap, 24h volume, 24h change, and freshness timestamp. It is a slimmed-down alternative to
@@ -182,7 +182,8 @@ def sync_detailed(
     api/v2/simple/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-
     api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
 
-    **Cache / Update frequency:** Every 15 to 25 seconds.
+    **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to
+    500), and every 15 seconds for the others.
     **Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up), plus 1 credit per
     `convert` / `convert_id` option beyond the first. The `include_*` flags do not add credits.
 
@@ -206,21 +207,23 @@ def sync_detailed(
 
     Returns:
         Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | V2SimplePriceResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         id=id,
-        slug=slug,
-        symbol=symbol,
-        convert=convert,
-        convert_id=convert_id,
-        include_market_cap=include_market_cap,
-        include_24h_volume=include_24h_volume,
-        include_24h_change=include_24h_change,
-        include_last_updated=include_last_updated,
-        include_all=include_all,
-        precision=precision,
-        skip_invalid=skip_invalid,
+slug=slug,
+symbol=symbol,
+convert=convert,
+convert_id=convert_id,
+include_market_cap=include_market_cap,
+include_24h_volume=include_24h_volume,
+include_24h_change=include_24h_change,
+include_last_updated=include_last_updated,
+include_all=include_all,
+precision=precision,
+skip_invalid=skip_invalid,
+
     )
 
     response = client.get_httpx_client().request(
@@ -229,14 +232,13 @@ def sync_detailed(
 
     return _build_response(client=client, response=response)
 
-
 def sync(
     *,
     client: AuthenticatedClient | Client,
     id: str | Unset = UNSET,
     slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
-    convert: str | Unset = "USD",
+    convert: str | Unset = 'USD',
     convert_id: str | Unset = UNSET,
     include_market_cap: bool | Unset = False,
     include_24h_volume: bool | Unset = False,
@@ -245,16 +247,9 @@ def sync(
     include_all: bool | Unset = False,
     precision: int | Unset = UNSET,
     skip_invalid: bool | Unset = True,
-) -> (
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | V2SimplePriceResponseModel
-    | None
-):
-    r"""Simple Price
+
+) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | V2SimplePriceResponseModel | None:
+    r""" Simple Price
 
      Returns a lightweight latest price for one or more cryptocurrencies, with optional inline market
     cap, 24h volume, 24h change, and freshness timestamp. It is a slimmed-down alternative to
@@ -281,7 +276,8 @@ def sync(
     api/v2/simple/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-
     api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
 
-    **Cache / Update frequency:** Every 15 to 25 seconds.
+    **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to
+    500), and every 15 seconds for the others.
     **Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up), plus 1 credit per
     `convert` / `convert_id` option beyond the first. The `include_*` flags do not add credits.
 
@@ -305,24 +301,25 @@ def sync(
 
     Returns:
         HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | V2SimplePriceResponseModel
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        id=id,
-        slug=slug,
-        symbol=symbol,
-        convert=convert,
-        convert_id=convert_id,
-        include_market_cap=include_market_cap,
-        include_24h_volume=include_24h_volume,
-        include_24h_change=include_24h_change,
-        include_last_updated=include_last_updated,
-        include_all=include_all,
-        precision=precision,
-        skip_invalid=skip_invalid,
-    ).parsed
+id=id,
+slug=slug,
+symbol=symbol,
+convert=convert,
+convert_id=convert_id,
+include_market_cap=include_market_cap,
+include_24h_volume=include_24h_volume,
+include_24h_change=include_24h_change,
+include_last_updated=include_last_updated,
+include_all=include_all,
+precision=precision,
+skip_invalid=skip_invalid,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
@@ -330,7 +327,7 @@ async def asyncio_detailed(
     id: str | Unset = UNSET,
     slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
-    convert: str | Unset = "USD",
+    convert: str | Unset = 'USD',
     convert_id: str | Unset = UNSET,
     include_market_cap: bool | Unset = False,
     include_24h_volume: bool | Unset = False,
@@ -339,15 +336,9 @@ async def asyncio_detailed(
     include_all: bool | Unset = False,
     precision: int | Unset = UNSET,
     skip_invalid: bool | Unset = True,
-) -> Response[
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | V2SimplePriceResponseModel
-]:
-    r"""Simple Price
+
+) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | V2SimplePriceResponseModel]:
+    r""" Simple Price
 
      Returns a lightweight latest price for one or more cryptocurrencies, with optional inline market
     cap, 24h volume, 24h change, and freshness timestamp. It is a slimmed-down alternative to
@@ -374,7 +365,8 @@ async def asyncio_detailed(
     api/v2/simple/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-
     api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
 
-    **Cache / Update frequency:** Every 15 to 25 seconds.
+    **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to
+    500), and every 15 seconds for the others.
     **Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up), plus 1 credit per
     `convert` / `convert_id` option beyond the first. The `include_*` flags do not add credits.
 
@@ -398,27 +390,30 @@ async def asyncio_detailed(
 
     Returns:
         Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | V2SimplePriceResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         id=id,
-        slug=slug,
-        symbol=symbol,
-        convert=convert,
-        convert_id=convert_id,
-        include_market_cap=include_market_cap,
-        include_24h_volume=include_24h_volume,
-        include_24h_change=include_24h_change,
-        include_last_updated=include_last_updated,
-        include_all=include_all,
-        precision=precision,
-        skip_invalid=skip_invalid,
+slug=slug,
+symbol=symbol,
+convert=convert,
+convert_id=convert_id,
+include_market_cap=include_market_cap,
+include_24h_volume=include_24h_volume,
+include_24h_change=include_24h_change,
+include_last_updated=include_last_updated,
+include_all=include_all,
+precision=precision,
+skip_invalid=skip_invalid,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
@@ -426,7 +421,7 @@ async def asyncio(
     id: str | Unset = UNSET,
     slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
-    convert: str | Unset = "USD",
+    convert: str | Unset = 'USD',
     convert_id: str | Unset = UNSET,
     include_market_cap: bool | Unset = False,
     include_24h_volume: bool | Unset = False,
@@ -435,16 +430,9 @@ async def asyncio(
     include_all: bool | Unset = False,
     precision: int | Unset = UNSET,
     skip_invalid: bool | Unset = True,
-) -> (
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | V2SimplePriceResponseModel
-    | None
-):
-    r"""Simple Price
+
+) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | V2SimplePriceResponseModel | None:
+    r""" Simple Price
 
      Returns a lightweight latest price for one or more cryptocurrencies, with optional inline market
     cap, 24h volume, 24h change, and freshness timestamp. It is a slimmed-down alternative to
@@ -471,7 +459,8 @@ async def asyncio(
     api/v2/simple/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-
     api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
 
-    **Cache / Update frequency:** Every 15 to 25 seconds.
+    **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to
+    500), and every 15 seconds for the others.
     **Plan credit use:** 1 call credit per 250 cryptocurrencies returned (rounded up), plus 1 credit per
     `convert` / `convert_id` option beyond the first. The `include_*` flags do not add credits.
 
@@ -495,22 +484,22 @@ async def asyncio(
 
     Returns:
         HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | V2SimplePriceResponseModel
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            id=id,
-            slug=slug,
-            symbol=symbol,
-            convert=convert,
-            convert_id=convert_id,
-            include_market_cap=include_market_cap,
-            include_24h_volume=include_24h_volume,
-            include_24h_change=include_24h_change,
-            include_last_updated=include_last_updated,
-            include_all=include_all,
-            precision=precision,
-            skip_invalid=skip_invalid,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+id=id,
+slug=slug,
+symbol=symbol,
+convert=convert,
+convert_id=convert_id,
+include_market_cap=include_market_cap,
+include_24h_volume=include_24h_volume,
+include_24h_change=include_24h_change,
+include_last_updated=include_last_updated,
+include_all=include_all,
+precision=precision,
+skip_invalid=skip_invalid,
+
+    )).parsed

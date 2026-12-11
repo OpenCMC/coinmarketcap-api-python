@@ -1,40 +1,48 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="CryptoSnapshotDTO")
+
 
 
 @_attrs_define
 class CryptoSnapshotDTO:
-    """
-    Attributes:
-        symbol (str | Unset): Cryptocurrency symbol
-        name (str | Unset): Cryptocurrency name
-        slug (str | Unset): Cryptocurrency slug
-        rank (int | Unset): Cryptocurrency rank
-        id (int | Unset): Cryptocurrency ID
-        tag_names (str | Unset): Tag names
-        tag_groups (str | Unset): Tag groups
-        num_market_pairs (int | Unset): Number of market pairs
-        target_date (str | Unset): Target date
-        last_update (str | Unset): Last update time
-        price_usd (float | Unset): Price in USD
-        max_supply (float | Unset): Max supply
-        volume_usd (float | Unset): Volume in USD
-        available_supply (float | Unset): Available supply
-        total_supply (float | Unset): Total supply
-        market_cap (float | Unset): Market capitalization
-        percentage_change_price_usd_1h (float | Unset): Percentage change in price USD in 1 hour
-        percentage_change_price_usd_24h (float | Unset): Percentage change in price USD in 24 hours
-        percentage_change_price_usd_7d (float | Unset): Percentage change in price USD in 7 days
-    """
+    """ 
+        Attributes:
+            symbol (str | Unset): Cryptocurrency symbol
+            name (str | Unset): Cryptocurrency name
+            slug (str | Unset): Cryptocurrency slug
+            rank (int | Unset): Cryptocurrency rank
+            id (int | Unset): Cryptocurrency ID
+            tag_names (str | Unset): Tag names
+            tag_groups (str | Unset): Tag groups
+            num_market_pairs (int | Unset): Number of market pairs
+            target_date (str | Unset): Target date
+            last_update (str | Unset): Last update time
+            price_usd (float | Unset): Price in USD
+            max_supply (float | Unset): Max supply
+            volume_usd (float | Unset): Volume in USD
+            available_supply (float | Unset): Available supply
+            total_supply (float | Unset): Total supply
+            market_cap (float | Unset): Market capitalization
+            percentage_change_price_usd_1h (float | Unset): Percentage change in price USD in 1 hour
+            percentage_change_price_usd_24h (float | Unset): Percentage change in price USD in 24 hours
+            percentage_change_price_usd_7d (float | Unset): Percentage change in price USD in 7 days
+     """
 
     symbol: str | Unset = UNSET
     name: str | Unset = UNSET
@@ -56,6 +64,10 @@ class CryptoSnapshotDTO:
     percentage_change_price_usd_24h: float | Unset = UNSET
     percentage_change_price_usd_7d: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         symbol = self.symbol
@@ -96,9 +108,11 @@ class CryptoSnapshotDTO:
 
         percentage_change_price_usd_7d = self.percentage_change_price_usd_7d
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if symbol is not UNSET:
             field_dict["symbol"] = symbol
         if name is not UNSET:
@@ -139,6 +153,8 @@ class CryptoSnapshotDTO:
             field_dict["percentage_change_price_usd_7d"] = percentage_change_price_usd_7d
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -202,6 +218,7 @@ class CryptoSnapshotDTO:
             percentage_change_price_usd_24h=percentage_change_price_usd_24h,
             percentage_change_price_usd_7d=percentage_change_price_usd_7d,
         )
+
 
         crypto_snapshot_dto.additional_properties = d
         return crypto_snapshot_dto

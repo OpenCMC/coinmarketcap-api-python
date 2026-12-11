@@ -1,29 +1,38 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
+
+from ..types import UNSET, Unset
+from dateutil.parser import isoparse
+from typing import cast
+import datetime
+
+
+
+
+
 
 T = TypeVar("T", bound="RWAAssetListResultsObjectRwaAssetsItemQuotesItem")
 
 
+
 @_attrs_define
 class RWAAssetListResultsObjectRwaAssetsItemQuotesItem:
-    """
-    Attributes:
-        crypto_id (int | Unset): CoinMarketCap ID of the quote currency. Example: 2781.
-        symbol (str | Unset): Symbol of the quote currency. Example: USD.
-        average_tokenized_price (float | None | Unset): Aggregate tokenized price in the converted currency.
-        tokenized_market_cap (float | None | Unset): Aggregate tokenized market cap in the converted currency.
-        tokenized_volume_24h (float | None | Unset): Aggregate 24h tokenized volume in the converted currency.
-        last_updated (datetime.datetime | Unset): ISO 8601 timestamp of the quote.
-    """
+    """ 
+        Attributes:
+            crypto_id (int | Unset): CoinMarketCap ID of the quote currency. Example: 2781.
+            symbol (str | Unset): Symbol of the quote currency. Example: USD.
+            average_tokenized_price (float | None | Unset): Aggregate tokenized price in the converted currency.
+            tokenized_market_cap (float | None | Unset): Aggregate tokenized market cap in the converted currency.
+            tokenized_volume_24h (float | None | Unset): Aggregate 24h tokenized volume in the converted currency.
+            last_updated (datetime.datetime | Unset): ISO 8601 timestamp of the quote.
+     """
 
     crypto_id: int | Unset = UNSET
     symbol: str | Unset = UNSET
@@ -32,6 +41,10 @@ class RWAAssetListResultsObjectRwaAssetsItemQuotesItem:
     tokenized_volume_24h: float | None | Unset = UNSET
     last_updated: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         crypto_id = self.crypto_id
@@ -60,9 +73,11 @@ class RWAAssetListResultsObjectRwaAssetsItemQuotesItem:
         if not isinstance(self.last_updated, Unset):
             last_updated = self.last_updated.isoformat()
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if crypto_id is not UNSET:
             field_dict["crypto_id"] = crypto_id
         if symbol is not UNSET:
@@ -77,6 +92,8 @@ class RWAAssetListResultsObjectRwaAssetsItemQuotesItem:
             field_dict["last_updated"] = last_updated
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -94,6 +111,7 @@ class RWAAssetListResultsObjectRwaAssetsItemQuotesItem:
 
         average_tokenized_price = _parse_average_tokenized_price(d.pop("average_tokenized_price", UNSET))
 
+
         def _parse_tokenized_market_cap(data: object) -> float | None | Unset:
             if data is None:
                 return data
@@ -102,6 +120,7 @@ class RWAAssetListResultsObjectRwaAssetsItemQuotesItem:
             return cast(float | None | Unset, data)
 
         tokenized_market_cap = _parse_tokenized_market_cap(d.pop("tokenized_market_cap", UNSET))
+
 
         def _parse_tokenized_volume_24h(data: object) -> float | None | Unset:
             if data is None:
@@ -112,12 +131,16 @@ class RWAAssetListResultsObjectRwaAssetsItemQuotesItem:
 
         tokenized_volume_24h = _parse_tokenized_volume_24h(d.pop("tokenized_volume_24h", UNSET))
 
+
         _last_updated = d.pop("last_updated", UNSET)
         last_updated: datetime.datetime | Unset
-        if isinstance(_last_updated, Unset):
+        if isinstance(_last_updated,  Unset):
             last_updated = UNSET
         else:
             last_updated = isoparse(_last_updated)
+
+
+
 
         rwa_asset_list_results_object_rwa_assets_item_quotes_item = cls(
             crypto_id=crypto_id,
@@ -127,6 +150,7 @@ class RWAAssetListResultsObjectRwaAssetsItemQuotesItem:
             tokenized_volume_24h=tokenized_volume_24h,
             last_updated=last_updated,
         )
+
 
         rwa_asset_list_results_object_rwa_assets_item_quotes_item.additional_properties = d
         return rwa_asset_list_results_object_rwa_assets_item_quotes_item

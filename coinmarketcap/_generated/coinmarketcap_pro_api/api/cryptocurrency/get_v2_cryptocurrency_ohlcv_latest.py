@@ -1,17 +1,22 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.cryptocurrency_ohlcv_latest_response_model import CryptocurrencyOHLCVLatestResponseModel
 from ...models.http_status_400_error_object import HTTPStatus400ErrorObject
 from ...models.http_status_401_error_object import HTTPStatus401ErrorObject
 from ...models.http_status_403_error_object import HTTPStatus403ErrorObject
 from ...models.http_status_429_error_object import HTTPStatus429ErrorObject
 from ...models.http_status_500_error_object import HTTPStatus500ErrorObject
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
@@ -21,7 +26,11 @@ def _get_kwargs(
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
     skip_invalid: bool | Unset = True,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -35,7 +44,9 @@ def _get_kwargs(
 
     params["skip_invalid"] = skip_invalid
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -43,47 +54,51 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> (
-    CryptocurrencyOHLCVLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | None
-):
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> CryptocurrencyOHLCVLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
     if response.status_code == 200:
         response_200 = CryptocurrencyOHLCVLatestResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
     if response.status_code == 400:
         response_400 = HTTPStatus400ErrorObject.from_dict(response.json())
 
+
+
         return response_400
 
     if response.status_code == 401:
         response_401 = HTTPStatus401ErrorObject.from_dict(response.json())
+
+
 
         return response_401
 
     if response.status_code == 403:
         response_403 = HTTPStatus403ErrorObject.from_dict(response.json())
 
+
+
         return response_403
 
     if response.status_code == 429:
         response_429 = HTTPStatus429ErrorObject.from_dict(response.json())
 
+
+
         return response_429
 
     if response.status_code == 500:
         response_500 = HTTPStatus500ErrorObject.from_dict(response.json())
+
+
 
         return response_500
 
@@ -93,16 +108,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[
-    CryptocurrencyOHLCVLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[CryptocurrencyOHLCVLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -119,15 +125,9 @@ def sync_detailed(
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
     skip_invalid: bool | Unset = True,
-) -> Response[
-    CryptocurrencyOHLCVLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-]:
-    """OHLCV Latest
+
+) -> Response[CryptocurrencyOHLCVLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
+    """ OHLCV Latest
 
      Returns the latest OHLCV (Open, High, Low, Close, Volume) market values for one or more
     cryptocurrencies for the current UTC day. Since the current UTC day is still active these values are
@@ -148,9 +148,10 @@ def sync_detailed(
       - Professional
       - Enterprise
 
-      **Cache / Update frequency:** Every 15 to 25 seconds for `close`, and every 5 to 7 minutes for
-    `open`, `high`, `low`, and `volume`. Additional OHLCV intervals and 1 minute updates will be
-    available in the future.
+      **Cache / Update frequency:** For `close`, every 5 seconds for the top 500 cryptocurrencies
+    (`cmc_rank` 1 to 500) and every 15 seconds for the others. Every 5 to 7 minutes for `open`, `high`,
+    `low`, and `volume`. Additional OHLCV intervals and 1 minute updates will be available in the
+    future.
       **Plan credit use:** 1 call credit per 250 OHLCV values returned (rounded up) and 1 call credit
     per `convert` option beyond the first.
       **CMC equivalent pages:** No equivalent, this data is only available via API.
@@ -168,14 +169,16 @@ def sync_detailed(
 
     Returns:
         Response[CryptocurrencyOHLCVLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         id=id,
-        symbol=symbol,
-        convert=convert,
-        convert_id=convert_id,
-        skip_invalid=skip_invalid,
+symbol=symbol,
+convert=convert,
+convert_id=convert_id,
+skip_invalid=skip_invalid,
+
     )
 
     response = client.get_httpx_client().request(
@@ -183,7 +186,6 @@ def sync_detailed(
     )
 
     return _build_response(client=client, response=response)
-
 
 def sync(
     *,
@@ -193,16 +195,9 @@ def sync(
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
     skip_invalid: bool | Unset = True,
-) -> (
-    CryptocurrencyOHLCVLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | None
-):
-    """OHLCV Latest
+
+) -> CryptocurrencyOHLCVLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
+    """ OHLCV Latest
 
      Returns the latest OHLCV (Open, High, Low, Close, Volume) market values for one or more
     cryptocurrencies for the current UTC day. Since the current UTC day is still active these values are
@@ -223,9 +218,10 @@ def sync(
       - Professional
       - Enterprise
 
-      **Cache / Update frequency:** Every 15 to 25 seconds for `close`, and every 5 to 7 minutes for
-    `open`, `high`, `low`, and `volume`. Additional OHLCV intervals and 1 minute updates will be
-    available in the future.
+      **Cache / Update frequency:** For `close`, every 5 seconds for the top 500 cryptocurrencies
+    (`cmc_rank` 1 to 500) and every 15 seconds for the others. Every 5 to 7 minutes for `open`, `high`,
+    `low`, and `volume`. Additional OHLCV intervals and 1 minute updates will be available in the
+    future.
       **Plan credit use:** 1 call credit per 250 OHLCV values returned (rounded up) and 1 call credit
     per `convert` option beyond the first.
       **CMC equivalent pages:** No equivalent, this data is only available via API.
@@ -243,17 +239,18 @@ def sync(
 
     Returns:
         CryptocurrencyOHLCVLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        id=id,
-        symbol=symbol,
-        convert=convert,
-        convert_id=convert_id,
-        skip_invalid=skip_invalid,
-    ).parsed
+id=id,
+symbol=symbol,
+convert=convert,
+convert_id=convert_id,
+skip_invalid=skip_invalid,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
@@ -263,15 +260,9 @@ async def asyncio_detailed(
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
     skip_invalid: bool | Unset = True,
-) -> Response[
-    CryptocurrencyOHLCVLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-]:
-    """OHLCV Latest
+
+) -> Response[CryptocurrencyOHLCVLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
+    """ OHLCV Latest
 
      Returns the latest OHLCV (Open, High, Low, Close, Volume) market values for one or more
     cryptocurrencies for the current UTC day. Since the current UTC day is still active these values are
@@ -292,9 +283,10 @@ async def asyncio_detailed(
       - Professional
       - Enterprise
 
-      **Cache / Update frequency:** Every 15 to 25 seconds for `close`, and every 5 to 7 minutes for
-    `open`, `high`, `low`, and `volume`. Additional OHLCV intervals and 1 minute updates will be
-    available in the future.
+      **Cache / Update frequency:** For `close`, every 5 seconds for the top 500 cryptocurrencies
+    (`cmc_rank` 1 to 500) and every 15 seconds for the others. Every 5 to 7 minutes for `open`, `high`,
+    `low`, and `volume`. Additional OHLCV intervals and 1 minute updates will be available in the
+    future.
       **Plan credit use:** 1 call credit per 250 OHLCV values returned (rounded up) and 1 call credit
     per `convert` option beyond the first.
       **CMC equivalent pages:** No equivalent, this data is only available via API.
@@ -312,20 +304,23 @@ async def asyncio_detailed(
 
     Returns:
         Response[CryptocurrencyOHLCVLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         id=id,
-        symbol=symbol,
-        convert=convert,
-        convert_id=convert_id,
-        skip_invalid=skip_invalid,
+symbol=symbol,
+convert=convert,
+convert_id=convert_id,
+skip_invalid=skip_invalid,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
@@ -335,16 +330,9 @@ async def asyncio(
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
     skip_invalid: bool | Unset = True,
-) -> (
-    CryptocurrencyOHLCVLatestResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | None
-):
-    """OHLCV Latest
+
+) -> CryptocurrencyOHLCVLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
+    """ OHLCV Latest
 
      Returns the latest OHLCV (Open, High, Low, Close, Volume) market values for one or more
     cryptocurrencies for the current UTC day. Since the current UTC day is still active these values are
@@ -365,9 +353,10 @@ async def asyncio(
       - Professional
       - Enterprise
 
-      **Cache / Update frequency:** Every 15 to 25 seconds for `close`, and every 5 to 7 minutes for
-    `open`, `high`, `low`, and `volume`. Additional OHLCV intervals and 1 minute updates will be
-    available in the future.
+      **Cache / Update frequency:** For `close`, every 5 seconds for the top 500 cryptocurrencies
+    (`cmc_rank` 1 to 500) and every 15 seconds for the others. Every 5 to 7 minutes for `open`, `high`,
+    `low`, and `volume`. Additional OHLCV intervals and 1 minute updates will be available in the
+    future.
       **Plan credit use:** 1 call credit per 250 OHLCV values returned (rounded up) and 1 call credit
     per `convert` option beyond the first.
       **CMC equivalent pages:** No equivalent, this data is only available via API.
@@ -385,15 +374,15 @@ async def asyncio(
 
     Returns:
         CryptocurrencyOHLCVLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            id=id,
-            symbol=symbol,
-            convert=convert,
-            convert_id=convert_id,
-            skip_invalid=skip_invalid,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+id=id,
+symbol=symbol,
+convert=convert,
+convert_id=convert_id,
+skip_invalid=skip_invalid,
+
+    )).parsed

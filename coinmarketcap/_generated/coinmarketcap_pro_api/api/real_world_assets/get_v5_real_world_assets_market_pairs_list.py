@@ -1,23 +1,26 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.get_v5_real_world_assets_market_pairs_list_sort import (
-    GetV5RealWorldAssetsMarketPairsListSort,
-)
-from ...models.get_v5_real_world_assets_market_pairs_list_sort_dir import (
-    GetV5RealWorldAssetsMarketPairsListSortDir,
-)
+from ...types import Response, UNSET
+from ... import errors
+
+from ...models.get_v5_real_world_assets_market_pairs_list_sort import check_get_v5_real_world_assets_market_pairs_list_sort
+from ...models.get_v5_real_world_assets_market_pairs_list_sort import GetV5RealWorldAssetsMarketPairsListSort
+from ...models.get_v5_real_world_assets_market_pairs_list_sort_dir import check_get_v5_real_world_assets_market_pairs_list_sort_dir
+from ...models.get_v5_real_world_assets_market_pairs_list_sort_dir import GetV5RealWorldAssetsMarketPairsListSortDir
 from ...models.http_status_400_error_object import HTTPStatus400ErrorObject
 from ...models.http_status_401_error_object import HTTPStatus401ErrorObject
 from ...models.http_status_403_error_object import HTTPStatus403ErrorObject
 from ...models.http_status_429_error_object import HTTPStatus429ErrorObject
 from ...models.http_status_500_error_object import HTTPStatus500ErrorObject
 from ...models.rwa_market_pairs_response_model import RWAMarketPairsResponseModel
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
@@ -25,13 +28,17 @@ def _get_kwargs(
     rwa_id: str | Unset = UNSET,
     rwa_slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
-    sort: GetV5RealWorldAssetsMarketPairsListSort | Unset = "volume_24h",
-    sort_dir: GetV5RealWorldAssetsMarketPairsListSortDir | Unset = "desc",
+    sort: GetV5RealWorldAssetsMarketPairsListSort | Unset = 'volume_24h',
+    sort_dir: GetV5RealWorldAssetsMarketPairsListSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -61,7 +68,9 @@ def _get_kwargs(
 
     params["convert_id"] = convert_id
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -69,47 +78,51 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> (
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | RWAMarketPairsResponseModel
-    | None
-):
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | RWAMarketPairsResponseModel | None:
     if response.status_code == 200:
         response_200 = RWAMarketPairsResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
     if response.status_code == 400:
         response_400 = HTTPStatus400ErrorObject.from_dict(response.json())
 
+
+
         return response_400
 
     if response.status_code == 401:
         response_401 = HTTPStatus401ErrorObject.from_dict(response.json())
+
+
 
         return response_401
 
     if response.status_code == 403:
         response_403 = HTTPStatus403ErrorObject.from_dict(response.json())
 
+
+
         return response_403
 
     if response.status_code == 429:
         response_429 = HTTPStatus429ErrorObject.from_dict(response.json())
 
+
+
         return response_429
 
     if response.status_code == 500:
         response_500 = HTTPStatus500ErrorObject.from_dict(response.json())
+
+
 
         return response_500
 
@@ -119,16 +132,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | RWAMarketPairsResponseModel
-]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | RWAMarketPairsResponseModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -143,21 +147,15 @@ def sync_detailed(
     rwa_id: str | Unset = UNSET,
     rwa_slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
-    sort: GetV5RealWorldAssetsMarketPairsListSort | Unset = "volume_24h",
-    sort_dir: GetV5RealWorldAssetsMarketPairsListSortDir | Unset = "desc",
+    sort: GetV5RealWorldAssetsMarketPairsListSort | Unset = 'volume_24h',
+    sort_dir: GetV5RealWorldAssetsMarketPairsListSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-) -> Response[
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | RWAMarketPairsResponseModel
-]:
-    """Market Pairs
+
+) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | RWAMarketPairsResponseModel]:
+    """ Market Pairs
 
      Lists all active markets CoinMarketCap tracks for a single Real-World Asset (RWA) asset's underlying
     tokens. Requires exactly one of `rwa_id`, `rwa_slug`, or `symbol`. Mirrors
@@ -193,18 +191,20 @@ def sync_detailed(
 
     Returns:
         Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | RWAMarketPairsResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         rwa_id=rwa_id,
-        rwa_slug=rwa_slug,
-        symbol=symbol,
-        sort=sort,
-        sort_dir=sort_dir,
-        start=start,
-        limit=limit,
-        convert=convert,
-        convert_id=convert_id,
+rwa_slug=rwa_slug,
+symbol=symbol,
+sort=sort,
+sort_dir=sort_dir,
+start=start,
+limit=limit,
+convert=convert,
+convert_id=convert_id,
+
     )
 
     response = client.get_httpx_client().request(
@@ -213,29 +213,21 @@ def sync_detailed(
 
     return _build_response(client=client, response=response)
 
-
 def sync(
     *,
     client: AuthenticatedClient | Client,
     rwa_id: str | Unset = UNSET,
     rwa_slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
-    sort: GetV5RealWorldAssetsMarketPairsListSort | Unset = "volume_24h",
-    sort_dir: GetV5RealWorldAssetsMarketPairsListSortDir | Unset = "desc",
+    sort: GetV5RealWorldAssetsMarketPairsListSort | Unset = 'volume_24h',
+    sort_dir: GetV5RealWorldAssetsMarketPairsListSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-) -> (
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | RWAMarketPairsResponseModel
-    | None
-):
-    """Market Pairs
+
+) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | RWAMarketPairsResponseModel | None:
+    """ Market Pairs
 
      Lists all active markets CoinMarketCap tracks for a single Real-World Asset (RWA) asset's underlying
     tokens. Requires exactly one of `rwa_id`, `rwa_slug`, or `symbol`. Mirrors
@@ -271,21 +263,22 @@ def sync(
 
     Returns:
         HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | RWAMarketPairsResponseModel
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        rwa_id=rwa_id,
-        rwa_slug=rwa_slug,
-        symbol=symbol,
-        sort=sort,
-        sort_dir=sort_dir,
-        start=start,
-        limit=limit,
-        convert=convert,
-        convert_id=convert_id,
-    ).parsed
+rwa_id=rwa_id,
+rwa_slug=rwa_slug,
+symbol=symbol,
+sort=sort,
+sort_dir=sort_dir,
+start=start,
+limit=limit,
+convert=convert,
+convert_id=convert_id,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
@@ -293,21 +286,15 @@ async def asyncio_detailed(
     rwa_id: str | Unset = UNSET,
     rwa_slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
-    sort: GetV5RealWorldAssetsMarketPairsListSort | Unset = "volume_24h",
-    sort_dir: GetV5RealWorldAssetsMarketPairsListSortDir | Unset = "desc",
+    sort: GetV5RealWorldAssetsMarketPairsListSort | Unset = 'volume_24h',
+    sort_dir: GetV5RealWorldAssetsMarketPairsListSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-) -> Response[
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | RWAMarketPairsResponseModel
-]:
-    """Market Pairs
+
+) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | RWAMarketPairsResponseModel]:
+    """ Market Pairs
 
      Lists all active markets CoinMarketCap tracks for a single Real-World Asset (RWA) asset's underlying
     tokens. Requires exactly one of `rwa_id`, `rwa_slug`, or `symbol`. Mirrors
@@ -343,24 +330,27 @@ async def asyncio_detailed(
 
     Returns:
         Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | RWAMarketPairsResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         rwa_id=rwa_id,
-        rwa_slug=rwa_slug,
-        symbol=symbol,
-        sort=sort,
-        sort_dir=sort_dir,
-        start=start,
-        limit=limit,
-        convert=convert,
-        convert_id=convert_id,
+rwa_slug=rwa_slug,
+symbol=symbol,
+sort=sort,
+sort_dir=sort_dir,
+start=start,
+limit=limit,
+convert=convert,
+convert_id=convert_id,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
@@ -368,22 +358,15 @@ async def asyncio(
     rwa_id: str | Unset = UNSET,
     rwa_slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
-    sort: GetV5RealWorldAssetsMarketPairsListSort | Unset = "volume_24h",
-    sort_dir: GetV5RealWorldAssetsMarketPairsListSortDir | Unset = "desc",
+    sort: GetV5RealWorldAssetsMarketPairsListSort | Unset = 'volume_24h',
+    sort_dir: GetV5RealWorldAssetsMarketPairsListSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
     convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
-) -> (
-    HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | RWAMarketPairsResponseModel
-    | None
-):
-    """Market Pairs
+
+) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | RWAMarketPairsResponseModel | None:
+    """ Market Pairs
 
      Lists all active markets CoinMarketCap tracks for a single Real-World Asset (RWA) asset's underlying
     tokens. Requires exactly one of `rwa_id`, `rwa_slug`, or `symbol`. Mirrors
@@ -419,19 +402,19 @@ async def asyncio(
 
     Returns:
         HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | RWAMarketPairsResponseModel
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            rwa_id=rwa_id,
-            rwa_slug=rwa_slug,
-            symbol=symbol,
-            sort=sort,
-            sort_dir=sort_dir,
-            start=start,
-            limit=limit,
-            convert=convert,
-            convert_id=convert_id,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+rwa_id=rwa_id,
+rwa_slug=rwa_slug,
+symbol=symbol,
+sort=sort,
+sort_dir=sort_dir,
+start=start,
+limit=limit,
+convert=convert,
+convert_id=convert_id,
+
+    )).parsed

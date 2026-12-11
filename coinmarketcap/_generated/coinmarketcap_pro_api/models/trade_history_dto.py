@@ -1,58 +1,65 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.tag_dto import TagDTO
+  from ..models.tag_dto import TagDTO
+
+
+
 
 
 T = TypeVar("T", bound="TradeHistoryDTO")
 
 
+
 @_attrs_define
 class TradeHistoryDTO:
-    """Swap transaction data
+    """ Swap transaction data
 
-    Attributes:
-        ts (str | Unset): Transaction time (timestamp)
-        tp (str | Unset): Transaction type (buy/sell)
-        t0a (str | Unset): Base token address
-        t1a (str | Unset): Quote token address
-        t0s (str | Unset): Base token symbol
-        t1s (str | Unset): Quote token symbol
-        eid (int | Unset): exchange id
-        en (str | Unset): exchange name
-        f (str | Unset): factory address
-        a0 (float | Unset): Base token amount
-        a1 (float | Unset): Quote token amount
-        t0pu (float | Unset): Price in USD
-        t1pu (float | Unset): Price in USD
-        q (float | Unset): Price in quote
-        v (float | Unset): Total transaction value in USD
-        qi (int | Unset): quoteIndex
-        ma (str | Unset): Maker address
-        ex (bool | Unset): exclude
-        txtp (int | Unset): exclude
-        tx (str | Unset): Transaction hash
-        h (str | Unset): height
-        tx_id (str | Unset): txId
-        lgid (str | Unset): Log ID
-        t0t (bool | Unset): t0top
-        t1t (bool | Unset): t1top
-        tags (list[TagDTO] | Unset): holder tags
-        tc (str | Unset): transaction count
-        kn (str | Unset): kol name
-        kpn (str | Unset): kol public name
-        klu (str | Unset): kol logo url
-        t0pt (str | Unset): Token0 position type (open/close/add/reduce)
-        t1pt (str | Unset): Token1 position type (open/close/add/reduce)
-    """
+        Attributes:
+            ts (str | Unset): Transaction time (timestamp)
+            tp (str | Unset): Transaction type (buy/sell)
+            t0a (str | Unset): Base token address
+            t1a (str | Unset): Quote token address
+            t0s (str | Unset): Base token symbol
+            t1s (str | Unset): Quote token symbol
+            eid (int | Unset): exchange id
+            en (str | Unset): exchange name
+            f (str | Unset): factory address
+            a0 (float | Unset): Base token amount
+            a1 (float | Unset): Quote token amount
+            t0pu (float | Unset): Price in USD
+            t1pu (float | Unset): Price in USD
+            q (float | Unset): Price in quote
+            v (float | Unset): Total transaction value in USD
+            qi (int | Unset): quoteIndex
+            ma (str | Unset): Maker address
+            ex (bool | Unset): exclude
+            txtp (int | Unset): exclude
+            tx (str | Unset): Transaction hash
+            h (str | Unset): height
+            tx_id (str | Unset): txId
+            lgid (str | Unset): Log ID
+            t0t (bool | Unset): t0top
+            t1t (bool | Unset): t1top
+            tags (list[TagDTO] | Unset): holder tags
+            tc (str | Unset): transaction count
+            kn (str | Unset): kol name
+            kpn (str | Unset): kol public name
+            klu (str | Unset): kol logo url
+            t0pt (str | Unset): Token0 position type (open/close/add/reduce)
+            t1pt (str | Unset): Token1 position type (open/close/add/reduce)
+     """
 
     ts: str | Unset = UNSET
     tp: str | Unset = UNSET
@@ -88,7 +95,12 @@ class TradeHistoryDTO:
     t1pt: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.tag_dto import TagDTO
         ts = self.ts
 
         tp = self.tp
@@ -146,6 +158,8 @@ class TradeHistoryDTO:
                 tags_item = tags_item_data.to_dict()
                 tags.append(tags_item)
 
+
+
         tc = self.tc
 
         kn = self.kn
@@ -158,9 +172,11 @@ class TradeHistoryDTO:
 
         t1pt = self.t1pt
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if ts is not UNSET:
             field_dict["ts"] = ts
         if tp is not UNSET:
@@ -228,10 +244,11 @@ class TradeHistoryDTO:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.tag_dto import TagDTO
-
         d = dict(src_dict)
         ts = d.pop("ts", UNSET)
 
@@ -290,7 +307,10 @@ class TradeHistoryDTO:
             for tags_item_data in _tags:
                 tags_item = TagDTO.from_dict(tags_item_data)
 
+
+
                 tags.append(tags_item)
+
 
         tc = d.pop("tc", UNSET)
 
@@ -338,6 +358,7 @@ class TradeHistoryDTO:
             t0pt=t0pt,
             t1pt=t1pt,
         )
+
 
         trade_history_dto.additional_properties = d
         return trade_history_dto

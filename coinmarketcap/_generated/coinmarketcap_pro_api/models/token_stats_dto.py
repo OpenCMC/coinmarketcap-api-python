@@ -1,33 +1,41 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="TokenStatsDTO")
+
 
 
 @_attrs_define
 class TokenStatsDTO:
-    """Statistics data for token in specific interval
+    """ Statistics data for token in specific interval
 
-    Attributes:
-        tp (str | Unset): Stat type, e.g., '1h', '24h', '7d' Example: 24h.
-        vu (str | Unset): Total volume (string formatted) Example: 123456.789.
-        txs (str | Unset): Total number of transactions Example: 1024.
-        nb (str | Unset): Number of buy transactions Example: 678.
-        ns (str | Unset): Number of sell transactions Example: 346.
-        bvu (str | Unset): Buy volume Example: 65432.12.
-        svu (str | Unset): Sell volume Example: 58024.67.
-        but (str | Unset): Number of unique buyers Example: 431.
-        sut (str | Unset): Number of unique sellers Example: 398.
-        pc (float | Unset): Price change rate (e.g. 5.23 means +5.23%) Example: 3.51.
-        ut (str | Unset): Number of unique traders Example: 789.
-    """
+        Attributes:
+            tp (str | Unset): Stat type, e.g., '1h', '24h', '7d' Example: 24h.
+            vu (str | Unset): Total volume (string formatted) Example: 123456.789.
+            txs (str | Unset): Total number of transactions Example: 1024.
+            nb (str | Unset): Number of buy transactions Example: 678.
+            ns (str | Unset): Number of sell transactions Example: 346.
+            bvu (str | Unset): Buy volume Example: 65432.12.
+            svu (str | Unset): Sell volume Example: 58024.67.
+            but (str | Unset): Number of unique buyers Example: 431.
+            sut (str | Unset): Number of unique sellers Example: 398.
+            pc (float | Unset): Price change rate (e.g. 5.23 means +5.23%) Example: 3.51.
+            ut (str | Unset): Number of unique traders Example: 789.
+     """
 
     tp: str | Unset = UNSET
     vu: str | Unset = UNSET
@@ -41,6 +49,10 @@ class TokenStatsDTO:
     pc: float | Unset = UNSET
     ut: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         tp = self.tp
@@ -65,9 +77,11 @@ class TokenStatsDTO:
 
         ut = self.ut
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if tp is not UNSET:
             field_dict["tp"] = tp
         if vu is not UNSET:
@@ -92,6 +106,8 @@ class TokenStatsDTO:
             field_dict["ut"] = ut
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -131,6 +147,7 @@ class TokenStatsDTO:
             pc=pc,
             ut=ut,
         )
+
 
         token_stats_dto.additional_properties = d
         return token_stats_dto

@@ -1,48 +1,53 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.leaderboard_filter_dto_boost_type import (
-    LeaderboardFilterDTOBoostType,
-    check_leaderboard_filter_dto_boost_type,
-)
 from ..types import UNSET, Unset
 
+from ..models.leaderboard_filter_dto_boost_type import check_leaderboard_filter_dto_boost_type
+from ..models.leaderboard_filter_dto_boost_type import LeaderboardFilterDTOBoostType
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.range_filter_dto import RangeFilterDto
+  from ..models.range_filter_dto import RangeFilterDto
+
+
+
 
 
 T = TypeVar("T", bound="LeaderboardFilterDTO")
 
 
+
 @_attrs_define
 class LeaderboardFilterDTO:
-    """The request parameters for querying the token leaderboard
+    """ The request parameters for querying the token leaderboard
 
-    Attributes:
-        hide_four_meme (bool | Unset): Whether to hide four.meme tokens
-        hide_pump_fun (bool | Unset): Whether to hide PumpFun tokens
-        hide_moonshot (bool | Unset): Whether to hide Moonshot tokens
-        audit_passed (bool | Unset): Only include tokens that passed audit
-        social (bool | Unset): Only include tokens with social media presence
-        min_age (int | Unset): Minimum token age in minutes
-        max_age (int | Unset): Maximum token age in minutes
-        min_market_cap (float | Unset): Minimum market cap (USD)
-        max_market_cap (float | Unset): Maximum market cap (USD)
-        min_liquidity (float | Unset): Minimum liquidity (USD)
-        max_liquidity (float | Unset): Maximum liquidity (USD)
-        volume (list[RangeFilterDto] | Unset): Volume filter ranges (e.g. 1000~5000)
-        txns (list[RangeFilterDto] | Unset): Transaction count filter ranges
-        buys (list[RangeFilterDto] | Unset): Buy count filter ranges
-        sells (list[RangeFilterDto] | Unset): Sell count filter ranges
-        price_change (list[RangeFilterDto] | Unset): Price range filter ranges
-        boost_type (LeaderboardFilterDTOBoostType | Unset): Boost filter type
-        all_fields_empty (bool | Unset):
-    """
+        Attributes:
+            hide_four_meme (bool | Unset): Whether to hide four.meme tokens
+            hide_pump_fun (bool | Unset): Whether to hide PumpFun tokens
+            hide_moonshot (bool | Unset): Whether to hide Moonshot tokens
+            audit_passed (bool | Unset): Only include tokens that passed audit
+            social (bool | Unset): Only include tokens with social media presence
+            min_age (int | Unset): Minimum token age in minutes
+            max_age (int | Unset): Maximum token age in minutes
+            min_market_cap (float | Unset): Minimum market cap (USD)
+            max_market_cap (float | Unset): Maximum market cap (USD)
+            min_liquidity (float | Unset): Minimum liquidity (USD)
+            max_liquidity (float | Unset): Maximum liquidity (USD)
+            volume (list[RangeFilterDto] | Unset): Volume filter ranges (e.g. 1000~5000)
+            txns (list[RangeFilterDto] | Unset): Transaction count filter ranges
+            buys (list[RangeFilterDto] | Unset): Buy count filter ranges
+            sells (list[RangeFilterDto] | Unset): Sell count filter ranges
+            price_change (list[RangeFilterDto] | Unset): Price range filter ranges
+            boost_type (LeaderboardFilterDTOBoostType | Unset): Boost filter type
+            all_fields_empty (bool | Unset):
+     """
 
     hide_four_meme: bool | Unset = UNSET
     hide_pump_fun: bool | Unset = UNSET
@@ -64,7 +69,12 @@ class LeaderboardFilterDTO:
     all_fields_empty: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.range_filter_dto import RangeFilterDto
         hide_four_meme = self.hide_four_meme
 
         hide_pump_fun = self.hide_pump_fun
@@ -94,12 +104,16 @@ class LeaderboardFilterDTO:
                 volume_item = volume_item_data.to_dict()
                 volume.append(volume_item)
 
+
+
         txns: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.txns, Unset):
             txns = []
             for txns_item_data in self.txns:
                 txns_item = txns_item_data.to_dict()
                 txns.append(txns_item)
+
+
 
         buys: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.buys, Unset):
@@ -108,12 +122,16 @@ class LeaderboardFilterDTO:
                 buys_item = buys_item_data.to_dict()
                 buys.append(buys_item)
 
+
+
         sells: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.sells, Unset):
             sells = []
             for sells_item_data in self.sells:
                 sells_item = sells_item_data.to_dict()
                 sells.append(sells_item)
+
+
 
         price_change: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.price_change, Unset):
@@ -122,15 +140,20 @@ class LeaderboardFilterDTO:
                 price_change_item = price_change_item_data.to_dict()
                 price_change.append(price_change_item)
 
+
+
         boost_type: str | Unset = UNSET
         if not isinstance(self.boost_type, Unset):
             boost_type = self.boost_type
 
+
         all_fields_empty = self.all_fields_empty
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if hide_four_meme is not UNSET:
             field_dict["hideFourMeme"] = hide_four_meme
         if hide_pump_fun is not UNSET:
@@ -170,10 +193,11 @@ class LeaderboardFilterDTO:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.range_filter_dto import RangeFilterDto
-
         d = dict(src_dict)
         hide_four_meme = d.pop("hideFourMeme", UNSET)
 
@@ -204,7 +228,10 @@ class LeaderboardFilterDTO:
             for volume_item_data in _volume:
                 volume_item = RangeFilterDto.from_dict(volume_item_data)
 
+
+
                 volume.append(volume_item)
+
 
         _txns = d.pop("txns", UNSET)
         txns: list[RangeFilterDto] | Unset = UNSET
@@ -213,7 +240,10 @@ class LeaderboardFilterDTO:
             for txns_item_data in _txns:
                 txns_item = RangeFilterDto.from_dict(txns_item_data)
 
+
+
                 txns.append(txns_item)
+
 
         _buys = d.pop("buys", UNSET)
         buys: list[RangeFilterDto] | Unset = UNSET
@@ -222,7 +252,10 @@ class LeaderboardFilterDTO:
             for buys_item_data in _buys:
                 buys_item = RangeFilterDto.from_dict(buys_item_data)
 
+
+
                 buys.append(buys_item)
+
 
         _sells = d.pop("sells", UNSET)
         sells: list[RangeFilterDto] | Unset = UNSET
@@ -231,7 +264,10 @@ class LeaderboardFilterDTO:
             for sells_item_data in _sells:
                 sells_item = RangeFilterDto.from_dict(sells_item_data)
 
+
+
                 sells.append(sells_item)
+
 
         _price_change = d.pop("priceChange", UNSET)
         price_change: list[RangeFilterDto] | Unset = UNSET
@@ -240,14 +276,20 @@ class LeaderboardFilterDTO:
             for price_change_item_data in _price_change:
                 price_change_item = RangeFilterDto.from_dict(price_change_item_data)
 
+
+
                 price_change.append(price_change_item)
+
 
         _boost_type = d.pop("boostType", UNSET)
         boost_type: LeaderboardFilterDTOBoostType | Unset
-        if isinstance(_boost_type, Unset):
+        if isinstance(_boost_type,  Unset):
             boost_type = UNSET
         else:
             boost_type = check_leaderboard_filter_dto_boost_type(_boost_type)
+
+
+
 
         all_fields_empty = d.pop("allFieldsEmpty", UNSET)
 
@@ -271,6 +313,7 @@ class LeaderboardFilterDTO:
             boost_type=boost_type,
             all_fields_empty=all_fields_empty,
         )
+
 
         leaderboard_filter_dto.additional_properties = d
         return leaderboard_filter_dto

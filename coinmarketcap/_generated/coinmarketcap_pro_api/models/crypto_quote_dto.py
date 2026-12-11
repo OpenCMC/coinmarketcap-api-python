@@ -1,31 +1,39 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="CryptoQuoteDTO")
+
 
 
 @_attrs_define
 class CryptoQuoteDTO:
-    """
-    Attributes:
-        score (int | Unset): Score value for sorting or ranking
-        price (float | Unset): Current price in USD
-        volume (float | Unset): 24-hour trading volume in USD
-        market_cap (float | Unset): Market capitalization in USD
-        total_supply (float | Unset): Total supply of the cryptocurrency
-        circulating_supply (float | Unset): Circulating supply of the cryptocurrency
-        percentage_change_price_usd_1_h (float | Unset): 1-hour percentage change in USD price
-        percentage_change_price_usd_24_h (float | Unset): 24-hour percentage change in USD price
-        percentage_change_price_usd_7_d (float | Unset): 7-day percentage change in USD price
-        percentage_change_price_usd_30_d (float | Unset): 30-day percentage change in USD price
-    """
+    """ 
+        Attributes:
+            score (int | Unset): Score value for sorting or ranking
+            price (float | Unset): Current price in USD
+            volume (float | Unset): 24-hour trading volume in USD
+            market_cap (float | Unset): Market capitalization in USD
+            total_supply (float | Unset): Total supply of the cryptocurrency
+            circulating_supply (float | Unset): Circulating supply of the cryptocurrency
+            percentage_change_price_usd_1_h (float | Unset): 1-hour percentage change in USD price
+            percentage_change_price_usd_24_h (float | Unset): 24-hour percentage change in USD price
+            percentage_change_price_usd_7_d (float | Unset): 7-day percentage change in USD price
+            percentage_change_price_usd_30_d (float | Unset): 30-day percentage change in USD price
+     """
 
     score: int | Unset = UNSET
     price: float | Unset = UNSET
@@ -38,6 +46,10 @@ class CryptoQuoteDTO:
     percentage_change_price_usd_7_d: float | Unset = UNSET
     percentage_change_price_usd_30_d: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         score = self.score
@@ -60,9 +72,11 @@ class CryptoQuoteDTO:
 
         percentage_change_price_usd_30_d = self.percentage_change_price_usd_30_d
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if score is not UNSET:
             field_dict["score"] = score
         if price is not UNSET:
@@ -85,6 +99,8 @@ class CryptoQuoteDTO:
             field_dict["percentageChangePriceUsd30d"] = percentage_change_price_usd_30_d
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -121,6 +137,7 @@ class CryptoQuoteDTO:
             percentage_change_price_usd_7_d=percentage_change_price_usd_7_d,
             percentage_change_price_usd_30_d=percentage_change_price_usd_30_d,
         )
+
 
         crypto_quote_dto.additional_properties = d
         return crypto_quote_dto

@@ -1,30 +1,38 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="AltcoinSeasonIndexLatestResponseObject")
+
 
 
 @_attrs_define
 class AltcoinSeasonIndexLatestResponseObject:
-    """Altcoin Season Index latest snapshot.
+    """ Altcoin Season Index latest snapshot.
 
-    Attributes:
-        altcoin_index (int): Altcoin Season Index (0-100). Values above 75 indicate altcoin season; below 25 indicate
-            Bitcoin season.
-        altcoin_marketcap (float): Altcoin market capitalization (USD).
-        snapshot_time (str): Snapshot timestamp (ISO 8601).
-        yearly_high (int | Unset): Highest index value in the past year.
-        yearly_high_date (str | Unset): Date of yearly high (ISO 8601 date).
-        yearly_low (int | Unset): Lowest index value in the past year.
-        yearly_low_date (str | Unset): Date of yearly low (ISO 8601 date).
-    """
+        Attributes:
+            altcoin_index (int): Altcoin Season Index (0-100). Values above 75 indicate altcoin season; below 25 indicate
+                Bitcoin season.
+            altcoin_marketcap (float): Altcoin market capitalization (USD).
+            snapshot_time (str): Snapshot timestamp (ISO 8601).
+            yearly_high (int | Unset): Highest index value in the past year.
+            yearly_high_date (str | Unset): Date of yearly high (ISO 8601 date).
+            yearly_low (int | Unset): Lowest index value in the past year.
+            yearly_low_date (str | Unset): Date of yearly low (ISO 8601 date).
+     """
 
     altcoin_index: int
     altcoin_marketcap: float
@@ -34,6 +42,10 @@ class AltcoinSeasonIndexLatestResponseObject:
     yearly_low: int | Unset = UNSET
     yearly_low_date: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         altcoin_index = self.altcoin_index
@@ -50,15 +62,14 @@ class AltcoinSeasonIndexLatestResponseObject:
 
         yearly_low_date = self.yearly_low_date
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "altcoin_index": altcoin_index,
-                "altcoin_marketcap": altcoin_marketcap,
-                "snapshot_time": snapshot_time,
-            }
-        )
+        field_dict.update({
+            "altcoin_index": altcoin_index,
+            "altcoin_marketcap": altcoin_marketcap,
+            "snapshot_time": snapshot_time,
+        })
         if yearly_high is not UNSET:
             field_dict["yearly_high"] = yearly_high
         if yearly_high_date is not UNSET:
@@ -69,6 +80,8 @@ class AltcoinSeasonIndexLatestResponseObject:
             field_dict["yearly_low_date"] = yearly_low_date
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -96,6 +109,7 @@ class AltcoinSeasonIndexLatestResponseObject:
             yearly_low=yearly_low,
             yearly_low_date=yearly_low_date,
         )
+
 
         altcoin_season_index_latest_response_object.additional_properties = d
         return altcoin_season_index_latest_response_object

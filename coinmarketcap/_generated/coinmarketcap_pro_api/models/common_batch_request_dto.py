@@ -1,27 +1,40 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
+
+
+
+
+
 T = TypeVar("T", bound="CommonBatchRequestDTO")
+
 
 
 @_attrs_define
 class CommonBatchRequestDTO:
-    """
-    Attributes:
-        crypto_id (int | Unset):
-        scores (list[int] | Unset):
-    """
+    """ 
+        Attributes:
+            crypto_id (int | Unset):
+            scores (list[int] | Unset):
+     """
 
     crypto_id: int | Unset = UNSET
     scores: list[int] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         crypto_id = self.crypto_id
@@ -30,15 +43,21 @@ class CommonBatchRequestDTO:
         if not isinstance(self.scores, Unset):
             scores = self.scores
 
+
+
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if crypto_id is not UNSET:
             field_dict["cryptoId"] = crypto_id
         if scores is not UNSET:
             field_dict["scores"] = scores
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -47,10 +66,12 @@ class CommonBatchRequestDTO:
 
         scores = cast(list[int], d.pop("scores", UNSET))
 
+
         common_batch_request_dto = cls(
             crypto_id=crypto_id,
             scores=scores,
         )
+
 
         common_batch_request_dto.additional_properties = d
         return common_batch_request_dto

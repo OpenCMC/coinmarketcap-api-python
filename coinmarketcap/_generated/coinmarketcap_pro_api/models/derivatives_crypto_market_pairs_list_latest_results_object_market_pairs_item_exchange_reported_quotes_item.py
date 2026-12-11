@@ -1,35 +1,44 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
+
+from ..types import UNSET, Unset
+from dateutil.parser import isoparse
+from typing import cast
+import datetime
+
+
+
+
+
 
 T = TypeVar("T", bound="DerivativesCryptoMarketPairsListLatestResultsObjectMarketPairsItemExchangeReportedQuotesItem")
 
 
+
 @_attrs_define
 class DerivativesCryptoMarketPairsListLatestResultsObjectMarketPairsItemExchangeReportedQuotesItem:
-    """
-    Attributes:
-        convert_id (int | Unset): CoinMarketCap ID of the conversion currency. Example: 2781.
-        convert_symbol (str | Unset): Symbol of the conversion currency. Example: USD.
-        price (float | Unset): Last reported price in the conversion currency. Example: 80496.6.
-        volume_24h_base (float | Unset): 24h trade volume denominated in the base currency. Example: 686357.90331837.
-        volume_24h_quote (float | Unset): 24h trade volume denominated in the conversion currency. Example:
-            55249477600.25728.
-        open_interest (float | Unset): Open interest in the conversion currency. Example: 5000000.
-        index_price (float | Unset): Index price the exchange uses for this contract. Example: 80498.5.
-        index_basis (float | Unset): Spread between the contract price and the index price (basis). Example: 0.0023.
-        funding_rate (float | Unset): Current funding rate (perpetuals only). Example: 0.0001.
-        last_updated (datetime.datetime | Unset): Timestamp (RFC 3339 UTC) of the last update from the exchange.
-            Example: 2026-05-15T06:36:15.586Z.
-    """
+    """ 
+        Attributes:
+            convert_id (int | Unset): CoinMarketCap ID of the conversion currency. Example: 2781.
+            convert_symbol (str | Unset): Symbol of the conversion currency. Example: USD.
+            price (float | Unset): Last reported price in the conversion currency. Example: 80496.6.
+            volume_24h_base (float | Unset): 24h trade volume denominated in the base currency. Example: 686357.90331837.
+            volume_24h_quote (float | Unset): 24h trade volume denominated in the conversion currency. Example:
+                55249477600.25728.
+            open_interest (float | Unset): Open interest in the conversion currency. Example: 5000000.
+            index_price (float | Unset): Index price the exchange uses for this contract. Example: 80498.5.
+            index_basis (float | Unset): Spread between the contract price and the index price (basis). Example: 0.0023.
+            funding_rate (float | Unset): Current funding rate (perpetuals only). Example: 0.0001.
+            last_updated (datetime.datetime | Unset): Timestamp (RFC 3339 UTC) of the last update from the exchange.
+                Example: 2026-05-15T06:36:15.586Z.
+     """
 
     convert_id: int | Unset = UNSET
     convert_symbol: str | Unset = UNSET
@@ -42,6 +51,10 @@ class DerivativesCryptoMarketPairsListLatestResultsObjectMarketPairsItemExchange
     funding_rate: float | Unset = UNSET
     last_updated: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         convert_id = self.convert_id
@@ -66,9 +79,11 @@ class DerivativesCryptoMarketPairsListLatestResultsObjectMarketPairsItemExchange
         if not isinstance(self.last_updated, Unset):
             last_updated = self.last_updated.isoformat()
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if convert_id is not UNSET:
             field_dict["convert_id"] = convert_id
         if convert_symbol is not UNSET:
@@ -91,6 +106,8 @@ class DerivativesCryptoMarketPairsListLatestResultsObjectMarketPairsItemExchange
             field_dict["last_updated"] = last_updated
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -115,30 +132,30 @@ class DerivativesCryptoMarketPairsListLatestResultsObjectMarketPairsItemExchange
 
         _last_updated = d.pop("last_updated", UNSET)
         last_updated: datetime.datetime | Unset
-        if isinstance(_last_updated, Unset):
+        if isinstance(_last_updated,  Unset):
             last_updated = UNSET
         else:
             last_updated = isoparse(_last_updated)
 
-        derivatives_crypto_market_pairs_list_latest_results_object_market_pairs_item_exchange_reported_quotes_item = (
-            cls(
-                convert_id=convert_id,
-                convert_symbol=convert_symbol,
-                price=price,
-                volume_24h_base=volume_24h_base,
-                volume_24h_quote=volume_24h_quote,
-                open_interest=open_interest,
-                index_price=index_price,
-                index_basis=index_basis,
-                funding_rate=funding_rate,
-                last_updated=last_updated,
-            )
+
+
+
+        derivatives_crypto_market_pairs_list_latest_results_object_market_pairs_item_exchange_reported_quotes_item = cls(
+            convert_id=convert_id,
+            convert_symbol=convert_symbol,
+            price=price,
+            volume_24h_base=volume_24h_base,
+            volume_24h_quote=volume_24h_quote,
+            open_interest=open_interest,
+            index_price=index_price,
+            index_basis=index_basis,
+            funding_rate=funding_rate,
+            last_updated=last_updated,
         )
 
+
         derivatives_crypto_market_pairs_list_latest_results_object_market_pairs_item_exchange_reported_quotes_item.additional_properties = d
-        return (
-            derivatives_crypto_market_pairs_list_latest_results_object_market_pairs_item_exchange_reported_quotes_item
-        )
+        return derivatives_crypto_market_pairs_list_latest_results_object_market_pairs_item_exchange_reported_quotes_item
 
     @property
     def additional_keys(self) -> list[str]:

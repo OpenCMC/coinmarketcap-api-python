@@ -1,19 +1,28 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.v1dex_token_response_model import V1DEXTokenResponseModel
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
     *,
     platform: str | Unset = UNSET,
     address: str | Unset = UNSET,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -21,7 +30,9 @@ def _get_kwargs(
 
     params["address"] = address
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -29,14 +40,16 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> V1DEXTokenResponseModel | None:
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> V1DEXTokenResponseModel | None:
     if response.status_code == 200:
         response_200 = V1DEXTokenResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
@@ -46,9 +59,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[V1DEXTokenResponseModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[V1DEXTokenResponseModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -62,8 +73,9 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     platform: str | Unset = UNSET,
     address: str | Unset = UNSET,
+
 ) -> Response[V1DEXTokenResponseModel]:
-    r"""Get token detail
+    r""" Get token detail
 
      Get detailed information for a specific token
 
@@ -91,11 +103,13 @@ def sync_detailed(
 
     Returns:
         Response[V1DEXTokenResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         platform=platform,
-        address=address,
+address=address,
+
     )
 
     response = client.get_httpx_client().request(
@@ -104,14 +118,14 @@ def sync_detailed(
 
     return _build_response(client=client, response=response)
 
-
 def sync(
     *,
     client: AuthenticatedClient | Client,
     platform: str | Unset = UNSET,
     address: str | Unset = UNSET,
+
 ) -> V1DEXTokenResponseModel | None:
-    r"""Get token detail
+    r""" Get token detail
 
      Get detailed information for a specific token
 
@@ -139,22 +153,24 @@ def sync(
 
     Returns:
         V1DEXTokenResponseModel
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        platform=platform,
-        address=address,
-    ).parsed
+platform=platform,
+address=address,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     platform: str | Unset = UNSET,
     address: str | Unset = UNSET,
+
 ) -> Response[V1DEXTokenResponseModel]:
-    r"""Get token detail
+    r""" Get token detail
 
      Get detailed information for a specific token
 
@@ -182,25 +198,29 @@ async def asyncio_detailed(
 
     Returns:
         Response[V1DEXTokenResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         platform=platform,
-        address=address,
+address=address,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     platform: str | Unset = UNSET,
     address: str | Unset = UNSET,
+
 ) -> V1DEXTokenResponseModel | None:
-    r"""Get token detail
+    r""" Get token detail
 
      Get detailed information for a specific token
 
@@ -228,12 +248,12 @@ async def asyncio(
 
     Returns:
         V1DEXTokenResponseModel
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            platform=platform,
-            address=address,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+platform=platform,
+address=address,
+
+    )).parsed

@@ -1,50 +1,57 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.platform import Platform
-    from ..models.quote import Quote
+  from ..models.platform import Platform
+  from ..models.quote import Quote
+
+
+
 
 
 T = TypeVar("T", bound="CryptoListingDTO")
 
 
+
 @_attrs_define
 class CryptoListingDTO:
-    """
-    Attributes:
-        id (int | Unset):
-        name (str | Unset):
-        symbol (str | Unset):
-        slug (str | Unset):
-        platform (None | Platform | Unset):
-        quote (list[Quote] | Unset):
-        tags (list[str] | Unset):
-        is_active (int | Unset):
-        infinite_supply (bool | Unset):
-        is_market_cap_included_in_calc (int | Unset):
-        is_fiat (int | Unset):
-        circulating_supply (float | Unset): Circulating supply of the cryptocurrency
-        total_supply (float | Unset): Total supply of the cryptocurrency
-        max_supply (float | None | Unset): Maximum supply of the cryptocurrency
-        date_added (str | Unset):
-        num_market_pairs (int | Unset):
-        cmc_rank (int | Unset):
-        last_updated (str | Unset):
-        tvl_ratio (float | None | Unset): TVL to market cap ratio
-        self_reported_circulating_supply (float | None | Unset): Self-reported circulating supply
-        self_reported_market_cap (float | None | Unset): Self-reported market capitalization
-        minted_market_cap (float | Unset): Minted market capitalization
-        unlocked_circulating_supply (float | Unset): Unlocked circulating supply
-        unlocked_market_cap (float | Unset): Unlocked market capitalization
-    """
+    """ 
+        Attributes:
+            id (int | Unset):
+            name (str | Unset):
+            symbol (str | Unset):
+            slug (str | Unset):
+            platform (None | Platform | Unset):
+            quote (list[Quote] | Unset):
+            tags (list[str] | Unset):
+            is_active (int | Unset):
+            infinite_supply (bool | Unset):
+            is_market_cap_included_in_calc (int | Unset):
+            is_fiat (int | Unset):
+            circulating_supply (float | Unset): Circulating supply of the cryptocurrency
+            total_supply (float | Unset): Total supply of the cryptocurrency
+            max_supply (float | None | Unset): Maximum supply of the cryptocurrency
+            date_added (str | Unset):
+            num_market_pairs (int | Unset):
+            cmc_rank (int | Unset):
+            last_updated (str | Unset):
+            tvl_ratio (float | None | Unset): TVL to market cap ratio
+            self_reported_circulating_supply (float | None | Unset): Self-reported circulating supply
+            self_reported_market_cap (float | None | Unset): Self-reported market capitalization
+            minted_market_cap (float | Unset): Minted market capitalization
+            unlocked_circulating_supply (float | Unset): Unlocked circulating supply
+            unlocked_market_cap (float | Unset): Unlocked market capitalization
+     """
 
     id: int | Unset = UNSET
     name: str | Unset = UNSET
@@ -72,9 +79,13 @@ class CryptoListingDTO:
     unlocked_market_cap: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
         from ..models.platform import Platform
-
+        from ..models.quote import Quote
         id = self.id
 
         name = self.name
@@ -98,9 +109,13 @@ class CryptoListingDTO:
                 quote_item = quote_item_data.to_dict()
                 quote.append(quote_item)
 
+
+
         tags: list[str] | Unset = UNSET
         if not isinstance(self.tags, Unset):
             tags = self.tags
+
+
 
         is_active = self.is_active
 
@@ -152,9 +167,11 @@ class CryptoListingDTO:
 
         unlocked_market_cap = self.unlocked_market_cap
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if id is not UNSET:
             field_dict["id"] = id
         if name is not UNSET:
@@ -206,11 +223,12 @@ class CryptoListingDTO:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.platform import Platform
         from ..models.quote import Quote
-
         d = dict(src_dict)
         id = d.pop("id", UNSET)
 
@@ -230,12 +248,15 @@ class CryptoListingDTO:
                     raise TypeError()
                 platform_type_0 = Platform.from_dict(data)
 
+
+
                 return platform_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(None | Platform | Unset, data)
 
         platform = _parse_platform(d.pop("platform", UNSET))
+
 
         _quote = d.pop("quote", UNSET)
         quote: list[Quote] | Unset = UNSET
@@ -244,9 +265,13 @@ class CryptoListingDTO:
             for quote_item_data in _quote:
                 quote_item = Quote.from_dict(quote_item_data)
 
+
+
                 quote.append(quote_item)
 
+
         tags = cast(list[str], d.pop("tags", UNSET))
+
 
         is_active = d.pop("is_active", UNSET)
 
@@ -269,6 +294,7 @@ class CryptoListingDTO:
 
         max_supply = _parse_max_supply(d.pop("max_supply", UNSET))
 
+
         date_added = d.pop("date_added", UNSET)
 
         num_market_pairs = d.pop("num_market_pairs", UNSET)
@@ -286,6 +312,7 @@ class CryptoListingDTO:
 
         tvl_ratio = _parse_tvl_ratio(d.pop("tvl_ratio", UNSET))
 
+
         def _parse_self_reported_circulating_supply(data: object) -> float | None | Unset:
             if data is None:
                 return data
@@ -293,9 +320,8 @@ class CryptoListingDTO:
                 return data
             return cast(float | None | Unset, data)
 
-        self_reported_circulating_supply = _parse_self_reported_circulating_supply(
-            d.pop("self_reported_circulating_supply", UNSET)
-        )
+        self_reported_circulating_supply = _parse_self_reported_circulating_supply(d.pop("self_reported_circulating_supply", UNSET))
+
 
         def _parse_self_reported_market_cap(data: object) -> float | None | Unset:
             if data is None:
@@ -305,6 +331,7 @@ class CryptoListingDTO:
             return cast(float | None | Unset, data)
 
         self_reported_market_cap = _parse_self_reported_market_cap(d.pop("self_reported_market_cap", UNSET))
+
 
         minted_market_cap = d.pop("minted_market_cap", UNSET)
 
@@ -338,6 +365,7 @@ class CryptoListingDTO:
             unlocked_circulating_supply=unlocked_circulating_supply,
             unlocked_market_cap=unlocked_market_cap,
         )
+
 
         crypto_listing_dto.additional_properties = d
         return crypto_listing_dto

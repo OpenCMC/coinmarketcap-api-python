@@ -1,36 +1,44 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="ExchangeMarketPairsLatestMarketPairQuote")
+
 
 
 @_attrs_define
 class ExchangeMarketPairsLatestMarketPairQuote:
-    """One or more market quotes where $key is the conversion currency requested, ex. USD
+    """ One or more market quotes where $key is the conversion currency requested, ex. USD
 
-    Attributes:
-        price (float): The last reported exchange price for this market pair converted into the requested convert
-            currency. Example: 8000.23.
-        volume_24h (float): The last reported exchange volume for this market pair converted into the requested convert
-            currency. Example: 1600000.
-        last_updated (str): Timestamp (ISO 8601) of when the conversion currency's current value was referenced for this
-            conversion. Example: 2018-06-02T23:59:59.999Z.
-        price_quote (float | Unset): The latest exchange reported price in base units converted into the requested
-            convert currency. *This field is only returned if requested through the `aux` request parameter.* Example:
-            8000.23.
-        depth_negative_two (float | Unset): -2% Depth in the specified currency. Example: 1600000.
-        depth_positive_two (float | Unset): +2% Depth in the specified currency. Example: 1600000.
-        effective_liquidity (str | Unset):
-        market_score (str | Unset):
-        market_reputation (str | Unset):
-    """
+        Attributes:
+            price (float): The last reported exchange price for this market pair converted into the requested convert
+                currency. Example: 8000.23.
+            volume_24h (float): The last reported exchange volume for this market pair converted into the requested convert
+                currency. Example: 1600000.
+            last_updated (str): Timestamp (ISO 8601) of when the conversion currency's current value was referenced for this
+                conversion. Example: 2018-06-02T23:59:59.999Z.
+            price_quote (float | Unset): The latest exchange reported price in base units converted into the requested
+                convert currency. *This field is only returned if requested through the `aux` request parameter.* Example:
+                8000.23.
+            depth_negative_two (float | Unset): -2% Depth in the specified currency. Example: 1600000.
+            depth_positive_two (float | Unset): +2% Depth in the specified currency. Example: 1600000.
+            effective_liquidity (str | Unset):
+            market_score (str | Unset):
+            market_reputation (str | Unset):
+     """
 
     price: float
     volume_24h: float
@@ -42,6 +50,10 @@ class ExchangeMarketPairsLatestMarketPairQuote:
     market_score: str | Unset = UNSET
     market_reputation: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         price = self.price
@@ -62,15 +74,14 @@ class ExchangeMarketPairsLatestMarketPairQuote:
 
         market_reputation = self.market_reputation
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "price": price,
-                "volume_24h": volume_24h,
-                "last_updated": last_updated,
-            }
-        )
+        field_dict.update({
+            "price": price,
+            "volume_24h": volume_24h,
+            "last_updated": last_updated,
+        })
         if price_quote is not UNSET:
             field_dict["price_quote"] = price_quote
         if depth_negative_two is not UNSET:
@@ -85,6 +96,8 @@ class ExchangeMarketPairsLatestMarketPairQuote:
             field_dict["market_reputation"] = market_reputation
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -118,6 +131,7 @@ class ExchangeMarketPairsLatestMarketPairQuote:
             market_score=market_score,
             market_reputation=market_reputation,
         )
+
 
         exchange_market_pairs_latest_market_pair_quote.additional_properties = d
         return exchange_market_pairs_latest_market_pair_quote

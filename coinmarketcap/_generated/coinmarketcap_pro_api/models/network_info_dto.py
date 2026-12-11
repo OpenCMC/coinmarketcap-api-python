@@ -1,33 +1,41 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="NetworkInfoDTO")
+
 
 
 @_attrs_define
 class NetworkInfoDTO:
-    """
-    Attributes:
-        id (int | Unset): The unique CoinMarketCap ID for this network.
-        name (str | Unset): The name of this network.
-        alternative_name (str | Unset): The alternate name for this network.
-        cryptocurrency_id (str | Unset): The unique CoinMarketCap identifier for the cryptocurrency associated with this
-            network.
-        cryptocurrency_slug (str | Unset): The slug(URL-friendly name) for the associated cryptocurrency
-        wrapped_token_id (str | Unset): The unique identifier for the wrapped token on this network.
-        wrapped_token_slug (str | Unset): The slug(URL-friendly name) for the wrapped token on this network.
-        token_explorer_url (str | Unset): The URL for exploring tokens on this network.
-        pool_explorer_url (str | Unset): The URL for exploring liquidity pools on this network.
-        transaction_hash_url (str | Unset): The URL for exploring transaction hashes on this network.
-        network_slug (str | Unset): The slug of the network the spot pair is on.
-    """
+    """ 
+        Attributes:
+            id (int | Unset): The unique CoinMarketCap ID for this network.
+            name (str | Unset): The name of this network.
+            alternative_name (str | Unset): The alternate name for this network.
+            cryptocurrency_id (str | Unset): The unique CoinMarketCap identifier for the cryptocurrency associated with this
+                network.
+            cryptocurrency_slug (str | Unset): The slug(URL-friendly name) for the associated cryptocurrency
+            wrapped_token_id (str | Unset): The unique identifier for the wrapped token on this network.
+            wrapped_token_slug (str | Unset): The slug(URL-friendly name) for the wrapped token on this network.
+            token_explorer_url (str | Unset): The URL for exploring tokens on this network.
+            pool_explorer_url (str | Unset): The URL for exploring liquidity pools on this network.
+            transaction_hash_url (str | Unset): The URL for exploring transaction hashes on this network.
+            network_slug (str | Unset): The slug of the network the spot pair is on.
+     """
 
     id: int | Unset = UNSET
     name: str | Unset = UNSET
@@ -41,6 +49,10 @@ class NetworkInfoDTO:
     transaction_hash_url: str | Unset = UNSET
     network_slug: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
@@ -65,9 +77,11 @@ class NetworkInfoDTO:
 
         network_slug = self.network_slug
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if id is not UNSET:
             field_dict["id"] = id
         if name is not UNSET:
@@ -92,6 +106,8 @@ class NetworkInfoDTO:
             field_dict["network_slug"] = network_slug
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -131,6 +147,7 @@ class NetworkInfoDTO:
             transaction_hash_url=transaction_hash_url,
             network_slug=network_slug,
         )
+
 
         network_info_dto.additional_properties = d
         return network_info_dto

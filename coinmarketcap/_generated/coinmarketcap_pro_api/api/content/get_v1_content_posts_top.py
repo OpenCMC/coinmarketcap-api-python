@@ -1,17 +1,22 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.content_top_posts_response_model import ContentTopPostsResponseModel
 from ...models.http_status_400_error_object import HTTPStatus400ErrorObject
 from ...models.http_status_401_error_object import HTTPStatus401ErrorObject
 from ...models.http_status_403_error_object import HTTPStatus403ErrorObject
 from ...models.http_status_429_error_object import HTTPStatus429ErrorObject
 from ...models.http_status_500_error_object import HTTPStatus500ErrorObject
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
@@ -20,7 +25,11 @@ def _get_kwargs(
     slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
     last_score: str | Unset = UNSET,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -32,7 +41,9 @@ def _get_kwargs(
 
     params["last_score"] = last_score
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -40,47 +51,51 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> (
-    ContentTopPostsResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | None
-):
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> ContentTopPostsResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
     if response.status_code == 200:
         response_200 = ContentTopPostsResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
     if response.status_code == 400:
         response_400 = HTTPStatus400ErrorObject.from_dict(response.json())
 
+
+
         return response_400
 
     if response.status_code == 401:
         response_401 = HTTPStatus401ErrorObject.from_dict(response.json())
+
+
 
         return response_401
 
     if response.status_code == 403:
         response_403 = HTTPStatus403ErrorObject.from_dict(response.json())
 
+
+
         return response_403
 
     if response.status_code == 429:
         response_429 = HTTPStatus429ErrorObject.from_dict(response.json())
 
+
+
         return response_429
 
     if response.status_code == 500:
         response_500 = HTTPStatus500ErrorObject.from_dict(response.json())
+
+
 
         return response_500
 
@@ -90,16 +105,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[
-    ContentTopPostsResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[ContentTopPostsResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -115,15 +121,9 @@ def sync_detailed(
     slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
     last_score: str | Unset = UNSET,
-) -> Response[
-    ContentTopPostsResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-]:
-    """Content Top Posts
+
+) -> Response[ContentTopPostsResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
+    """ Content Top Posts
 
      Returns the top crypto-related posts from the CMC Community.
 
@@ -149,13 +149,15 @@ def sync_detailed(
 
     Returns:
         Response[ContentTopPostsResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         id=id,
-        slug=slug,
-        symbol=symbol,
-        last_score=last_score,
+slug=slug,
+symbol=symbol,
+last_score=last_score,
+
     )
 
     response = client.get_httpx_client().request(
@@ -164,7 +166,6 @@ def sync_detailed(
 
     return _build_response(client=client, response=response)
 
-
 def sync(
     *,
     client: AuthenticatedClient | Client,
@@ -172,16 +173,9 @@ def sync(
     slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
     last_score: str | Unset = UNSET,
-) -> (
-    ContentTopPostsResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | None
-):
-    """Content Top Posts
+
+) -> ContentTopPostsResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
+    """ Content Top Posts
 
      Returns the top crypto-related posts from the CMC Community.
 
@@ -207,16 +201,17 @@ def sync(
 
     Returns:
         ContentTopPostsResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        id=id,
-        slug=slug,
-        symbol=symbol,
-        last_score=last_score,
-    ).parsed
+id=id,
+slug=slug,
+symbol=symbol,
+last_score=last_score,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
@@ -225,15 +220,9 @@ async def asyncio_detailed(
     slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
     last_score: str | Unset = UNSET,
-) -> Response[
-    ContentTopPostsResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-]:
-    """Content Top Posts
+
+) -> Response[ContentTopPostsResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
+    """ Content Top Posts
 
      Returns the top crypto-related posts from the CMC Community.
 
@@ -259,19 +248,22 @@ async def asyncio_detailed(
 
     Returns:
         Response[ContentTopPostsResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         id=id,
-        slug=slug,
-        symbol=symbol,
-        last_score=last_score,
+slug=slug,
+symbol=symbol,
+last_score=last_score,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
@@ -280,16 +272,9 @@ async def asyncio(
     slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
     last_score: str | Unset = UNSET,
-) -> (
-    ContentTopPostsResponseModel
-    | HTTPStatus400ErrorObject
-    | HTTPStatus401ErrorObject
-    | HTTPStatus403ErrorObject
-    | HTTPStatus429ErrorObject
-    | HTTPStatus500ErrorObject
-    | None
-):
-    """Content Top Posts
+
+) -> ContentTopPostsResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
+    """ Content Top Posts
 
      Returns the top crypto-related posts from the CMC Community.
 
@@ -315,14 +300,14 @@ async def asyncio(
 
     Returns:
         ContentTopPostsResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            id=id,
-            slug=slug,
-            symbol=symbol,
-            last_score=last_score,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+id=id,
+slug=slug,
+symbol=symbol,
+last_score=last_score,
+
+    )).parsed

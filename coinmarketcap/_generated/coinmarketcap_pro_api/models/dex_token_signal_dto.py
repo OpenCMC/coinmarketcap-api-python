@@ -1,43 +1,59 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="DexTokenSignalDTO")
+
 
 
 @_attrs_define
 class DexTokenSignalDTO:
-    """Token signal
+    """ Token signal
 
-    Attributes:
-        mtp (float | Unset): highestPrice / firstSignalPrice
-        psc (int | Unset): push count
-    """
+        Attributes:
+            mtp (float | Unset): highestPrice / firstSignalPrice
+            psc (int | Unset): push count
+     """
 
     mtp: float | Unset = UNSET
     psc: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         mtp = self.mtp
 
         psc = self.psc
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if mtp is not UNSET:
             field_dict["mtp"] = mtp
         if psc is not UNSET:
             field_dict["psc"] = psc
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -50,6 +66,7 @@ class DexTokenSignalDTO:
             mtp=mtp,
             psc=psc,
         )
+
 
         dex_token_signal_dto.additional_properties = d
         return dex_token_signal_dto

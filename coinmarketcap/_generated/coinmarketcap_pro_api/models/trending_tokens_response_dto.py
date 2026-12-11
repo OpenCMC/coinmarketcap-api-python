@@ -1,31 +1,38 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.token_leaderboard_dto import TokenLeaderboardDTO
+  from ..models.token_leaderboard_dto import TokenLeaderboardDTO
+
+
+
 
 
 T = TypeVar("T", bound="TrendingTokensResponseDTO")
 
 
+
 @_attrs_define
 class TrendingTokensResponseDTO:
-    """
-    Attributes:
-        total (int | Unset): Total number of tokens
-        current_page (int | Unset): Current page index
-        page_size (int | Unset): Number of tokens per page
-        next_page_index (str | Unset): Next page index
-        version (str | Unset): Version
-        leaderboard_list (list[TokenLeaderboardDTO] | Unset): Token Leaderboard List
-    """
+    """ 
+        Attributes:
+            total (int | Unset): Total number of tokens
+            current_page (int | Unset): Current page index
+            page_size (int | Unset): Number of tokens per page
+            next_page_index (str | Unset): Next page index
+            version (str | Unset): Version
+            leaderboard_list (list[TokenLeaderboardDTO] | Unset): Token Leaderboard List
+     """
 
     total: int | Unset = UNSET
     current_page: int | Unset = UNSET
@@ -35,7 +42,12 @@ class TrendingTokensResponseDTO:
     leaderboard_list: list[TokenLeaderboardDTO] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.token_leaderboard_dto import TokenLeaderboardDTO
         total = self.total
 
         current_page = self.current_page
@@ -53,9 +65,13 @@ class TrendingTokensResponseDTO:
                 leaderboard_list_item = leaderboard_list_item_data.to_dict()
                 leaderboard_list.append(leaderboard_list_item)
 
+
+
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if total is not UNSET:
             field_dict["total"] = total
         if current_page is not UNSET:
@@ -71,10 +87,11 @@ class TrendingTokensResponseDTO:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.token_leaderboard_dto import TokenLeaderboardDTO
-
         d = dict(src_dict)
         total = d.pop("total", UNSET)
 
@@ -93,7 +110,10 @@ class TrendingTokensResponseDTO:
             for leaderboard_list_item_data in _leaderboard_list:
                 leaderboard_list_item = TokenLeaderboardDTO.from_dict(leaderboard_list_item_data)
 
+
+
                 leaderboard_list.append(leaderboard_list_item)
+
 
         trending_tokens_response_dto = cls(
             total=total,
@@ -103,6 +123,7 @@ class TrendingTokensResponseDTO:
             version=version,
             leaderboard_list=leaderboard_list,
         )
+
 
         trending_tokens_response_dto.additional_properties = d
         return trending_tokens_response_dto

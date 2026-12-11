@@ -1,32 +1,37 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.liquidations_by_exchange_results_object_exchanges_item_quotes_item import (
-        LiquidationsByExchangeResultsObjectExchangesItemQuotesItem,
-    )
+  from ..models.liquidations_by_exchange_results_object_exchanges_item_quotes_item import LiquidationsByExchangeResultsObjectExchangesItemQuotesItem
+
+
+
 
 
 T = TypeVar("T", bound="LiquidationsByExchangeResultsObjectExchangesItem")
 
 
+
 @_attrs_define
 class LiquidationsByExchangeResultsObjectExchangesItem:
-    """
-    Attributes:
-        exchange_id (int | Unset): CoinMarketCap exchange ID. Example: 270.
-        name (str | Unset): Exchange name. Example: Binance.
-        slug (str | Unset): Exchange slug. Example: binance.
-        quotes (list[LiquidationsByExchangeResultsObjectExchangesItemQuotesItem] | Unset): One entry per requested
-            convert currency.
-    """
+    """ 
+        Attributes:
+            exchange_id (int | Unset): CoinMarketCap exchange ID. Example: 270.
+            name (str | Unset): Exchange name. Example: Binance.
+            slug (str | Unset): Exchange slug. Example: binance.
+            quotes (list[LiquidationsByExchangeResultsObjectExchangesItemQuotesItem] | Unset): One entry per requested
+                convert currency.
+     """
 
     exchange_id: int | Unset = UNSET
     name: str | Unset = UNSET
@@ -34,7 +39,12 @@ class LiquidationsByExchangeResultsObjectExchangesItem:
     quotes: list[LiquidationsByExchangeResultsObjectExchangesItemQuotesItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.liquidations_by_exchange_results_object_exchanges_item_quotes_item import LiquidationsByExchangeResultsObjectExchangesItemQuotesItem
         exchange_id = self.exchange_id
 
         name = self.name
@@ -48,9 +58,13 @@ class LiquidationsByExchangeResultsObjectExchangesItem:
                 quotes_item = quotes_item_data.to_dict()
                 quotes.append(quotes_item)
 
+
+
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if exchange_id is not UNSET:
             field_dict["exchange_id"] = exchange_id
         if name is not UNSET:
@@ -62,12 +76,11 @@ class LiquidationsByExchangeResultsObjectExchangesItem:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.liquidations_by_exchange_results_object_exchanges_item_quotes_item import (
-            LiquidationsByExchangeResultsObjectExchangesItemQuotesItem,
-        )
-
+        from ..models.liquidations_by_exchange_results_object_exchanges_item_quotes_item import LiquidationsByExchangeResultsObjectExchangesItemQuotesItem
         d = dict(src_dict)
         exchange_id = d.pop("exchange_id", UNSET)
 
@@ -82,7 +95,10 @@ class LiquidationsByExchangeResultsObjectExchangesItem:
             for quotes_item_data in _quotes:
                 quotes_item = LiquidationsByExchangeResultsObjectExchangesItemQuotesItem.from_dict(quotes_item_data)
 
+
+
                 quotes.append(quotes_item)
+
 
         liquidations_by_exchange_results_object_exchanges_item = cls(
             exchange_id=exchange_id,
@@ -90,6 +106,7 @@ class LiquidationsByExchangeResultsObjectExchangesItem:
             slug=slug,
             quotes=quotes,
         )
+
 
         liquidations_by_exchange_results_object_exchanges_item.additional_properties = d
         return liquidations_by_exchange_results_object_exchanges_item

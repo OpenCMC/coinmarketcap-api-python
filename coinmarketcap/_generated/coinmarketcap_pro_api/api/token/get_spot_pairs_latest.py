@@ -1,12 +1,17 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.v4dex_spot_pairs_latest_response_model import V4DEXSpotPairsLatestResponseModel
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
@@ -38,7 +43,11 @@ def _get_kwargs(
     aux: str | Unset = UNSET,
     reverse_order: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
@@ -96,7 +105,9 @@ def _get_kwargs(
 
     params["convert_id"] = convert_id
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -104,14 +115,16 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> V4DEXSpotPairsLatestResponseModel | None:
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> V4DEXSpotPairsLatestResponseModel | None:
     if response.status_code == 200:
         response_200 = V4DEXSpotPairsLatestResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
@@ -121,9 +134,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[V4DEXSpotPairsLatestResponseModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[V4DEXSpotPairsLatestResponseModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -162,8 +173,9 @@ def sync_detailed(
     aux: str | Unset = UNSET,
     reverse_order: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
+
 ) -> Response[V4DEXSpotPairsLatestResponseModel]:
-    r"""Pairs Listings Latest
+    r""" Pairs Listings Latest
 
      Returns a paginated list of all active dex spot pairs with latest market data. Use the \"convert\"
     option to return market values in multiple fiat and cryptocurrency conversions in the same call.
@@ -218,36 +230,38 @@ def sync_detailed(
 
     Returns:
         Response[V4DEXSpotPairsLatestResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         network_id=network_id,
-        network_slug=network_slug,
-        dex_id=dex_id,
-        dex_slug=dex_slug,
-        base_asset_id=base_asset_id,
-        base_asset_symbol=base_asset_symbol,
-        base_asset_contract_address=base_asset_contract_address,
-        base_asset_ucid=base_asset_ucid,
-        quote_asset_id=quote_asset_id,
-        quote_asset_symbol=quote_asset_symbol,
-        quote_asset_contract_address=quote_asset_contract_address,
-        quote_asset_ucid=quote_asset_ucid,
-        scroll_id=scroll_id,
-        limit=limit,
-        liquidity_min=liquidity_min,
-        liquidity_max=liquidity_max,
-        volume_24h_min=volume_24h_min,
-        volume_24h_max=volume_24h_max,
-        no_of_transactions_24h_min=no_of_transactions_24h_min,
-        no_of_transactions_24h_max=no_of_transactions_24h_max,
-        percent_change_24h_min=percent_change_24h_min,
-        percent_change_24h_max=percent_change_24h_max,
-        sort=sort,
-        sort_dir=sort_dir,
-        aux=aux,
-        reverse_order=reverse_order,
-        convert_id=convert_id,
+network_slug=network_slug,
+dex_id=dex_id,
+dex_slug=dex_slug,
+base_asset_id=base_asset_id,
+base_asset_symbol=base_asset_symbol,
+base_asset_contract_address=base_asset_contract_address,
+base_asset_ucid=base_asset_ucid,
+quote_asset_id=quote_asset_id,
+quote_asset_symbol=quote_asset_symbol,
+quote_asset_contract_address=quote_asset_contract_address,
+quote_asset_ucid=quote_asset_ucid,
+scroll_id=scroll_id,
+limit=limit,
+liquidity_min=liquidity_min,
+liquidity_max=liquidity_max,
+volume_24h_min=volume_24h_min,
+volume_24h_max=volume_24h_max,
+no_of_transactions_24h_min=no_of_transactions_24h_min,
+no_of_transactions_24h_max=no_of_transactions_24h_max,
+percent_change_24h_min=percent_change_24h_min,
+percent_change_24h_max=percent_change_24h_max,
+sort=sort,
+sort_dir=sort_dir,
+aux=aux,
+reverse_order=reverse_order,
+convert_id=convert_id,
+
     )
 
     response = client.get_httpx_client().request(
@@ -255,7 +269,6 @@ def sync_detailed(
     )
 
     return _build_response(client=client, response=response)
-
 
 def sync(
     *,
@@ -287,8 +300,9 @@ def sync(
     aux: str | Unset = UNSET,
     reverse_order: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
+
 ) -> V4DEXSpotPairsLatestResponseModel | None:
-    r"""Pairs Listings Latest
+    r""" Pairs Listings Latest
 
      Returns a paginated list of all active dex spot pairs with latest market data. Use the \"convert\"
     option to return market values in multiple fiat and cryptocurrency conversions in the same call.
@@ -343,39 +357,40 @@ def sync(
 
     Returns:
         V4DEXSpotPairsLatestResponseModel
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        network_id=network_id,
-        network_slug=network_slug,
-        dex_id=dex_id,
-        dex_slug=dex_slug,
-        base_asset_id=base_asset_id,
-        base_asset_symbol=base_asset_symbol,
-        base_asset_contract_address=base_asset_contract_address,
-        base_asset_ucid=base_asset_ucid,
-        quote_asset_id=quote_asset_id,
-        quote_asset_symbol=quote_asset_symbol,
-        quote_asset_contract_address=quote_asset_contract_address,
-        quote_asset_ucid=quote_asset_ucid,
-        scroll_id=scroll_id,
-        limit=limit,
-        liquidity_min=liquidity_min,
-        liquidity_max=liquidity_max,
-        volume_24h_min=volume_24h_min,
-        volume_24h_max=volume_24h_max,
-        no_of_transactions_24h_min=no_of_transactions_24h_min,
-        no_of_transactions_24h_max=no_of_transactions_24h_max,
-        percent_change_24h_min=percent_change_24h_min,
-        percent_change_24h_max=percent_change_24h_max,
-        sort=sort,
-        sort_dir=sort_dir,
-        aux=aux,
-        reverse_order=reverse_order,
-        convert_id=convert_id,
-    ).parsed
+network_id=network_id,
+network_slug=network_slug,
+dex_id=dex_id,
+dex_slug=dex_slug,
+base_asset_id=base_asset_id,
+base_asset_symbol=base_asset_symbol,
+base_asset_contract_address=base_asset_contract_address,
+base_asset_ucid=base_asset_ucid,
+quote_asset_id=quote_asset_id,
+quote_asset_symbol=quote_asset_symbol,
+quote_asset_contract_address=quote_asset_contract_address,
+quote_asset_ucid=quote_asset_ucid,
+scroll_id=scroll_id,
+limit=limit,
+liquidity_min=liquidity_min,
+liquidity_max=liquidity_max,
+volume_24h_min=volume_24h_min,
+volume_24h_max=volume_24h_max,
+no_of_transactions_24h_min=no_of_transactions_24h_min,
+no_of_transactions_24h_max=no_of_transactions_24h_max,
+percent_change_24h_min=percent_change_24h_min,
+percent_change_24h_max=percent_change_24h_max,
+sort=sort,
+sort_dir=sort_dir,
+aux=aux,
+reverse_order=reverse_order,
+convert_id=convert_id,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
@@ -407,8 +422,9 @@ async def asyncio_detailed(
     aux: str | Unset = UNSET,
     reverse_order: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
+
 ) -> Response[V4DEXSpotPairsLatestResponseModel]:
-    r"""Pairs Listings Latest
+    r""" Pairs Listings Latest
 
      Returns a paginated list of all active dex spot pairs with latest market data. Use the \"convert\"
     option to return market values in multiple fiat and cryptocurrency conversions in the same call.
@@ -463,42 +479,45 @@ async def asyncio_detailed(
 
     Returns:
         Response[V4DEXSpotPairsLatestResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         network_id=network_id,
-        network_slug=network_slug,
-        dex_id=dex_id,
-        dex_slug=dex_slug,
-        base_asset_id=base_asset_id,
-        base_asset_symbol=base_asset_symbol,
-        base_asset_contract_address=base_asset_contract_address,
-        base_asset_ucid=base_asset_ucid,
-        quote_asset_id=quote_asset_id,
-        quote_asset_symbol=quote_asset_symbol,
-        quote_asset_contract_address=quote_asset_contract_address,
-        quote_asset_ucid=quote_asset_ucid,
-        scroll_id=scroll_id,
-        limit=limit,
-        liquidity_min=liquidity_min,
-        liquidity_max=liquidity_max,
-        volume_24h_min=volume_24h_min,
-        volume_24h_max=volume_24h_max,
-        no_of_transactions_24h_min=no_of_transactions_24h_min,
-        no_of_transactions_24h_max=no_of_transactions_24h_max,
-        percent_change_24h_min=percent_change_24h_min,
-        percent_change_24h_max=percent_change_24h_max,
-        sort=sort,
-        sort_dir=sort_dir,
-        aux=aux,
-        reverse_order=reverse_order,
-        convert_id=convert_id,
+network_slug=network_slug,
+dex_id=dex_id,
+dex_slug=dex_slug,
+base_asset_id=base_asset_id,
+base_asset_symbol=base_asset_symbol,
+base_asset_contract_address=base_asset_contract_address,
+base_asset_ucid=base_asset_ucid,
+quote_asset_id=quote_asset_id,
+quote_asset_symbol=quote_asset_symbol,
+quote_asset_contract_address=quote_asset_contract_address,
+quote_asset_ucid=quote_asset_ucid,
+scroll_id=scroll_id,
+limit=limit,
+liquidity_min=liquidity_min,
+liquidity_max=liquidity_max,
+volume_24h_min=volume_24h_min,
+volume_24h_max=volume_24h_max,
+no_of_transactions_24h_min=no_of_transactions_24h_min,
+no_of_transactions_24h_max=no_of_transactions_24h_max,
+percent_change_24h_min=percent_change_24h_min,
+percent_change_24h_max=percent_change_24h_max,
+sort=sort,
+sort_dir=sort_dir,
+aux=aux,
+reverse_order=reverse_order,
+convert_id=convert_id,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
@@ -530,8 +549,9 @@ async def asyncio(
     aux: str | Unset = UNSET,
     reverse_order: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
+
 ) -> V4DEXSpotPairsLatestResponseModel | None:
-    r"""Pairs Listings Latest
+    r""" Pairs Listings Latest
 
      Returns a paginated list of all active dex spot pairs with latest market data. Use the \"convert\"
     option to return market values in multiple fiat and cryptocurrency conversions in the same call.
@@ -586,37 +606,37 @@ async def asyncio(
 
     Returns:
         V4DEXSpotPairsLatestResponseModel
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            network_id=network_id,
-            network_slug=network_slug,
-            dex_id=dex_id,
-            dex_slug=dex_slug,
-            base_asset_id=base_asset_id,
-            base_asset_symbol=base_asset_symbol,
-            base_asset_contract_address=base_asset_contract_address,
-            base_asset_ucid=base_asset_ucid,
-            quote_asset_id=quote_asset_id,
-            quote_asset_symbol=quote_asset_symbol,
-            quote_asset_contract_address=quote_asset_contract_address,
-            quote_asset_ucid=quote_asset_ucid,
-            scroll_id=scroll_id,
-            limit=limit,
-            liquidity_min=liquidity_min,
-            liquidity_max=liquidity_max,
-            volume_24h_min=volume_24h_min,
-            volume_24h_max=volume_24h_max,
-            no_of_transactions_24h_min=no_of_transactions_24h_min,
-            no_of_transactions_24h_max=no_of_transactions_24h_max,
-            percent_change_24h_min=percent_change_24h_min,
-            percent_change_24h_max=percent_change_24h_max,
-            sort=sort,
-            sort_dir=sort_dir,
-            aux=aux,
-            reverse_order=reverse_order,
-            convert_id=convert_id,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+network_id=network_id,
+network_slug=network_slug,
+dex_id=dex_id,
+dex_slug=dex_slug,
+base_asset_id=base_asset_id,
+base_asset_symbol=base_asset_symbol,
+base_asset_contract_address=base_asset_contract_address,
+base_asset_ucid=base_asset_ucid,
+quote_asset_id=quote_asset_id,
+quote_asset_symbol=quote_asset_symbol,
+quote_asset_contract_address=quote_asset_contract_address,
+quote_asset_ucid=quote_asset_ucid,
+scroll_id=scroll_id,
+limit=limit,
+liquidity_min=liquidity_min,
+liquidity_max=liquidity_max,
+volume_24h_min=volume_24h_min,
+volume_24h_max=volume_24h_max,
+no_of_transactions_24h_min=no_of_transactions_24h_min,
+no_of_transactions_24h_max=no_of_transactions_24h_max,
+percent_change_24h_min=percent_change_24h_min,
+percent_change_24h_max=percent_change_24h_max,
+sort=sort,
+sort_dir=sort_dir,
+aux=aux,
+reverse_order=reverse_order,
+convert_id=convert_id,
+
+    )).parsed

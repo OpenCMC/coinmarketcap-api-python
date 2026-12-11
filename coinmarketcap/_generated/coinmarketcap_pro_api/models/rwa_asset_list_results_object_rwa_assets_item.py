@@ -1,49 +1,52 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.rwa_asset_list_results_object_rwa_assets_item_asset_type import (
-    RWAAssetListResultsObjectRwaAssetsItemAssetType,
-    check_rwa_asset_list_results_object_rwa_assets_item_asset_type,
-)
 from ..types import UNSET, Unset
 
+from ..models.rwa_asset_list_results_object_rwa_assets_item_asset_type import check_rwa_asset_list_results_object_rwa_assets_item_asset_type
+from ..models.rwa_asset_list_results_object_rwa_assets_item_asset_type import RWAAssetListResultsObjectRwaAssetsItemAssetType
+from ..types import UNSET, Unset
+from dateutil.parser import isoparse
+from typing import cast
+import datetime
+
 if TYPE_CHECKING:
-    from ..models.rwa_asset_list_results_object_rwa_assets_item_quotes_item import (
-        RWAAssetListResultsObjectRwaAssetsItemQuotesItem,
-    )
+  from ..models.rwa_asset_list_results_object_rwa_assets_item_quotes_item import RWAAssetListResultsObjectRwaAssetsItemQuotesItem
+
+
+
 
 
 T = TypeVar("T", bound="RWAAssetListResultsObjectRwaAssetsItem")
 
 
+
 @_attrs_define
 class RWAAssetListResultsObjectRwaAssetsItem:
-    """
-    Attributes:
-        rwa_id (int | None | Unset): RWA asset ID; the stable identifier to use across the RWA family. Example: 2.
-        name (str | Unset): Asset display name. Example: NVIDIA.
-        symbol (str | Unset): Asset symbol / ticker. Example: NVDA.
-        slug (str | Unset): URL-friendly lowercase slug. Example: nvidia.
-        asset_type (RWAAssetListResultsObjectRwaAssetsItemAssetType | Unset): Asset type. One of `stock`, `commodity`,
-            `currency`, `government_security`, `etf`, `real_estate`. Example: stock.
-        rwa_rank (int | Unset): RWA market-cap rank (1 = highest). RWA-specific ranking, distinct from `cmc_rank`.
-            Example: 2.
-        has_tokens (bool | None | Unset): `true` if at least one token exists for this asset; `false` if there are no
-            tokenized assets. Example: True.
-        average_tokenized_price (float | None | Unset): Aggregate price across the underlying tokens.
-        tokenized_market_cap (float | None | Unset): Aggregate tokenized market cap.
-        tokenized_volume_24h (float | None | Unset): Aggregate 24h tokenized volume.
-        last_updated (datetime.datetime | Unset): ISO 8601 timestamp of the market data.
-        quotes (list[RWAAssetListResultsObjectRwaAssetsItemQuotesItem] | Unset): Convertible tokenized values; one
-            object per `convert`/`convert_id` currency.
-    """
+    """ 
+        Attributes:
+            rwa_id (int | None | Unset): RWA asset ID; the stable identifier to use across the RWA family. Example: 2.
+            name (str | Unset): Asset display name. Example: NVIDIA.
+            symbol (str | Unset): Asset symbol / ticker. Example: NVDA.
+            slug (str | Unset): URL-friendly lowercase slug. Example: nvidia.
+            asset_type (RWAAssetListResultsObjectRwaAssetsItemAssetType | Unset): Asset type. One of `stock`, `commodity`,
+                `currency`, `government_security`, `etf`, `real_estate`. Example: stock.
+            rwa_rank (int | Unset): RWA market-cap rank (1 = highest). RWA-specific ranking, distinct from `cmc_rank`.
+                Example: 2.
+            has_tokens (bool | None | Unset): `true` if at least one token exists for this asset; `false` if there are no
+                tokenized assets. Example: True.
+            average_tokenized_price (float | None | Unset): Aggregate price across the underlying tokens.
+            tokenized_market_cap (float | None | Unset): Aggregate tokenized market cap.
+            tokenized_volume_24h (float | None | Unset): Aggregate 24h tokenized volume.
+            last_updated (datetime.datetime | Unset): ISO 8601 timestamp of the market data.
+            quotes (list[RWAAssetListResultsObjectRwaAssetsItemQuotesItem] | Unset): Convertible tokenized values; one
+                object per `convert`/`convert_id` currency.
+     """
 
     rwa_id: int | None | Unset = UNSET
     name: str | Unset = UNSET
@@ -59,7 +62,12 @@ class RWAAssetListResultsObjectRwaAssetsItem:
     quotes: list[RWAAssetListResultsObjectRwaAssetsItemQuotesItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.rwa_asset_list_results_object_rwa_assets_item_quotes_item import RWAAssetListResultsObjectRwaAssetsItemQuotesItem
         rwa_id: int | None | Unset
         if isinstance(self.rwa_id, Unset):
             rwa_id = UNSET
@@ -75,6 +83,7 @@ class RWAAssetListResultsObjectRwaAssetsItem:
         asset_type: str | Unset = UNSET
         if not isinstance(self.asset_type, Unset):
             asset_type = self.asset_type
+
 
         rwa_rank = self.rwa_rank
 
@@ -113,9 +122,13 @@ class RWAAssetListResultsObjectRwaAssetsItem:
                 quotes_item = quotes_item_data.to_dict()
                 quotes.append(quotes_item)
 
+
+
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if rwa_id is not UNSET:
             field_dict["rwa_id"] = rwa_id
         if name is not UNSET:
@@ -143,14 +156,12 @@ class RWAAssetListResultsObjectRwaAssetsItem:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.rwa_asset_list_results_object_rwa_assets_item_quotes_item import (
-            RWAAssetListResultsObjectRwaAssetsItemQuotesItem,
-        )
-
+        from ..models.rwa_asset_list_results_object_rwa_assets_item_quotes_item import RWAAssetListResultsObjectRwaAssetsItemQuotesItem
         d = dict(src_dict)
-
         def _parse_rwa_id(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -160,6 +171,7 @@ class RWAAssetListResultsObjectRwaAssetsItem:
 
         rwa_id = _parse_rwa_id(d.pop("rwa_id", UNSET))
 
+
         name = d.pop("name", UNSET)
 
         symbol = d.pop("symbol", UNSET)
@@ -168,10 +180,13 @@ class RWAAssetListResultsObjectRwaAssetsItem:
 
         _asset_type = d.pop("asset_type", UNSET)
         asset_type: RWAAssetListResultsObjectRwaAssetsItemAssetType | Unset
-        if isinstance(_asset_type, Unset):
+        if isinstance(_asset_type,  Unset):
             asset_type = UNSET
         else:
             asset_type = check_rwa_asset_list_results_object_rwa_assets_item_asset_type(_asset_type)
+
+
+
 
         rwa_rank = d.pop("rwa_rank", UNSET)
 
@@ -184,6 +199,7 @@ class RWAAssetListResultsObjectRwaAssetsItem:
 
         has_tokens = _parse_has_tokens(d.pop("has_tokens", UNSET))
 
+
         def _parse_average_tokenized_price(data: object) -> float | None | Unset:
             if data is None:
                 return data
@@ -192,6 +208,7 @@ class RWAAssetListResultsObjectRwaAssetsItem:
             return cast(float | None | Unset, data)
 
         average_tokenized_price = _parse_average_tokenized_price(d.pop("average_tokenized_price", UNSET))
+
 
         def _parse_tokenized_market_cap(data: object) -> float | None | Unset:
             if data is None:
@@ -202,6 +219,7 @@ class RWAAssetListResultsObjectRwaAssetsItem:
 
         tokenized_market_cap = _parse_tokenized_market_cap(d.pop("tokenized_market_cap", UNSET))
 
+
         def _parse_tokenized_volume_24h(data: object) -> float | None | Unset:
             if data is None:
                 return data
@@ -211,12 +229,16 @@ class RWAAssetListResultsObjectRwaAssetsItem:
 
         tokenized_volume_24h = _parse_tokenized_volume_24h(d.pop("tokenized_volume_24h", UNSET))
 
+
         _last_updated = d.pop("last_updated", UNSET)
         last_updated: datetime.datetime | Unset
-        if isinstance(_last_updated, Unset):
+        if isinstance(_last_updated,  Unset):
             last_updated = UNSET
         else:
             last_updated = isoparse(_last_updated)
+
+
+
 
         _quotes = d.pop("quotes", UNSET)
         quotes: list[RWAAssetListResultsObjectRwaAssetsItemQuotesItem] | Unset = UNSET
@@ -225,7 +247,10 @@ class RWAAssetListResultsObjectRwaAssetsItem:
             for quotes_item_data in _quotes:
                 quotes_item = RWAAssetListResultsObjectRwaAssetsItemQuotesItem.from_dict(quotes_item_data)
 
+
+
                 quotes.append(quotes_item)
+
 
         rwa_asset_list_results_object_rwa_assets_item = cls(
             rwa_id=rwa_id,
@@ -241,6 +266,7 @@ class RWAAssetListResultsObjectRwaAssetsItem:
             last_updated=last_updated,
             quotes=quotes,
         )
+
 
         rwa_asset_list_results_object_rwa_assets_item.additional_properties = d
         return rwa_asset_list_results_object_rwa_assets_item

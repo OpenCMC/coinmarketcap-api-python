@@ -1,23 +1,29 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..types import UNSET, Unset
+
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.cryptocurrency_quotes_latest_cryptocurrency_object import (
-        CryptocurrencyQuotesLatestCryptocurrencyObject,
-    )
+  from ..models.cryptocurrency_quotes_latest_cryptocurrency_object import CryptocurrencyQuotesLatestCryptocurrencyObject
+
+
+
 
 
 T = TypeVar("T", bound="CryptocurrencyQuotesLatestCryptocurrencyResultsMap")
 
 
+
 @_attrs_define
 class CryptocurrencyQuotesLatestCryptocurrencyResultsMap:
-    """One entry per cryptocurrency requested. Requests by `id` or `slug` are keyed by cryptocurrency ID, and requests by
+    """ One entry per cryptocurrency requested. Requests by `id` or `slug` are keyed by cryptocurrency ID, and requests by
     `symbol` are keyed by symbol.
 
         Example:
@@ -31,50 +37,53 @@ class CryptocurrencyQuotesLatestCryptocurrencyResultsMap:
                 'market_cap_dominance': 51, 'fully_diluted_market_cap': 952835089431.14, 'last_updated':
                 '2018-08-09T21:56:28.000Z'}}}}
 
-    """
+     """
 
-    additional_properties: dict[
-        str, CryptocurrencyQuotesLatestCryptocurrencyObject | list[CryptocurrencyQuotesLatestCryptocurrencyObject]
-    ] = _attrs_field(init=False, factory=dict)
+    additional_properties: dict[str, CryptocurrencyQuotesLatestCryptocurrencyObject | list[CryptocurrencyQuotesLatestCryptocurrencyObject]] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.cryptocurrency_quotes_latest_cryptocurrency_object import (
-            CryptocurrencyQuotesLatestCryptocurrencyObject,
-        )
-
+        from ..models.cryptocurrency_quotes_latest_cryptocurrency_object import CryptocurrencyQuotesLatestCryptocurrencyObject
+        
         field_dict: dict[str, Any] = {}
         for prop_name, prop in self.additional_properties.items():
+            
             if isinstance(prop, CryptocurrencyQuotesLatestCryptocurrencyObject):
                 field_dict[prop_name] = prop.to_dict()
             else:
                 field_dict[prop_name] = []
                 for additional_property_symbol_matches_v_2_symbol_requests_item_data in prop:
-                    additional_property_symbol_matches_v_2_symbol_requests_item = (
-                        additional_property_symbol_matches_v_2_symbol_requests_item_data.to_dict()
-                    )
+                    additional_property_symbol_matches_v_2_symbol_requests_item = additional_property_symbol_matches_v_2_symbol_requests_item_data.to_dict()
                     field_dict[prop_name].append(additional_property_symbol_matches_v_2_symbol_requests_item)
+
+
+
+
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cryptocurrency_quotes_latest_cryptocurrency_object import (
-            CryptocurrencyQuotesLatestCryptocurrencyObject,
+        from ..models.cryptocurrency_quotes_latest_cryptocurrency_object import CryptocurrencyQuotesLatestCryptocurrencyObject
+        d = dict(src_dict)
+        cryptocurrency_quotes_latest_cryptocurrency_results_map = cls(
         )
 
-        d = dict(src_dict)
-        cryptocurrency_quotes_latest_cryptocurrency_results_map = cls()
 
         additional_properties = {}
         for prop_name, prop_dict in d.items():
-
-            def _parse_additional_property(
-                data: object,
-            ) -> CryptocurrencyQuotesLatestCryptocurrencyObject | list[CryptocurrencyQuotesLatestCryptocurrencyObject]:
+            def _parse_additional_property(data: object) -> CryptocurrencyQuotesLatestCryptocurrencyObject | list[CryptocurrencyQuotesLatestCryptocurrencyObject]:
                 try:
                     if not isinstance(data, dict):
                         raise TypeError()
                     additional_property_type_0 = CryptocurrencyQuotesLatestCryptocurrencyObject.from_dict(data)
+
+
 
                     return additional_property_type_0
                 except (TypeError, ValueError, AttributeError, KeyError):
@@ -83,18 +92,12 @@ class CryptocurrencyQuotesLatestCryptocurrencyResultsMap:
                     raise TypeError()
                 additional_property_symbol_matches_v_2_symbol_requests = []
                 _additional_property_symbol_matches_v_2_symbol_requests = data
-                for (
-                    additional_property_symbol_matches_v_2_symbol_requests_item_data
-                ) in _additional_property_symbol_matches_v_2_symbol_requests:
-                    additional_property_symbol_matches_v_2_symbol_requests_item = (
-                        CryptocurrencyQuotesLatestCryptocurrencyObject.from_dict(
-                            additional_property_symbol_matches_v_2_symbol_requests_item_data
-                        )
-                    )
+                for additional_property_symbol_matches_v_2_symbol_requests_item_data in (_additional_property_symbol_matches_v_2_symbol_requests):
+                    additional_property_symbol_matches_v_2_symbol_requests_item = CryptocurrencyQuotesLatestCryptocurrencyObject.from_dict(additional_property_symbol_matches_v_2_symbol_requests_item_data)
 
-                    additional_property_symbol_matches_v_2_symbol_requests.append(
-                        additional_property_symbol_matches_v_2_symbol_requests_item
-                    )
+
+
+                    additional_property_symbol_matches_v_2_symbol_requests.append(additional_property_symbol_matches_v_2_symbol_requests_item)
 
                 return additional_property_symbol_matches_v_2_symbol_requests
 
@@ -109,16 +112,10 @@ class CryptocurrencyQuotesLatestCryptocurrencyResultsMap:
     def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
-    def __getitem__(
-        self, key: str
-    ) -> CryptocurrencyQuotesLatestCryptocurrencyObject | list[CryptocurrencyQuotesLatestCryptocurrencyObject]:
+    def __getitem__(self, key: str) -> CryptocurrencyQuotesLatestCryptocurrencyObject | list[CryptocurrencyQuotesLatestCryptocurrencyObject]:
         return self.additional_properties[key]
 
-    def __setitem__(
-        self,
-        key: str,
-        value: CryptocurrencyQuotesLatestCryptocurrencyObject | list[CryptocurrencyQuotesLatestCryptocurrencyObject],
-    ) -> None:
+    def __setitem__(self, key: str, value: CryptocurrencyQuotesLatestCryptocurrencyObject | list[CryptocurrencyQuotesLatestCryptocurrencyObject]) -> None:
         self.additional_properties[key] = value
 
     def __delitem__(self, key: str) -> None:

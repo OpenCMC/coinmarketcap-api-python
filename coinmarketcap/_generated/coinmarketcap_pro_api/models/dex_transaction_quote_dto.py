@@ -1,28 +1,36 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="DexTransactionQuoteDTO")
+
 
 
 @_attrs_define
 class DexTransactionQuoteDTO:
-    """DEX transaction quote data
+    """ DEX transaction quote data
 
-    Attributes:
-        price (float | Unset): Price of the base asset in the specified currency.
-        total (float | Unset): Total value of trade in the specified currency.
-        convert_id (str | Unset): id of specified currency.
-        price_by_quote_asset (float | Unset): Price of the base asset in quote asset.
-        amount_base_asset (float | Unset): Amount of base asset traded.
-        amount_quote_asset (float | Unset): Amount of quote asset traded.
-    """
+        Attributes:
+            price (float | Unset): Price of the base asset in the specified currency.
+            total (float | Unset): Total value of trade in the specified currency.
+            convert_id (str | Unset): id of specified currency.
+            price_by_quote_asset (float | Unset): Price of the base asset in quote asset.
+            amount_base_asset (float | Unset): Amount of base asset traded.
+            amount_quote_asset (float | Unset): Amount of quote asset traded.
+     """
 
     price: float | Unset = UNSET
     total: float | Unset = UNSET
@@ -31,6 +39,10 @@ class DexTransactionQuoteDTO:
     amount_base_asset: float | Unset = UNSET
     amount_quote_asset: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         price = self.price
@@ -45,9 +57,11 @@ class DexTransactionQuoteDTO:
 
         amount_quote_asset = self.amount_quote_asset
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if price is not UNSET:
             field_dict["price"] = price
         if total is not UNSET:
@@ -62,6 +76,8 @@ class DexTransactionQuoteDTO:
             field_dict["amount_quote_asset"] = amount_quote_asset
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -86,6 +102,7 @@ class DexTransactionQuoteDTO:
             amount_base_asset=amount_base_asset,
             amount_quote_asset=amount_quote_asset,
         )
+
 
         dex_transaction_quote_dto.additional_properties = d
         return dex_transaction_quote_dto

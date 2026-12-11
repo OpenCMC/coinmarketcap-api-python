@@ -1,34 +1,42 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="CryptocurrencyQuotesHistoricalCurrencyQuoteObject")
+
 
 
 @_attrs_define
 class CryptocurrencyQuotesHistoricalCurrencyQuoteObject:
-    """The market details for the current interval and currency conversion option. The map key being the curency symbol.
+    """ The market details for the current interval and currency conversion option. The map key being the curency symbol.
 
-    Attributes:
-        price (float): Price at this interval quote. Example: 1235000.
-        volume_24h (float): Aggregate 24 hour adjusted volume for all market pairs tracked for this cryptocurrency at
-            the current historical interval. Example: 1235000.
-        market_cap (float): Number of market pairs available at the current historical interval. Example: 123456789.
-        timestamp (str): Timestamp (ISO 8601) of when the conversion currency's current value was referenced for this
-            conversion. Example: 2018-06-02T22:51:28.209Z.
-        percent_change_1h (float | Unset): 1 hour price change as a percentage, at the time of this quote.
-        percent_change_24h (float | Unset): 24 hour price change as a percentage, at the time of this quote.
-        percent_change_7d (float | Unset): 7 day price change as a percentage, at the time of this quote.
-        percent_change_30d (float | Unset): 30 day price change as a percentage, at the time of this quote.
-        circulating_supply (float | Unset): Circulating supply at the time of this quote.
-        total_supply (float | Unset): Total supply at the time of this quote.
-    """
+        Attributes:
+            price (float): Price at this interval quote. Example: 1235000.
+            volume_24h (float): Aggregate 24 hour adjusted volume for all market pairs tracked for this cryptocurrency at
+                the current historical interval. Example: 1235000.
+            market_cap (float): Number of market pairs available at the current historical interval. Example: 123456789.
+            timestamp (str): Timestamp (ISO 8601) of when the conversion currency's current value was referenced for this
+                conversion. Example: 2018-06-02T22:51:28.209Z.
+            percent_change_1h (float | Unset): 1 hour price change as a percentage, at the time of this quote.
+            percent_change_24h (float | Unset): 24 hour price change as a percentage, at the time of this quote.
+            percent_change_7d (float | Unset): 7 day price change as a percentage, at the time of this quote.
+            percent_change_30d (float | Unset): 30 day price change as a percentage, at the time of this quote.
+            circulating_supply (float | Unset): Circulating supply at the time of this quote.
+            total_supply (float | Unset): Total supply at the time of this quote.
+     """
 
     price: float
     volume_24h: float
@@ -41,6 +49,10 @@ class CryptocurrencyQuotesHistoricalCurrencyQuoteObject:
     circulating_supply: float | Unset = UNSET
     total_supply: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         price = self.price
@@ -63,16 +75,15 @@ class CryptocurrencyQuotesHistoricalCurrencyQuoteObject:
 
         total_supply = self.total_supply
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "price": price,
-                "volume_24h": volume_24h,
-                "market_cap": market_cap,
-                "timestamp": timestamp,
-            }
-        )
+        field_dict.update({
+            "price": price,
+            "volume_24h": volume_24h,
+            "market_cap": market_cap,
+            "timestamp": timestamp,
+        })
         if percent_change_1h is not UNSET:
             field_dict["percent_change_1h"] = percent_change_1h
         if percent_change_24h is not UNSET:
@@ -87,6 +98,8 @@ class CryptocurrencyQuotesHistoricalCurrencyQuoteObject:
             field_dict["total_supply"] = total_supply
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -123,6 +136,7 @@ class CryptocurrencyQuotesHistoricalCurrencyQuoteObject:
             circulating_supply=circulating_supply,
             total_supply=total_supply,
         )
+
 
         cryptocurrency_quotes_historical_currency_quote_object.additional_properties = d
         return cryptocurrency_quotes_historical_currency_quote_object

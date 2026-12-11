@@ -1,87 +1,107 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.api_status_object import APIStatusObject
-    from ..models.fiat_map_fiat_object import FiatMapFiatObject
+  from ..models.api_status_object import APIStatusObject
+  from ..models.fiat_map_fiat_object import FiatMapFiatObject
+
+
+
 
 
 T = TypeVar("T", bound="FiatMapResponseModel")
 
 
+
 @_attrs_define
 class FiatMapResponseModel:
-    """
-    Example:
-        {'data': [{'id': 2781, 'name': 'United States Dollar', 'sign': '$', 'symbol': 'USD'}, {'id': 2787, 'name':
-            'Chinese Yuan', 'sign': '¥', 'symbol': 'CNY'}, {'id': 2781, 'name': 'South Korean Won', 'sign': '₩', 'symbol':
-            'KRW'}], 'status': {'timestamp': '2020-01-07T22:51:28.209Z', 'error_code': 0, 'error_message': '', 'elapsed': 3,
-            'credit_count': 1}}
+    """ 
+        Example:
+            {'data': [{'id': 2781, 'name': 'United States Dollar', 'sign': '$', 'symbol': 'USD'}, {'id': 2787, 'name':
+                'Chinese Yuan', 'sign': '¥', 'symbol': 'CNY'}, {'id': 2781, 'name': 'South Korean Won', 'sign': '₩', 'symbol':
+                'KRW'}], 'status': {'timestamp': '2020-01-07T22:51:28.209Z', 'error_code': 0, 'error_message': '', 'elapsed': 3,
+                'credit_count': 1}}
 
-    Attributes:
-        data (list[FiatMapFiatObject]): Array of fiat object results.
-        status (APIStatusObject | Unset): Standardized status object for API calls.
-    """
+        Attributes:
+            data (list[FiatMapFiatObject]): Array of fiat object results.
+            status (APIStatusObject | Unset): Standardized status object for API calls.
+     """
 
     data: list[FiatMapFiatObject]
     status: APIStatusObject | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.api_status_object import APIStatusObject
+        from ..models.fiat_map_fiat_object import FiatMapFiatObject
         data = []
         for componentsschemas_fiat_map_fiat_array_item_data in self.data:
             componentsschemas_fiat_map_fiat_array_item = componentsschemas_fiat_map_fiat_array_item_data.to_dict()
             data.append(componentsschemas_fiat_map_fiat_array_item)
 
+
+
         status: dict[str, Any] | Unset = UNSET
         if not isinstance(self.status, Unset):
             status = self.status.to_dict()
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "data": data,
-            }
-        )
+        field_dict.update({
+            "data": data,
+        })
         if status is not UNSET:
             field_dict["status"] = status
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.api_status_object import APIStatusObject
         from ..models.fiat_map_fiat_object import FiatMapFiatObject
-
         d = dict(src_dict)
         data = []
         _data = d.pop("data")
-        for componentsschemas_fiat_map_fiat_array_item_data in _data:
-            componentsschemas_fiat_map_fiat_array_item = FiatMapFiatObject.from_dict(
-                componentsschemas_fiat_map_fiat_array_item_data
-            )
+        for componentsschemas_fiat_map_fiat_array_item_data in (_data):
+            componentsschemas_fiat_map_fiat_array_item = FiatMapFiatObject.from_dict(componentsschemas_fiat_map_fiat_array_item_data)
+
+
 
             data.append(componentsschemas_fiat_map_fiat_array_item)
 
+
         _status = d.pop("status", UNSET)
         status: APIStatusObject | Unset
-        if isinstance(_status, Unset):
+        if isinstance(_status,  Unset):
             status = UNSET
         else:
             status = APIStatusObject.from_dict(_status)
+
+
+
 
         fiat_map_response_model = cls(
             data=data,
             status=status,
         )
+
 
         fiat_map_response_model.additional_properties = d
         return fiat_map_response_model

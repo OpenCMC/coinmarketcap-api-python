@@ -1,50 +1,59 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
+
+
+
+
+
 T = TypeVar("T", bound="CryptocurrencyQuoteObject")
+
 
 
 @_attrs_define
 class CryptocurrencyQuoteObject:
-    """A market quote in the currency conversion option.
+    """ A market quote in the currency conversion option.
 
-    Attributes:
-        price (float | None): Price in the specified currency for this historical. Example: 7139.82.
-        volume_24h (float | None): Rolling 24 hour adjusted volume in the specified currency. Example: 4885880000.
-        market_cap (float | None): Market cap in the specified currency. Example: 121020662982.
-        percent_change_1h (float | None): 1 hour change in the specified currency. Example: 0.03.
-        percent_change_24h (float | None): 24 hour change in the specified currency. Example: 5.75.
-        percent_change_7d (float | None): 7 day change in the specified currency. Example: -19.64.
-        last_updated (str): Timestamp (ISO 8601) of when the conversion currency's current value was referenced.
-            Example: 2018-06-02T23:59:59.999Z.
-        volume_24h_reported (float | Unset): Rolling 24 hour reported volume in the specified currency. *This field is
-            only returned if requested through the `aux` request parameter.* Example: 4885880000.
-        volume_7d (float | Unset): Rolling 7 day adjusted volume in the specified currency. *This field is only returned
-            if requested through the `aux` request parameter.* Example: 4885880000.
-        volume_7d_reported (float | Unset): Rolling 7 day reported volume in the specified currency. *This field is only
-            returned if requested through the `aux` request parameter.* Example: 4885880000.
-        volume_30d (float | Unset): Rolling 30 day adjusted volume in the specified currency. *This field is only
-            returned if requested through the `aux` request parameter.* Example: 4885880000.
-        volume_30d_reported (float | Unset): Rolling 30 day reported volume in the specified currency. *This field is
-            only returned if requested through the `aux` request parameter.* Example: 4885880000.
-        cex_volume_24h (float | Unset): 24 hour trading volume from centralized exchanges in the requested currency.
-        dex_volume_24h (float | Unset): 24 hour trading volume from decentralized exchanges in the requested currency.
-        volume_change_24h (float | None | Unset): 24 hour change in trading volume, as a percentage.
-        percent_change_30d (float | None | Unset): 30 day price change as a percentage.
-        percent_change_60d (float | None | Unset): 60 day price change as a percentage.
-        percent_change_90d (float | None | Unset): 90 day price change as a percentage.
-        market_cap_dominance (float | None | Unset): This cryptocurrency's share of the total cryptocurrency market cap,
-            as a percentage.
-        fully_diluted_market_cap (float | None | Unset): Fully diluted market cap in the requested currency.
-        tvl (float | None | Unset): Total value locked in the requested currency. `null` when TVL is not available.
-    """
+        Attributes:
+            price (float | None): Price in the specified currency for this historical. Example: 7139.82.
+            volume_24h (float | None): Rolling 24 hour adjusted volume in the specified currency. Example: 4885880000.
+            market_cap (float | None): Market cap in the specified currency. Example: 121020662982.
+            percent_change_1h (float | None): 1 hour change in the specified currency. Example: 0.03.
+            percent_change_24h (float | None): 24 hour change in the specified currency. Example: 5.75.
+            percent_change_7d (float | None): 7 day change in the specified currency. Example: -19.64.
+            last_updated (str): Timestamp (ISO 8601) of when the conversion currency's current value was referenced.
+                Example: 2018-06-02T23:59:59.999Z.
+            volume_24h_reported (float | Unset): Rolling 24 hour reported volume in the specified currency. *This field is
+                only returned if requested through the `aux` request parameter.* Example: 4885880000.
+            volume_7d (float | Unset): Rolling 7 day adjusted volume in the specified currency. *This field is only returned
+                if requested through the `aux` request parameter.* Example: 4885880000.
+            volume_7d_reported (float | Unset): Rolling 7 day reported volume in the specified currency. *This field is only
+                returned if requested through the `aux` request parameter.* Example: 4885880000.
+            volume_30d (float | Unset): Rolling 30 day adjusted volume in the specified currency. *This field is only
+                returned if requested through the `aux` request parameter.* Example: 4885880000.
+            volume_30d_reported (float | Unset): Rolling 30 day reported volume in the specified currency. *This field is
+                only returned if requested through the `aux` request parameter.* Example: 4885880000.
+            cex_volume_24h (float | Unset): 24 hour trading volume from centralized exchanges in the requested currency.
+            dex_volume_24h (float | Unset): 24 hour trading volume from decentralized exchanges in the requested currency.
+            volume_change_24h (float | None | Unset): 24 hour change in trading volume, as a percentage.
+            percent_change_30d (float | None | Unset): 30 day price change as a percentage.
+            percent_change_60d (float | None | Unset): 60 day price change as a percentage.
+            percent_change_90d (float | None | Unset): 90 day price change as a percentage.
+            market_cap_dominance (float | None | Unset): This cryptocurrency's share of the total cryptocurrency market cap,
+                as a percentage.
+            fully_diluted_market_cap (float | None | Unset): Fully diluted market cap in the requested currency.
+            tvl (float | None | Unset): Total value locked in the requested currency. `null` when TVL is not available.
+     """
 
     price: float | None
     volume_24h: float | None
@@ -68,6 +77,10 @@ class CryptocurrencyQuoteObject:
     fully_diluted_market_cap: float | None | Unset = UNSET
     tvl: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         price: float | None
@@ -146,19 +159,18 @@ class CryptocurrencyQuoteObject:
         else:
             tvl = self.tvl
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "price": price,
-                "volume_24h": volume_24h,
-                "market_cap": market_cap,
-                "percent_change_1h": percent_change_1h,
-                "percent_change_24h": percent_change_24h,
-                "percent_change_7d": percent_change_7d,
-                "last_updated": last_updated,
-            }
-        )
+        field_dict.update({
+            "price": price,
+            "volume_24h": volume_24h,
+            "market_cap": market_cap,
+            "percent_change_1h": percent_change_1h,
+            "percent_change_24h": percent_change_24h,
+            "percent_change_7d": percent_change_7d,
+            "last_updated": last_updated,
+        })
         if volume_24h_reported is not UNSET:
             field_dict["volume_24h_reported"] = volume_24h_reported
         if volume_7d is not UNSET:
@@ -190,16 +202,18 @@ class CryptocurrencyQuoteObject:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-
         def _parse_price(data: object) -> float | None:
             if data is None:
                 return data
             return cast(float | None, data)
 
         price = _parse_price(d.pop("price"))
+
 
         def _parse_volume_24h(data: object) -> float | None:
             if data is None:
@@ -208,12 +222,14 @@ class CryptocurrencyQuoteObject:
 
         volume_24h = _parse_volume_24h(d.pop("volume_24h"))
 
+
         def _parse_market_cap(data: object) -> float | None:
             if data is None:
                 return data
             return cast(float | None, data)
 
         market_cap = _parse_market_cap(d.pop("market_cap"))
+
 
         def _parse_percent_change_1h(data: object) -> float | None:
             if data is None:
@@ -222,6 +238,7 @@ class CryptocurrencyQuoteObject:
 
         percent_change_1h = _parse_percent_change_1h(d.pop("percent_change_1h"))
 
+
         def _parse_percent_change_24h(data: object) -> float | None:
             if data is None:
                 return data
@@ -229,12 +246,14 @@ class CryptocurrencyQuoteObject:
 
         percent_change_24h = _parse_percent_change_24h(d.pop("percent_change_24h"))
 
+
         def _parse_percent_change_7d(data: object) -> float | None:
             if data is None:
                 return data
             return cast(float | None, data)
 
         percent_change_7d = _parse_percent_change_7d(d.pop("percent_change_7d"))
+
 
         last_updated = d.pop("last_updated")
 
@@ -261,6 +280,7 @@ class CryptocurrencyQuoteObject:
 
         volume_change_24h = _parse_volume_change_24h(d.pop("volume_change_24h", UNSET))
 
+
         def _parse_percent_change_30d(data: object) -> float | None | Unset:
             if data is None:
                 return data
@@ -269,6 +289,7 @@ class CryptocurrencyQuoteObject:
             return cast(float | None | Unset, data)
 
         percent_change_30d = _parse_percent_change_30d(d.pop("percent_change_30d", UNSET))
+
 
         def _parse_percent_change_60d(data: object) -> float | None | Unset:
             if data is None:
@@ -279,6 +300,7 @@ class CryptocurrencyQuoteObject:
 
         percent_change_60d = _parse_percent_change_60d(d.pop("percent_change_60d", UNSET))
 
+
         def _parse_percent_change_90d(data: object) -> float | None | Unset:
             if data is None:
                 return data
@@ -287,6 +309,7 @@ class CryptocurrencyQuoteObject:
             return cast(float | None | Unset, data)
 
         percent_change_90d = _parse_percent_change_90d(d.pop("percent_change_90d", UNSET))
+
 
         def _parse_market_cap_dominance(data: object) -> float | None | Unset:
             if data is None:
@@ -297,6 +320,7 @@ class CryptocurrencyQuoteObject:
 
         market_cap_dominance = _parse_market_cap_dominance(d.pop("market_cap_dominance", UNSET))
 
+
         def _parse_fully_diluted_market_cap(data: object) -> float | None | Unset:
             if data is None:
                 return data
@@ -306,6 +330,7 @@ class CryptocurrencyQuoteObject:
 
         fully_diluted_market_cap = _parse_fully_diluted_market_cap(d.pop("fully_diluted_market_cap", UNSET))
 
+
         def _parse_tvl(data: object) -> float | None | Unset:
             if data is None:
                 return data
@@ -314,6 +339,7 @@ class CryptocurrencyQuoteObject:
             return cast(float | None | Unset, data)
 
         tvl = _parse_tvl(d.pop("tvl", UNSET))
+
 
         cryptocurrency_quote_object = cls(
             price=price,
@@ -338,6 +364,7 @@ class CryptocurrencyQuoteObject:
             fully_diluted_market_cap=fully_diluted_market_cap,
             tvl=tvl,
         )
+
 
         cryptocurrency_quote_object.additional_properties = d
         return cryptocurrency_quote_object

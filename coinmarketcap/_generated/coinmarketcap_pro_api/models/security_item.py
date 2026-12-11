@@ -1,29 +1,37 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="SecurityItem")
+
 
 
 @_attrs_define
 class SecurityItem:
-    """Detailed security item
+    """ Detailed security item
 
-    Attributes:
-        code (str | Unset): Rule code
-        risk_code (str | Unset): Risk classification code
-        risky_level (str | Unset): Risk level
-        is_hit (bool | Unset): Whether the risk was hit Example: True.
-        order (int | Unset): Display order
-        des (str | Unset): Risk description
-        group_id (str | Unset): Group ID for categorization
-    """
+        Attributes:
+            code (str | Unset): Rule code
+            risk_code (str | Unset): Risk classification code
+            risky_level (str | Unset): Risk level
+            is_hit (bool | Unset): Whether the risk was hit Example: True.
+            order (int | Unset): Display order
+            des (str | Unset): Risk description
+            group_id (str | Unset): Group ID for categorization
+     """
 
     code: str | Unset = UNSET
     risk_code: str | Unset = UNSET
@@ -33,6 +41,10 @@ class SecurityItem:
     des: str | Unset = UNSET
     group_id: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         code = self.code
@@ -49,9 +61,11 @@ class SecurityItem:
 
         group_id = self.group_id
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if code is not UNSET:
             field_dict["code"] = code
         if risk_code is not UNSET:
@@ -68,6 +82,8 @@ class SecurityItem:
             field_dict["groupId"] = group_id
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -95,6 +111,7 @@ class SecurityItem:
             des=des,
             group_id=group_id,
         )
+
 
         security_item.additional_properties = d
         return security_item

@@ -1,33 +1,40 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.leaderboard_filter_dto import LeaderboardFilterDTO
+  from ..models.leaderboard_filter_dto import LeaderboardFilterDTO
+
+
+
 
 
 T = TypeVar("T", bound="DqueryMarketRequestDTO")
 
 
+
 @_attrs_define
 class DqueryMarketRequestDTO:
-    """Market list request
+    """ Market list request
 
-    Attributes:
-        platform_ids (str | Unset): Platform IDs, comma separated
-        interval (str | Unset): Time interval
-        next_page_index (str | Unset): Next page cursor
-        page_size (int | Unset): Page size
-        filter_ (LeaderboardFilterDTO | Unset): The request parameters for querying the token leaderboard
-        sort_by (str | Unset): Sort field
-        sort_type (str | Unset): Sort type: asc or desc
-    """
+        Attributes:
+            platform_ids (str | Unset): Platform IDs, comma separated
+            interval (str | Unset): Time interval
+            next_page_index (str | Unset): Next page cursor
+            page_size (int | Unset): Page size
+            filter_ (LeaderboardFilterDTO | Unset): The request parameters for querying the token leaderboard
+            sort_by (str | Unset): Sort field
+            sort_type (str | Unset): Sort type: asc or desc
+     """
 
     platform_ids: str | Unset = UNSET
     interval: str | Unset = UNSET
@@ -38,7 +45,12 @@ class DqueryMarketRequestDTO:
     sort_type: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.leaderboard_filter_dto import LeaderboardFilterDTO
         platform_ids = self.platform_ids
 
         interval = self.interval
@@ -55,9 +67,11 @@ class DqueryMarketRequestDTO:
 
         sort_type = self.sort_type
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if platform_ids is not UNSET:
             field_dict["platformIds"] = platform_ids
         if interval is not UNSET:
@@ -75,10 +89,11 @@ class DqueryMarketRequestDTO:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.leaderboard_filter_dto import LeaderboardFilterDTO
-
         d = dict(src_dict)
         platform_ids = d.pop("platformIds", UNSET)
 
@@ -90,10 +105,13 @@ class DqueryMarketRequestDTO:
 
         _filter_ = d.pop("filter", UNSET)
         filter_: LeaderboardFilterDTO | Unset
-        if isinstance(_filter_, Unset):
+        if isinstance(_filter_,  Unset):
             filter_ = UNSET
         else:
             filter_ = LeaderboardFilterDTO.from_dict(_filter_)
+
+
+
 
         sort_by = d.pop("sortBy", UNSET)
 
@@ -108,6 +126,7 @@ class DqueryMarketRequestDTO:
             sort_by=sort_by,
             sort_type=sort_type,
         )
+
 
         dquery_market_request_dto.additional_properties = d
         return dquery_market_request_dto

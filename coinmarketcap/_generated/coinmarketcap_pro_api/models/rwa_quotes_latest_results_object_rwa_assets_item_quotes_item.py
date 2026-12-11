@@ -1,29 +1,38 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
+
+from ..types import UNSET, Unset
+from dateutil.parser import isoparse
+from typing import cast
+import datetime
+
+
+
+
+
 
 T = TypeVar("T", bound="RWAQuotesLatestResultsObjectRwaAssetsItemQuotesItem")
 
 
+
 @_attrs_define
 class RWAQuotesLatestResultsObjectRwaAssetsItemQuotesItem:
-    """
-    Attributes:
-        crypto_id (int | Unset): CoinMarketCap ID of the quote currency. Example: 2781.
-        symbol (str | Unset): Symbol of the quote currency. Example: USD.
-        average_tokenized_price (float | Unset): Aggregate tokenized price in the converted currency.
-        tokenized_market_cap (float | Unset): Aggregate tokenized market cap in the converted currency.
-        tokenized_volume_24h (float | Unset): Aggregate 24h tokenized volume in the converted currency.
-        last_updated (datetime.datetime | Unset): ISO 8601 timestamp of the quote.
-    """
+    """ 
+        Attributes:
+            crypto_id (int | Unset): CoinMarketCap ID of the quote currency. Example: 2781.
+            symbol (str | Unset): Symbol of the quote currency. Example: USD.
+            average_tokenized_price (float | Unset): Aggregate tokenized price in the converted currency.
+            tokenized_market_cap (float | Unset): Aggregate tokenized market cap in the converted currency.
+            tokenized_volume_24h (float | Unset): Aggregate 24h tokenized volume in the converted currency.
+            last_updated (datetime.datetime | Unset): ISO 8601 timestamp of the quote.
+     """
 
     crypto_id: int | Unset = UNSET
     symbol: str | Unset = UNSET
@@ -32,6 +41,10 @@ class RWAQuotesLatestResultsObjectRwaAssetsItemQuotesItem:
     tokenized_volume_24h: float | Unset = UNSET
     last_updated: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         crypto_id = self.crypto_id
@@ -48,9 +61,11 @@ class RWAQuotesLatestResultsObjectRwaAssetsItemQuotesItem:
         if not isinstance(self.last_updated, Unset):
             last_updated = self.last_updated.isoformat()
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if crypto_id is not UNSET:
             field_dict["crypto_id"] = crypto_id
         if symbol is not UNSET:
@@ -65,6 +80,8 @@ class RWAQuotesLatestResultsObjectRwaAssetsItemQuotesItem:
             field_dict["last_updated"] = last_updated
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -81,10 +98,13 @@ class RWAQuotesLatestResultsObjectRwaAssetsItemQuotesItem:
 
         _last_updated = d.pop("last_updated", UNSET)
         last_updated: datetime.datetime | Unset
-        if isinstance(_last_updated, Unset):
+        if isinstance(_last_updated,  Unset):
             last_updated = UNSET
         else:
             last_updated = isoparse(_last_updated)
+
+
+
 
         rwa_quotes_latest_results_object_rwa_assets_item_quotes_item = cls(
             crypto_id=crypto_id,
@@ -94,6 +114,7 @@ class RWAQuotesLatestResultsObjectRwaAssetsItemQuotesItem:
             tokenized_volume_24h=tokenized_volume_24h,
             last_updated=last_updated,
         )
+
 
         rwa_quotes_latest_results_object_rwa_assets_item_quotes_item.additional_properties = d
         return rwa_quotes_latest_results_object_rwa_assets_item_quotes_item

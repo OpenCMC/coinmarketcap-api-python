@@ -1,28 +1,37 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
+
+from ..types import UNSET, Unset
+from dateutil.parser import isoparse
+from typing import cast
+import datetime
+
+
+
+
+
 
 T = TypeVar("T", bound="RWAMarketPairsResultsObjectMarketPairsItemQuotesItem")
 
 
+
 @_attrs_define
 class RWAMarketPairsResultsObjectMarketPairsItemQuotesItem:
-    """
-    Attributes:
-        crypto_id (int | Unset): CoinMarketCap ID of the quote currency. Example: 2781.
-        symbol (str | Unset): Symbol of the quote currency. Example: USD.
-        price (float | Unset): Converted price.
-        volume_24h (float | Unset): Converted 24h volume.
-        last_updated (datetime.datetime | Unset): ISO 8601 timestamp.
-    """
+    """ 
+        Attributes:
+            crypto_id (int | Unset): CoinMarketCap ID of the quote currency. Example: 2781.
+            symbol (str | Unset): Symbol of the quote currency. Example: USD.
+            price (float | Unset): Converted price.
+            volume_24h (float | Unset): Converted 24h volume.
+            last_updated (datetime.datetime | Unset): ISO 8601 timestamp.
+     """
 
     crypto_id: int | Unset = UNSET
     symbol: str | Unset = UNSET
@@ -30,6 +39,10 @@ class RWAMarketPairsResultsObjectMarketPairsItemQuotesItem:
     volume_24h: float | Unset = UNSET
     last_updated: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         crypto_id = self.crypto_id
@@ -44,9 +57,11 @@ class RWAMarketPairsResultsObjectMarketPairsItemQuotesItem:
         if not isinstance(self.last_updated, Unset):
             last_updated = self.last_updated.isoformat()
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if crypto_id is not UNSET:
             field_dict["crypto_id"] = crypto_id
         if symbol is not UNSET:
@@ -59,6 +74,8 @@ class RWAMarketPairsResultsObjectMarketPairsItemQuotesItem:
             field_dict["last_updated"] = last_updated
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -73,10 +90,13 @@ class RWAMarketPairsResultsObjectMarketPairsItemQuotesItem:
 
         _last_updated = d.pop("last_updated", UNSET)
         last_updated: datetime.datetime | Unset
-        if isinstance(_last_updated, Unset):
+        if isinstance(_last_updated,  Unset):
             last_updated = UNSET
         else:
             last_updated = isoparse(_last_updated)
+
+
+
 
         rwa_market_pairs_results_object_market_pairs_item_quotes_item = cls(
             crypto_id=crypto_id,
@@ -85,6 +105,7 @@ class RWAMarketPairsResultsObjectMarketPairsItemQuotesItem:
             volume_24h=volume_24h,
             last_updated=last_updated,
         )
+
 
         rwa_market_pairs_results_object_market_pairs_item_quotes_item.additional_properties = d
         return rwa_market_pairs_results_object_market_pairs_item_quotes_item

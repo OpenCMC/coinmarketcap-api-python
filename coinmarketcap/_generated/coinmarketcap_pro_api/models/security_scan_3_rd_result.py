@@ -1,44 +1,52 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="SecurityScan3RdResult")
+
 
 
 @_attrs_define
 class SecurityScan3RdResult:
-    """
-    Attributes:
-        open_source (bool | Unset):
-        proxy (bool | Unset):
-        mintable (bool | Unset):
-        can_take_back_ownership (bool | Unset):
-        owner_change_balance (bool | Unset):
-        hidden_owner (bool | Unset):
-        self_destruct (bool | Unset):
-        external_call (bool | Unset):
-        cannot_buy (bool | Unset):
-        cannot_sell_all (bool | Unset):
-        slippage_modifiable (bool | Unset):
-        honeypot (bool | Unset):
-        transfer_pausable (bool | Unset):
-        blacklisted (bool | Unset):
-        whitelisted (bool | Unset):
-        in_dex (bool | Unset):
-        anti_whale (bool | Unset):
-        anti_whale_modifiable (bool | Unset):
-        trading_cool_down (bool | Unset):
-        personal_slippage_modifiable (bool | Unset):
-        trust_list (bool | Unset):
-        true_token (bool | Unset):
-        airdrop_scam (bool | Unset):
-    """
+    """ 
+        Attributes:
+            open_source (bool | Unset):
+            proxy (bool | Unset):
+            mintable (bool | Unset):
+            can_take_back_ownership (bool | Unset):
+            owner_change_balance (bool | Unset):
+            hidden_owner (bool | Unset):
+            self_destruct (bool | Unset):
+            external_call (bool | Unset):
+            cannot_buy (bool | Unset):
+            cannot_sell_all (bool | Unset):
+            slippage_modifiable (bool | Unset):
+            honeypot (bool | Unset):
+            transfer_pausable (bool | Unset):
+            blacklisted (bool | Unset):
+            whitelisted (bool | Unset):
+            in_dex (bool | Unset):
+            anti_whale (bool | Unset):
+            anti_whale_modifiable (bool | Unset):
+            trading_cool_down (bool | Unset):
+            personal_slippage_modifiable (bool | Unset):
+            trust_list (bool | Unset):
+            true_token (bool | Unset):
+            airdrop_scam (bool | Unset):
+     """
 
     open_source: bool | Unset = UNSET
     proxy: bool | Unset = UNSET
@@ -64,6 +72,10 @@ class SecurityScan3RdResult:
     true_token: bool | Unset = UNSET
     airdrop_scam: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         open_source = self.open_source
@@ -112,9 +124,11 @@ class SecurityScan3RdResult:
 
         airdrop_scam = self.airdrop_scam
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if open_source is not UNSET:
             field_dict["open_source"] = open_source
         if proxy is not UNSET:
@@ -163,6 +177,8 @@ class SecurityScan3RdResult:
             field_dict["airdrop_scam"] = airdrop_scam
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -238,6 +254,7 @@ class SecurityScan3RdResult:
             true_token=true_token,
             airdrop_scam=airdrop_scam,
         )
+
 
         security_scan_3_rd_result.additional_properties = d
         return security_scan_3_rd_result

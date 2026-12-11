@@ -1,41 +1,49 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="PlatformDTO")
+
 
 
 @_attrs_define
 class PlatformDTO:
-    """Data Transfer Object representing a supported blockchain platform
+    """ Data Transfer Object representing a supported blockchain platform
 
-    Attributes:
-        id (int | Unset): Unique platform ID Example: 14.
-        n (str | Unset): Platform name Example: Ethereum.
-        i (str | Unset): Icon URL for the platform Example: https://cdn.example.com/icons/eth.png.
-        uf (str | Unset): URL format for block explorer (contract/token) Example:
-            https://etherscan.io/token/{tokenAddress}.
-        dn (str | Unset): Number of supported DEXs on this platform Example: 12.
-        txuf (str | Unset): URL format for viewing transactions Example: https://etherscan.io/tx/{txHash}.
-        v (bool | Unset): Whether the platform is visible in the UI Example: True.
-        p (bool | Unset): Whether the platform is pinned (e.g., prioritized display)
-        addr_url (str | Unset): URL format for address explorer Example: https://etherscan.io/address/{address}.
-        ch_id (int | Unset): Internal chain ID Example: 1.
-        puf (str | Unset): URL format for pool explorer Example: https://dexscan.io/pool/{poolAddress}.
-        wc_id (int | Unset): Wrapped native token ID (e.g., WETH) Example: 2001.
-        hl (int | Unset): Whether the platform is highlighted Example: 1.
-        ho (int | Unset): Display order for highlighted platforms Example: 3.
-        plt_a (str | Unset): platform acronym Example: ETH.
-        cid (int | Unset):
-        na (str | Unset): Address used for this platform's native coin, for example
-            `0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee` on EVM chains.
-    """
+        Attributes:
+            id (int | Unset): Unique platform ID Example: 14.
+            n (str | Unset): Platform name Example: Ethereum.
+            i (str | Unset): Icon URL for the platform Example: https://cdn.example.com/icons/eth.png.
+            uf (str | Unset): URL format for block explorer (contract/token) Example:
+                https://etherscan.io/token/{tokenAddress}.
+            dn (str | Unset): Number of supported DEXs on this platform Example: 12.
+            txuf (str | Unset): URL format for viewing transactions Example: https://etherscan.io/tx/{txHash}.
+            v (bool | Unset): Whether the platform is visible in the UI Example: True.
+            p (bool | Unset): Whether the platform is pinned (e.g., prioritized display)
+            addr_url (str | Unset): URL format for address explorer Example: https://etherscan.io/address/{address}.
+            ch_id (int | Unset): Internal chain ID Example: 1.
+            puf (str | Unset): URL format for pool explorer Example: https://dexscan.io/pool/{poolAddress}.
+            wc_id (int | Unset): Wrapped native token ID (e.g., WETH) Example: 2001.
+            hl (int | Unset): Whether the platform is highlighted Example: 1.
+            ho (int | Unset): Display order for highlighted platforms Example: 3.
+            plt_a (str | Unset): platform acronym Example: ETH.
+            cid (int | Unset):
+            na (str | Unset): Address used for this platform's native coin, for example
+                `0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee` on EVM chains.
+     """
 
     id: int | Unset = UNSET
     n: str | Unset = UNSET
@@ -55,6 +63,10 @@ class PlatformDTO:
     cid: int | Unset = UNSET
     na: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
@@ -91,9 +103,11 @@ class PlatformDTO:
 
         na = self.na
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if id is not UNSET:
             field_dict["id"] = id
         if n is not UNSET:
@@ -130,6 +144,8 @@ class PlatformDTO:
             field_dict["na"] = na
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -187,6 +203,7 @@ class PlatformDTO:
             cid=cid,
             na=na,
         )
+
 
         platform_dto.additional_properties = d
         return platform_dto

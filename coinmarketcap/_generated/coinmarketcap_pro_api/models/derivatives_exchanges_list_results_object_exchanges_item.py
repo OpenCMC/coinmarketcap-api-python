@@ -1,44 +1,49 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from dateutil.parser import isoparse
+from typing import cast
+import datetime
+
 if TYPE_CHECKING:
-    from ..models.derivatives_exchanges_list_results_object_exchanges_item_quotes_item import (
-        DerivativesExchangesListResultsObjectExchangesItemQuotesItem,
-    )
+  from ..models.derivatives_exchanges_list_results_object_exchanges_item_quotes_item import DerivativesExchangesListResultsObjectExchangesItemQuotesItem
+
+
+
 
 
 T = TypeVar("T", bound="DerivativesExchangesListResultsObjectExchangesItem")
 
 
+
 @_attrs_define
 class DerivativesExchangesListResultsObjectExchangesItem:
-    """
-    Attributes:
-        exchange_id (int | Unset): The CoinMarketCap ID for this exchange. Example: 270.
-        exchange_name (str | Unset): The name of this exchange. Example: Binance.
-        exchange_slug (str | Unset): The slug for this exchange. Example: binance.
-        num_market_pairs (int | Unset): Number of active derivative market pairs CoinMarketCap tracks for this exchange.
-            Example: 645.
-        fiats (list[str] | Unset): Fiat currencies accepted by this exchange.
-        traffic_score (float | Unset): CoinMarketCap's traffic score for this exchange. Example: 1000.
-        rank (int | Unset): CoinMarketCap derivative-volume rank for this exchange (lower is higher). Example: 1.
-        exchange_score (float | Unset): CoinMarketCap's overall exchange score. Example: 7.82345678.
-        liquidity_score (float | Unset): CoinMarketCap's liquidity score for this exchange's derivatives markets.
-            Example: 9.8028.
-        last_updated (datetime.datetime | Unset): Timestamp (RFC 3339 UTC) of the last update for this exchange's
-            aggregate stats. Example: 2026-04-21T10:30:00.000Z.
-        quotes (list[DerivativesExchangesListResultsObjectExchangesItemQuotesItem] | Unset): Per-conversion-currency
-            aggregate quotes, one entry per requested `convert` / `convert_id`.
-    """
+    """ 
+        Attributes:
+            exchange_id (int | Unset): The CoinMarketCap ID for this exchange. Example: 270.
+            exchange_name (str | Unset): The name of this exchange. Example: Binance.
+            exchange_slug (str | Unset): The slug for this exchange. Example: binance.
+            num_market_pairs (int | Unset): Number of active derivative market pairs CoinMarketCap tracks for this exchange.
+                Example: 645.
+            fiats (list[str] | Unset): Fiat currencies accepted by this exchange.
+            traffic_score (float | Unset): CoinMarketCap's traffic score for this exchange. Example: 1000.
+            rank (int | Unset): CoinMarketCap derivative-volume rank for this exchange (lower is higher). Example: 1.
+            exchange_score (float | Unset): CoinMarketCap's overall exchange score. Example: 7.82345678.
+            liquidity_score (float | Unset): CoinMarketCap's liquidity score for this exchange's derivatives markets.
+                Example: 9.8028.
+            last_updated (datetime.datetime | Unset): Timestamp (RFC 3339 UTC) of the last update for this exchange's
+                aggregate stats. Example: 2026-04-21T10:30:00.000Z.
+            quotes (list[DerivativesExchangesListResultsObjectExchangesItemQuotesItem] | Unset): Per-conversion-currency
+                aggregate quotes, one entry per requested `convert` / `convert_id`.
+     """
 
     exchange_id: int | Unset = UNSET
     exchange_name: str | Unset = UNSET
@@ -53,7 +58,12 @@ class DerivativesExchangesListResultsObjectExchangesItem:
     quotes: list[DerivativesExchangesListResultsObjectExchangesItemQuotesItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.derivatives_exchanges_list_results_object_exchanges_item_quotes_item import DerivativesExchangesListResultsObjectExchangesItemQuotesItem
         exchange_id = self.exchange_id
 
         exchange_name = self.exchange_name
@@ -65,6 +75,8 @@ class DerivativesExchangesListResultsObjectExchangesItem:
         fiats: list[str] | Unset = UNSET
         if not isinstance(self.fiats, Unset):
             fiats = self.fiats
+
+
 
         traffic_score = self.traffic_score
 
@@ -85,9 +97,13 @@ class DerivativesExchangesListResultsObjectExchangesItem:
                 quotes_item = quotes_item_data.to_dict()
                 quotes.append(quotes_item)
 
+
+
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if exchange_id is not UNSET:
             field_dict["exchange_id"] = exchange_id
         if exchange_name is not UNSET:
@@ -113,12 +129,11 @@ class DerivativesExchangesListResultsObjectExchangesItem:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.derivatives_exchanges_list_results_object_exchanges_item_quotes_item import (
-            DerivativesExchangesListResultsObjectExchangesItemQuotesItem,
-        )
-
+        from ..models.derivatives_exchanges_list_results_object_exchanges_item_quotes_item import DerivativesExchangesListResultsObjectExchangesItemQuotesItem
         d = dict(src_dict)
         exchange_id = d.pop("exchange_id", UNSET)
 
@@ -130,6 +145,7 @@ class DerivativesExchangesListResultsObjectExchangesItem:
 
         fiats = cast(list[str], d.pop("fiats", UNSET))
 
+
         traffic_score = d.pop("traffic_score", UNSET)
 
         rank = d.pop("rank", UNSET)
@@ -140,10 +156,13 @@ class DerivativesExchangesListResultsObjectExchangesItem:
 
         _last_updated = d.pop("last_updated", UNSET)
         last_updated: datetime.datetime | Unset
-        if isinstance(_last_updated, Unset):
+        if isinstance(_last_updated,  Unset):
             last_updated = UNSET
         else:
             last_updated = isoparse(_last_updated)
+
+
+
 
         _quotes = d.pop("quotes", UNSET)
         quotes: list[DerivativesExchangesListResultsObjectExchangesItemQuotesItem] | Unset = UNSET
@@ -152,7 +171,10 @@ class DerivativesExchangesListResultsObjectExchangesItem:
             for quotes_item_data in _quotes:
                 quotes_item = DerivativesExchangesListResultsObjectExchangesItemQuotesItem.from_dict(quotes_item_data)
 
+
+
                 quotes.append(quotes_item)
+
 
         derivatives_exchanges_list_results_object_exchanges_item = cls(
             exchange_id=exchange_id,
@@ -167,6 +189,7 @@ class DerivativesExchangesListResultsObjectExchangesItem:
             last_updated=last_updated,
             quotes=quotes,
         )
+
 
         derivatives_exchanges_list_results_object_exchanges_item.additional_properties = d
         return derivatives_exchanges_list_results_object_exchanges_item

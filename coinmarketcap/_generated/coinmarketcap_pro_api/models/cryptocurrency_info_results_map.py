@@ -1,23 +1,29 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..types import UNSET, Unset
+
+from typing import cast
+
 if TYPE_CHECKING:
-    from ..models.cryptocurrencies_info_cryptocurrency_object_please_note_this_will_be_wrapped_in_an_array_if_you_request_by_symbol_using_the_v2_endpoint import (
-        CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint,
-    )
+  from ..models.cryptocurrencies_info_cryptocurrency_object_please_note_this_will_be_wrapped_in_an_array_if_you_request_by_symbol_using_the_v2_endpoint import CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint
+
+
+
 
 
 T = TypeVar("T", bound="CryptocurrencyInfoResultsMap")
 
 
+
 @_attrs_define
 class CryptocurrencyInfoResultsMap:
-    """One entry per cryptocurrency requested. Requests by `id`, `slug` or `address` are keyed by cryptocurrency ID, and
+    """ One entry per cryptocurrency requested. Requests by `id`, `slug` or `address` are keyed by cryptocurrency ID, and
     requests by `symbol` are keyed by symbol.
 
         Example:
@@ -34,64 +40,53 @@ class CryptocurrencyInfoResultsMap:
                 party to another without going through a financial institution."', 'date_added': '2013-04-28T00:00:00.000Z',
                 'date_launched': '2013-04-28T00:00:00.000Z', 'tags': ['mineable'], 'platform': None, 'category': 'coin'}}
 
-    """
+     """
 
-    additional_properties: dict[
-        str,
-        CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint
-        | list[
-            CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint
-        ],
-    ] = _attrs_field(init=False, factory=dict)
+    additional_properties: dict[str, CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint | list[CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint]] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.cryptocurrencies_info_cryptocurrency_object_please_note_this_will_be_wrapped_in_an_array_if_you_request_by_symbol_using_the_v2_endpoint import (
-            CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint,
-        )
-
+        from ..models.cryptocurrencies_info_cryptocurrency_object_please_note_this_will_be_wrapped_in_an_array_if_you_request_by_symbol_using_the_v2_endpoint import CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint
+        
         field_dict: dict[str, Any] = {}
         for prop_name, prop in self.additional_properties.items():
-            if isinstance(
-                prop,
-                CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint,
-            ):
+            
+            if isinstance(prop, CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint):
                 field_dict[prop_name] = prop.to_dict()
             else:
                 field_dict[prop_name] = []
                 for additional_property_symbol_matches_v_2_symbol_requests_item_data in prop:
-                    additional_property_symbol_matches_v_2_symbol_requests_item = (
-                        additional_property_symbol_matches_v_2_symbol_requests_item_data.to_dict()
-                    )
+                    additional_property_symbol_matches_v_2_symbol_requests_item = additional_property_symbol_matches_v_2_symbol_requests_item_data.to_dict()
                     field_dict[prop_name].append(additional_property_symbol_matches_v_2_symbol_requests_item)
+
+
+
+
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.cryptocurrencies_info_cryptocurrency_object_please_note_this_will_be_wrapped_in_an_array_if_you_request_by_symbol_using_the_v2_endpoint import (
-            CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint,
+        from ..models.cryptocurrencies_info_cryptocurrency_object_please_note_this_will_be_wrapped_in_an_array_if_you_request_by_symbol_using_the_v2_endpoint import CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint
+        d = dict(src_dict)
+        cryptocurrency_info_results_map = cls(
         )
 
-        d = dict(src_dict)
-        cryptocurrency_info_results_map = cls()
 
         additional_properties = {}
         for prop_name, prop_dict in d.items():
-
-            def _parse_additional_property(
-                data: object,
-            ) -> (
-                CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint
-                | list[
-                    CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint
-                ]
-            ):
+            def _parse_additional_property(data: object) -> CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint | list[CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint]:
                 try:
                     if not isinstance(data, dict):
                         raise TypeError()
-                    additional_property_type_0 = CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint.from_dict(
-                        data
-                    )
+                    additional_property_type_0 = CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint.from_dict(data)
+
+
 
                     return additional_property_type_0
                 except (TypeError, ValueError, AttributeError, KeyError):
@@ -100,16 +95,12 @@ class CryptocurrencyInfoResultsMap:
                     raise TypeError()
                 additional_property_symbol_matches_v_2_symbol_requests = []
                 _additional_property_symbol_matches_v_2_symbol_requests = data
-                for (
-                    additional_property_symbol_matches_v_2_symbol_requests_item_data
-                ) in _additional_property_symbol_matches_v_2_symbol_requests:
-                    additional_property_symbol_matches_v_2_symbol_requests_item = CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint.from_dict(
-                        additional_property_symbol_matches_v_2_symbol_requests_item_data
-                    )
+                for additional_property_symbol_matches_v_2_symbol_requests_item_data in (_additional_property_symbol_matches_v_2_symbol_requests):
+                    additional_property_symbol_matches_v_2_symbol_requests_item = CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint.from_dict(additional_property_symbol_matches_v_2_symbol_requests_item_data)
 
-                    additional_property_symbol_matches_v_2_symbol_requests.append(
-                        additional_property_symbol_matches_v_2_symbol_requests_item
-                    )
+
+
+                    additional_property_symbol_matches_v_2_symbol_requests.append(additional_property_symbol_matches_v_2_symbol_requests_item)
 
                 return additional_property_symbol_matches_v_2_symbol_requests
 
@@ -124,24 +115,10 @@ class CryptocurrencyInfoResultsMap:
     def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
-    def __getitem__(
-        self, key: str
-    ) -> (
-        CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint
-        | list[
-            CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint
-        ]
-    ):
+    def __getitem__(self, key: str) -> CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint | list[CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint]:
         return self.additional_properties[key]
 
-    def __setitem__(
-        self,
-        key: str,
-        value: CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint
-        | list[
-            CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint
-        ],
-    ) -> None:
+    def __setitem__(self, key: str, value: CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint | list[CryptocurrenciesInfoCryptocurrencyObjectPleaseNoteThisWillBeWrappedInAnArrayIfYouRequestBySymbolUsingTheV2Endpoint]) -> None:
         self.additional_properties[key] = value
 
     def __delitem__(self, key: str) -> None:

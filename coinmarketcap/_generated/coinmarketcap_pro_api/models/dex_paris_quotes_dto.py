@@ -1,74 +1,81 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from dateutil.parser import isoparse
+from typing import cast
+import datetime
+
 if TYPE_CHECKING:
-    from ..models.dex_quote_dto import DexQuoteDTO
-    from ..models.security_scan_result import SecurityScanResult
+  from ..models.dex_quote_dto import DexQuoteDTO
+  from ..models.security_scan_result import SecurityScanResult
+
+
+
 
 
 T = TypeVar("T", bound="DexParisQuotesDTO")
 
 
+
 @_attrs_define
 class DexParisQuotesDTO:
-    """DEX pairs quotes data
+    """ DEX pairs quotes data
 
-    Attributes:
-        quote (list[DexQuoteDTO] | Unset): A map of market quotes in different currency conversions. The default map
-            included is USD.
-        contract_address (str | Unset): The unique contract address for this spot pair.
-        name (str | Unset): The name of this spot pair.
-        base_asset_id (None | str | Unset): The id of this base asset in the spot pair.
-        base_asset_ucid (str | Unset): The ucid of this base asset in the spot pair.
-        base_asset_name (str | Unset): The name of this base asset in the spot pair.
-        base_asset_symbol (str | Unset): The symbol of this base asset in the spot pair.
-        base_asset_contract_address (str | Unset): The contract addres of this base asset in the spot pair.
-        quote_asset_id (None | str | Unset): The id of this quote asset in the spot pair.
-        quote_asset_ucid (str | Unset): The ucid of this quote asset in the spot pair.
-        quote_asset_name (str | Unset): The name of this quote asset in the spot pair.
-        quote_asset_symbol (str | Unset): The symbol of this quote asset in the spot pair.
-        quote_asset_contract_address (str | Unset): The contract addresss of this quote asset in the spot pair.
-        dex_id (str | Unset): The id of this dex the spot pair is on.
-        dex_slug (str | Unset): The name of this dex the spot pair is on.
-        network_id (str | Unset): The id of the network the spot pair is on.
-        network_slug (str | Unset): The slug of the network the spot pair is on.
-        last_updated (datetime.datetime | Unset): Timestamp (ISO 8601) of the last time this record was updated.
-        created_at (datetime.datetime | None | Unset): Timestamp (ISO 8601) when we started tracking this asset.
-        num_transactions_24h (int | Unset): Number of transactions in past 24 hours
-        holders (int | None | Unset): Number of holders of the asset
-        field_24h_no_of_buys (int | Unset): Number of asset buys in the past 24 hours
-        field_24h_no_of_sells (int | Unset): Number of asset sells in the past 24 hours
-        pool_created (datetime.datetime | None | Unset): When the pool of the asset was created
-        buy_tax (float | None | Unset): Buy tax on the asset
-        sell_tax (float | None | Unset): Sell tax on the asset
-        security_scan (list[SecurityScanResult] | None | Unset): Security scan by Go+.
+        Attributes:
+            quote (list[DexQuoteDTO] | Unset): A map of market quotes in different currency conversions. The default map
+                included is USD.
+            contract_address (str | Unset): The unique contract address for this spot pair.
+            name (str | Unset): The name of this spot pair.
+            base_asset_id (None | str | Unset): The id of this base asset in the spot pair.
+            base_asset_ucid (str | Unset): The ucid of this base asset in the spot pair.
+            base_asset_name (str | Unset): The name of this base asset in the spot pair.
+            base_asset_symbol (str | Unset): The symbol of this base asset in the spot pair.
+            base_asset_contract_address (str | Unset): The contract addres of this base asset in the spot pair.
+            quote_asset_id (None | str | Unset): The id of this quote asset in the spot pair.
+            quote_asset_ucid (str | Unset): The ucid of this quote asset in the spot pair.
+            quote_asset_name (str | Unset): The name of this quote asset in the spot pair.
+            quote_asset_symbol (str | Unset): The symbol of this quote asset in the spot pair.
+            quote_asset_contract_address (str | Unset): The contract addresss of this quote asset in the spot pair.
+            dex_id (str | Unset): The id of this dex the spot pair is on.
+            dex_slug (str | Unset): The name of this dex the spot pair is on.
+            network_id (str | Unset): The id of the network the spot pair is on.
+            network_slug (str | Unset): The slug of the network the spot pair is on.
+            last_updated (datetime.datetime | Unset): Timestamp (ISO 8601) of the last time this record was updated.
+            created_at (datetime.datetime | None | Unset): Timestamp (ISO 8601) when we started tracking this asset.
+            num_transactions_24h (int | Unset): Number of transactions in past 24 hours
+            holders (int | None | Unset): Number of holders of the asset
+            field_24h_no_of_buys (int | Unset): Number of asset buys in the past 24 hours
+            field_24h_no_of_sells (int | Unset): Number of asset sells in the past 24 hours
+            pool_created (datetime.datetime | None | Unset): When the pool of the asset was created
+            buy_tax (float | None | Unset): Buy tax on the asset
+            sell_tax (float | None | Unset): Sell tax on the asset
+            security_scan (list[SecurityScanResult] | None | Unset): Security scan by Go+.
 
 
-            All infomation and data relating to contract detection are based on public third party information.
-            CoinMarketCap does not confirm or verify the accuracy or timeliness of such information and data.
+                All infomation and data relating to contract detection are based on public third party information.
+                CoinMarketCap does not confirm or verify the accuracy or timeliness of such information and data.
 
-            CoinMarketCap shall have no responsibility or liability for the accuracy of data, nor have the duty to review,
-            confirm, verify or otherwise perform any inquiry or investigation as to the completeness, accuracy, sufficiency,
-            integrity, reliability or timeliness of any such information or data provided.
+                CoinMarketCap shall have no responsibility or liability for the accuracy of data, nor have the duty to review,
+                confirm, verify or otherwise perform any inquiry or investigation as to the completeness, accuracy, sufficiency,
+                integrity, reliability or timeliness of any such information or data provided.
 
-            Only returned if passed in aux.
-        pool_base_asset (float | Unset): Base asset in the pool
-        pool_quote_asset (float | Unset): Quote asset in the pool
-        percent_pooled_base_asset (float | None | Unset): Percentage of the base asset in the pool
-        field_24h_volume_quote_asset (float | Unset): 24 hours volume of the quote asset
-        total_supply_quote_asset (float | None | Unset): Total supply of the quote asset
-        total_supply_base_asset (float | None | Unset): Total supply of the quote asset
-        date_launched (datetime.datetime | Unset): Timestamp (ISO 8601) of the launch date for this exchange.
-    """
+                Only returned if passed in aux.
+            pool_base_asset (float | Unset): Base asset in the pool
+            pool_quote_asset (float | Unset): Quote asset in the pool
+            percent_pooled_base_asset (float | None | Unset): Percentage of the base asset in the pool
+            field_24h_volume_quote_asset (float | Unset): 24 hours volume of the quote asset
+            total_supply_quote_asset (float | None | Unset): Total supply of the quote asset
+            total_supply_base_asset (float | None | Unset): Total supply of the quote asset
+            date_launched (datetime.datetime | Unset): Timestamp (ISO 8601) of the launch date for this exchange.
+     """
 
     quote: list[DexQuoteDTO] | Unset = UNSET
     contract_address: str | Unset = UNSET
@@ -106,13 +113,21 @@ class DexParisQuotesDTO:
     date_launched: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.dex_quote_dto import DexQuoteDTO
+        from ..models.security_scan_result import SecurityScanResult
         quote: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.quote, Unset):
             quote = []
             for quote_item_data in self.quote:
                 quote_item = quote_item_data.to_dict()
                 quote.append(quote_item)
+
+
 
         contract_address = self.contract_address
 
@@ -207,6 +222,7 @@ class DexParisQuotesDTO:
                 security_scan_type_0_item = security_scan_type_0_item_data.to_dict()
                 security_scan.append(security_scan_type_0_item)
 
+
         else:
             security_scan = self.security_scan
 
@@ -238,9 +254,11 @@ class DexParisQuotesDTO:
         if not isinstance(self.date_launched, Unset):
             date_launched = self.date_launched.isoformat()
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if quote is not UNSET:
             field_dict["quote"] = quote
         if contract_address is not UNSET:
@@ -312,11 +330,12 @@ class DexParisQuotesDTO:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.dex_quote_dto import DexQuoteDTO
         from ..models.security_scan_result import SecurityScanResult
-
         d = dict(src_dict)
         _quote = d.pop("quote", UNSET)
         quote: list[DexQuoteDTO] | Unset = UNSET
@@ -325,7 +344,10 @@ class DexParisQuotesDTO:
             for quote_item_data in _quote:
                 quote_item = DexQuoteDTO.from_dict(quote_item_data)
 
+
+
                 quote.append(quote_item)
+
 
         contract_address = d.pop("contract_address", UNSET)
 
@@ -339,6 +361,7 @@ class DexParisQuotesDTO:
             return cast(None | str | Unset, data)
 
         base_asset_id = _parse_base_asset_id(d.pop("base_asset_id", UNSET))
+
 
         base_asset_ucid = d.pop("base_asset_ucid", UNSET)
 
@@ -356,6 +379,7 @@ class DexParisQuotesDTO:
             return cast(None | str | Unset, data)
 
         quote_asset_id = _parse_quote_asset_id(d.pop("quote_asset_id", UNSET))
+
 
         quote_asset_ucid = d.pop("quote_asset_ucid", UNSET)
 
@@ -375,10 +399,13 @@ class DexParisQuotesDTO:
 
         _last_updated = d.pop("last_updated", UNSET)
         last_updated: datetime.datetime | Unset
-        if isinstance(_last_updated, Unset):
+        if isinstance(_last_updated,  Unset):
             last_updated = UNSET
         else:
             last_updated = isoparse(_last_updated)
+
+
+
 
         def _parse_created_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -390,12 +417,15 @@ class DexParisQuotesDTO:
                     raise TypeError()
                 created_at_type_0 = isoparse(data)
 
+
+
                 return created_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
         created_at = _parse_created_at(d.pop("created_at", UNSET))
+
 
         num_transactions_24h = d.pop("num_transactions_24h", UNSET)
 
@@ -407,6 +437,7 @@ class DexParisQuotesDTO:
             return cast(int | None | Unset, data)
 
         holders = _parse_holders(d.pop("holders", UNSET))
+
 
         field_24h_no_of_buys = d.pop("24h_no_of_buys", UNSET)
 
@@ -422,12 +453,15 @@ class DexParisQuotesDTO:
                     raise TypeError()
                 pool_created_type_0 = isoparse(data)
 
+
+
                 return pool_created_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(datetime.datetime | None | Unset, data)
 
         pool_created = _parse_pool_created(d.pop("pool_created", UNSET))
+
 
         def _parse_buy_tax(data: object) -> float | None | Unset:
             if data is None:
@@ -438,6 +472,7 @@ class DexParisQuotesDTO:
 
         buy_tax = _parse_buy_tax(d.pop("buy_tax", UNSET))
 
+
         def _parse_sell_tax(data: object) -> float | None | Unset:
             if data is None:
                 return data
@@ -446,6 +481,7 @@ class DexParisQuotesDTO:
             return cast(float | None | Unset, data)
 
         sell_tax = _parse_sell_tax(d.pop("sell_tax", UNSET))
+
 
         def _parse_security_scan(data: object) -> list[SecurityScanResult] | None | Unset:
             if data is None:
@@ -457,8 +493,10 @@ class DexParisQuotesDTO:
                     raise TypeError()
                 security_scan_type_0 = []
                 _security_scan_type_0 = data
-                for security_scan_type_0_item_data in _security_scan_type_0:
+                for security_scan_type_0_item_data in (_security_scan_type_0):
                     security_scan_type_0_item = SecurityScanResult.from_dict(security_scan_type_0_item_data)
+
+
 
                     security_scan_type_0.append(security_scan_type_0_item)
 
@@ -468,6 +506,7 @@ class DexParisQuotesDTO:
             return cast(list[SecurityScanResult] | None | Unset, data)
 
         security_scan = _parse_security_scan(d.pop("security_scan", UNSET))
+
 
         pool_base_asset = d.pop("pool_base_asset", UNSET)
 
@@ -482,6 +521,7 @@ class DexParisQuotesDTO:
 
         percent_pooled_base_asset = _parse_percent_pooled_base_asset(d.pop("percent_pooled_base_asset", UNSET))
 
+
         field_24h_volume_quote_asset = d.pop("24h_volume_quote_asset", UNSET)
 
         def _parse_total_supply_quote_asset(data: object) -> float | None | Unset:
@@ -493,6 +533,7 @@ class DexParisQuotesDTO:
 
         total_supply_quote_asset = _parse_total_supply_quote_asset(d.pop("total_supply_quote_asset", UNSET))
 
+
         def _parse_total_supply_base_asset(data: object) -> float | None | Unset:
             if data is None:
                 return data
@@ -502,12 +543,16 @@ class DexParisQuotesDTO:
 
         total_supply_base_asset = _parse_total_supply_base_asset(d.pop("total_supply_base_asset", UNSET))
 
+
         _date_launched = d.pop("date_launched", UNSET)
         date_launched: datetime.datetime | Unset
-        if isinstance(_date_launched, Unset):
+        if isinstance(_date_launched,  Unset):
             date_launched = UNSET
         else:
             date_launched = isoparse(_date_launched)
+
+
+
 
         dex_paris_quotes_dto = cls(
             quote=quote,
@@ -545,6 +590,7 @@ class DexParisQuotesDTO:
             total_supply_base_asset=total_supply_base_asset,
             date_launched=date_launched,
         )
+
 
         dex_paris_quotes_dto.additional_properties = d
         return dex_paris_quotes_dto

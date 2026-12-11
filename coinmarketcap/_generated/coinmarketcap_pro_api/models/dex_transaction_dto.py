@@ -1,35 +1,42 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from dateutil.parser import isoparse
+from typing import cast
+import datetime
+
 if TYPE_CHECKING:
-    from ..models.dex_transaction_quote_dto import DexTransactionQuoteDTO
+  from ..models.dex_transaction_quote_dto import DexTransactionQuoteDTO
+
+
+
 
 
 T = TypeVar("T", bound="DexTransactionDTO")
 
 
+
 @_attrs_define
 class DexTransactionDTO:
-    """DEX transaction data
+    """ DEX transaction data
 
-    Attributes:
-        date (datetime.datetime | Unset): Timestamp (ISO 8601) of specified transaction.
-        type_ (str | Unset): Buy or sell trade.
-        quote (list[DexTransactionQuoteDTO] | Unset): A map of market quotes in different currency conversions. The
-            default map included is USD.
-        transaction_hash (str | Unset): Transaction hash of the trade. Only returned if passed in aux.
-        blockchain_explorer_link (str | Unset): Link to the transaction on a blockchain explorer if available. Only
-            returned if passed in aux.
-    """
+        Attributes:
+            date (datetime.datetime | Unset): Timestamp (ISO 8601) of specified transaction.
+            type_ (str | Unset): Buy or sell trade.
+            quote (list[DexTransactionQuoteDTO] | Unset): A map of market quotes in different currency conversions. The
+                default map included is USD.
+            transaction_hash (str | Unset): Transaction hash of the trade. Only returned if passed in aux.
+            blockchain_explorer_link (str | Unset): Link to the transaction on a blockchain explorer if available. Only
+                returned if passed in aux.
+     """
 
     date: datetime.datetime | Unset = UNSET
     type_: str | Unset = UNSET
@@ -38,7 +45,12 @@ class DexTransactionDTO:
     blockchain_explorer_link: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
+
+
+
+
     def to_dict(self) -> dict[str, Any]:
+        from ..models.dex_transaction_quote_dto import DexTransactionQuoteDTO
         date: str | Unset = UNSET
         if not isinstance(self.date, Unset):
             date = self.date.isoformat()
@@ -52,13 +64,17 @@ class DexTransactionDTO:
                 quote_item = quote_item_data.to_dict()
                 quote.append(quote_item)
 
+
+
         transaction_hash = self.transaction_hash
 
         blockchain_explorer_link = self.blockchain_explorer_link
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if date is not UNSET:
             field_dict["date"] = date
         if type_ is not UNSET:
@@ -72,17 +88,21 @@ class DexTransactionDTO:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.dex_transaction_quote_dto import DexTransactionQuoteDTO
-
         d = dict(src_dict)
         _date = d.pop("date", UNSET)
         date: datetime.datetime | Unset
-        if isinstance(_date, Unset):
+        if isinstance(_date,  Unset):
             date = UNSET
         else:
             date = isoparse(_date)
+
+
+
 
         type_ = d.pop("type", UNSET)
 
@@ -93,7 +113,10 @@ class DexTransactionDTO:
             for quote_item_data in _quote:
                 quote_item = DexTransactionQuoteDTO.from_dict(quote_item_data)
 
+
+
                 quote.append(quote_item)
+
 
         transaction_hash = d.pop("transaction_hash", UNSET)
 
@@ -106,6 +129,7 @@ class DexTransactionDTO:
             transaction_hash=transaction_hash,
             blockchain_explorer_link=blockchain_explorer_link,
         )
+
 
         dex_transaction_dto.additional_properties = d
         return dex_transaction_dto

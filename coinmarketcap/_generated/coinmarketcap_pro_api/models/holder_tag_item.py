@@ -1,31 +1,43 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="HolderTagItem")
+
 
 
 @_attrs_define
 class HolderTagItem:
-    """
-    Attributes:
-        tag (str | Unset):
-        hc (str | Unset):
-        tb (str | Unset):
-        hr (str | Unset):
-    """
+    """ 
+        Attributes:
+            tag (str | Unset):
+            hc (str | Unset):
+            tb (str | Unset):
+            hr (str | Unset):
+     """
 
     tag: str | Unset = UNSET
     hc: str | Unset = UNSET
     tb: str | Unset = UNSET
     hr: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         tag = self.tag
@@ -36,9 +48,11 @@ class HolderTagItem:
 
         hr = self.hr
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if tag is not UNSET:
             field_dict["tag"] = tag
         if hc is not UNSET:
@@ -49,6 +63,8 @@ class HolderTagItem:
             field_dict["hr"] = hr
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -67,6 +83,7 @@ class HolderTagItem:
             tb=tb,
             hr=hr,
         )
+
 
         holder_tag_item.additional_properties = d
         return holder_tag_item

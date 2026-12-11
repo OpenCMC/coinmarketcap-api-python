@@ -1,31 +1,43 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+
+
+
+
+
+
 T = TypeVar("T", bound="TheCryptocurrencyOfTheHoldingsInTheWallet")
+
 
 
 @_attrs_define
 class TheCryptocurrencyOfTheHoldingsInTheWallet:
-    """
-    Attributes:
-        crypto_id (int | Unset): The CoinMarketCap ID for the coin/token used for this wallet Example: 1027.
-        symbol (str | Unset): The symbol for the coin/token used for this wallet Example: ETH.
-        name (str | Unset): The name for the coin/token used for this wallet Example: Ethereum.
-        price_usd (float | Unset): The price in USD for 1 coin/token Example: 1200.055.
-    """
+    """ 
+        Attributes:
+            crypto_id (int | Unset): The CoinMarketCap ID for the coin/token used for this wallet Example: 1027.
+            symbol (str | Unset): The symbol for the coin/token used for this wallet Example: ETH.
+            name (str | Unset): The name for the coin/token used for this wallet Example: Ethereum.
+            price_usd (float | Unset): The price in USD for 1 coin/token Example: 1200.055.
+     """
 
     crypto_id: int | Unset = UNSET
     symbol: str | Unset = UNSET
     name: str | Unset = UNSET
     price_usd: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         crypto_id = self.crypto_id
@@ -36,9 +48,11 @@ class TheCryptocurrencyOfTheHoldingsInTheWallet:
 
         price_usd = self.price_usd
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if crypto_id is not UNSET:
             field_dict["crypto_id"] = crypto_id
         if symbol is not UNSET:
@@ -49,6 +63,8 @@ class TheCryptocurrencyOfTheHoldingsInTheWallet:
             field_dict["price_usd"] = price_usd
 
         return field_dict
+
+
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
@@ -67,6 +83,7 @@ class TheCryptocurrencyOfTheHoldingsInTheWallet:
             name=name,
             price_usd=price_usd,
         )
+
 
         the_cryptocurrency_of_the_holdings_in_the_wallet.additional_properties = d
         return the_cryptocurrency_of_the_holdings_in_the_wallet

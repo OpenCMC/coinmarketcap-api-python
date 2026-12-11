@@ -1,33 +1,42 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, BinaryIO, TextIO, TYPE_CHECKING, Generator
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..types import UNSET, Unset
+
+from ..types import UNSET, Unset
+from dateutil.parser import isoparse
+from typing import cast
+import datetime
+
+
+
+
+
 
 T = TypeVar("T", bound="RWAQuotesHistoricalResultsObjectRwaAssetsItemQuotesItem")
 
 
+
 @_attrs_define
 class RWAQuotesHistoricalResultsObjectRwaAssetsItemQuotesItem:
-    """
-    Attributes:
-        timestamp (datetime.datetime | Unset): Start of the interval period the data point belongs to (ISO 8601, UTC).
-            Example: 2026-11-17T05:00:00.000Z.
-        convert_id (int | Unset): CoinMarketCap ID of the convert currency (`2781` for USD). Example: 2781.
-        convert_symbol (str | Unset): Symbol of the convert currency. Example: USD.
-        average_tokenized_price (float | Unset): Aggregate price across the underlying tokens, in the convert currency.
-            Example: 157.86910203115895.
-        tokenized_market_cap (float | Unset): Aggregate tokenized market cap, in the convert currency. Example:
-            362817204.1754513.
-        tokenized_volume_24h (float | Unset): Aggregate trailing 24h tokenized volume, in the convert currency. Example:
-            321224540.9867724.
-    """
+    """ 
+        Attributes:
+            timestamp (datetime.datetime | Unset): Start of the interval period the data point belongs to (ISO 8601, UTC).
+                Example: 2026-11-17T05:00:00.000Z.
+            convert_id (int | Unset): CoinMarketCap ID of the convert currency (`2781` for USD). Example: 2781.
+            convert_symbol (str | Unset): Symbol of the convert currency. Example: USD.
+            average_tokenized_price (float | Unset): Aggregate price across the underlying tokens, in the convert currency.
+                Example: 157.86910203115895.
+            tokenized_market_cap (float | Unset): Aggregate tokenized market cap, in the convert currency. Example:
+                362817204.1754513.
+            tokenized_volume_24h (float | Unset): Aggregate trailing 24h tokenized volume, in the convert currency. Example:
+                321224540.9867724.
+     """
 
     timestamp: datetime.datetime | Unset = UNSET
     convert_id: int | Unset = UNSET
@@ -36,6 +45,10 @@ class RWAQuotesHistoricalResultsObjectRwaAssetsItemQuotesItem:
     tokenized_market_cap: float | Unset = UNSET
     tokenized_volume_24h: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+
+
+
 
     def to_dict(self) -> dict[str, Any]:
         timestamp: str | Unset = UNSET
@@ -52,9 +65,11 @@ class RWAQuotesHistoricalResultsObjectRwaAssetsItemQuotesItem:
 
         tokenized_volume_24h = self.tokenized_volume_24h
 
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update({
+        })
         if timestamp is not UNSET:
             field_dict["timestamp"] = timestamp
         if convert_id is not UNSET:
@@ -70,15 +85,20 @@ class RWAQuotesHistoricalResultsObjectRwaAssetsItemQuotesItem:
 
         return field_dict
 
+
+
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
         _timestamp = d.pop("timestamp", UNSET)
         timestamp: datetime.datetime | Unset
-        if isinstance(_timestamp, Unset):
+        if isinstance(_timestamp,  Unset):
             timestamp = UNSET
         else:
             timestamp = isoparse(_timestamp)
+
+
+
 
         convert_id = d.pop("convert_id", UNSET)
 
@@ -98,6 +118,7 @@ class RWAQuotesHistoricalResultsObjectRwaAssetsItemQuotesItem:
             tokenized_market_cap=tokenized_market_cap,
             tokenized_volume_24h=tokenized_volume_24h,
         )
+
 
         rwa_quotes_historical_results_object_rwa_assets_item_quotes_item.additional_properties = d
         return rwa_quotes_historical_results_object_rwa_assets_item_quotes_item

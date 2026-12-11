@@ -1,24 +1,35 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
+from urllib.parse import quote
 
 import httpx
 
-from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...types import Response, UNSET
+from ... import errors
+
 from ...models.v1dex_platform_detail_response_model import V1DEXPlatformDetailResponseModel
-from ...types import UNSET, Response, Unset
+from ...types import UNSET, Unset
+from typing import cast
+
 
 
 def _get_kwargs(
     *,
     platform_name: str | Unset = UNSET,
+
 ) -> dict[str, Any]:
+    
+
+    
 
     params: dict[str, Any] = {}
 
     params["platformName"] = platform_name
 
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -26,14 +37,16 @@ def _get_kwargs(
         "params": params,
     }
 
+
     return _kwargs
 
 
-def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> V1DEXPlatformDetailResponseModel | None:
+
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> V1DEXPlatformDetailResponseModel | None:
     if response.status_code == 200:
         response_200 = V1DEXPlatformDetailResponseModel.from_dict(response.json())
+
+
 
         return response_200
 
@@ -43,9 +56,7 @@ def _parse_response(
         return None
 
 
-def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[V1DEXPlatformDetailResponseModel]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[V1DEXPlatformDetailResponseModel]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -58,8 +69,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     platform_name: str | Unset = UNSET,
+
 ) -> Response[V1DEXPlatformDetailResponseModel]:
-    r"""Get platform detail
+    r""" Get platform detail
 
      Get detailed information for a specific platform
 
@@ -87,10 +99,12 @@ def sync_detailed(
 
     Returns:
         Response[V1DEXPlatformDetailResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         platform_name=platform_name,
+
     )
 
     response = client.get_httpx_client().request(
@@ -99,13 +113,13 @@ def sync_detailed(
 
     return _build_response(client=client, response=response)
 
-
 def sync(
     *,
     client: AuthenticatedClient | Client,
     platform_name: str | Unset = UNSET,
+
 ) -> V1DEXPlatformDetailResponseModel | None:
-    r"""Get platform detail
+    r""" Get platform detail
 
      Get detailed information for a specific platform
 
@@ -133,20 +147,22 @@ def sync(
 
     Returns:
         V1DEXPlatformDetailResponseModel
-    """
+     """
+
 
     return sync_detailed(
         client=client,
-        platform_name=platform_name,
-    ).parsed
+platform_name=platform_name,
 
+    ).parsed
 
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     platform_name: str | Unset = UNSET,
+
 ) -> Response[V1DEXPlatformDetailResponseModel]:
-    r"""Get platform detail
+    r""" Get platform detail
 
      Get detailed information for a specific platform
 
@@ -174,23 +190,27 @@ async def asyncio_detailed(
 
     Returns:
         Response[V1DEXPlatformDetailResponseModel]
-    """
+     """
+
 
     kwargs = _get_kwargs(
         platform_name=platform_name,
+
     )
 
-    response = await client.get_async_httpx_client().request(**kwargs)
+    response = await client.get_async_httpx_client().request(
+        **kwargs
+    )
 
     return _build_response(client=client, response=response)
-
 
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     platform_name: str | Unset = UNSET,
+
 ) -> V1DEXPlatformDetailResponseModel | None:
-    r"""Get platform detail
+    r""" Get platform detail
 
      Get detailed information for a specific platform
 
@@ -218,11 +238,11 @@ async def asyncio(
 
     Returns:
         V1DEXPlatformDetailResponseModel
-    """
+     """
 
-    return (
-        await asyncio_detailed(
-            client=client,
-            platform_name=platform_name,
-        )
-    ).parsed
+
+    return (await asyncio_detailed(
+        client=client,
+platform_name=platform_name,
+
+    )).parsed
