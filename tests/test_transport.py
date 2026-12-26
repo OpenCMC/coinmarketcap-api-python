@@ -172,3 +172,71 @@ def test_async_network_error_retried():
     with pytest.raises(httpx.RemoteProtocolError):
         asyncio.run(run())
     assert calls["n"] == 3
+
+
+# --------------------------------------------------------------------------- #
+# Connections are released before waiting to retry
+# --------------------------------------------------------------------------- #
+
+class _TrackedStream(httpx.SyncByteStream, httpx.AsyncByteStream):
+    """Response body that records when the transport is told to release it."""
+
+    def __init__(self) -> None:
+        self.closed = False
+
+    def __iter__(self):
+        yield b"{}"
+
+    async def __aiter__(self):
+        yield b"{}"
+
+    def close(self) -> None:
+        self.closed = True
+
+    async def aclose(self) -> None:
+        self.closed = True
+
+
+def _tracking_handler(streams, statuses):
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert all(s.closed for s in streams), "previous response still holds its connection"
+        streams.append(_TrackedStream())
+        return httpx.Response(statuses[len(streams) - 1], stream=streams[-1])
+
+    return handler
+
+
+def test_retried_response_is_closed_before_next_attempt():
+    streams: list[_TrackedStream] = []
+    with _sync_client(_tracking_handler(streams, [503, 429, 200])) as client:
+        resp = client.get("/v1/x")
+    assert resp.status_code == 200
+    assert len(streams) == 3
+
+
+def test_async_retried_response_is_closed_before_next_attempt():
+    streams: list[_TrackedStream] = []
+
+    async def run():
+        async with _async_client(_tracking_handler(streams, [503, 429, 200])) as client:
+            return await client.get("/v1/x")
+
+    assert asyncio.run(run()).status_code == 200
+    assert len(streams) == 3
+
+
+def test_earlier_response_stays_readable_after_later_network_errors():
+    calls = {"n": 0}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return httpx.Response(503, stream=_TrackedStream())
+        raise httpx.ConnectError("refused")
+
+    with _sync_client(handler) as client:
+        try:
+            resp = client.get("/v1/x")
+        except httpx.ConnectError:
+            return  # surfacing the last error instead is equally fine
+    assert resp.json() == {}

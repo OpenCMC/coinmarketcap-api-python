@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import math
 import random
 import time
 from dataclasses import dataclass, field
@@ -36,9 +37,13 @@ def get_retry_delay(
         retry_after = headers.get("retry-after") or headers.get("Retry-After")
         if retry_after:
             try:
-                return float(retry_after)
+                seconds = float(retry_after)
             except ValueError:
-                pass
+                seconds = math.nan
+            # Honour Retry-After, but never wait longer than max_delay: otherwise
+            # "Retry-After: 3600" would block the call for an hour.
+            if not math.isnan(seconds):
+                return min(max(seconds, 0.0), config.max_delay)
 
     base = config.initial_delay * (2**attempt)
     jitter = random.random() * 0.5 * base
