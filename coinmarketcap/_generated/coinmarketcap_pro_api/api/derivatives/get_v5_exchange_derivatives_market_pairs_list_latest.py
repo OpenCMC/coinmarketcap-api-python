@@ -39,7 +39,7 @@ def _get_kwargs(
     fee_type: GetV5ExchangeDerivativesMarketPairsListLatestFeeType | Unset = 'all',
     matched_id: str | Unset = UNSET,
     matched_symbol: str | Unset = UNSET,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -175,7 +175,7 @@ def sync_detailed(
     fee_type: GetV5ExchangeDerivativesMarketPairsListLatestFeeType | Unset = 'all',
     matched_id: str | Unset = UNSET,
     matched_symbol: str | Unset = UNSET,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> Response[DerivativesMarketPairsListLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
@@ -208,7 +208,7 @@ def sync_detailed(
         fee_type (GetV5ExchangeDerivativesMarketPairsListLatestFeeType | Unset):  Default: 'all'.
         matched_id (str | Unset):  Example: 2781.
         matched_symbol (str | Unset):  Example: USD.
-        convert (str | Unset):  Default: 'USD'.
+        convert (str | Unset):
         convert_id (str | Unset):
 
     Raises:
@@ -255,7 +255,7 @@ def sync(
     fee_type: GetV5ExchangeDerivativesMarketPairsListLatestFeeType | Unset = 'all',
     matched_id: str | Unset = UNSET,
     matched_symbol: str | Unset = UNSET,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> DerivativesMarketPairsListLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
@@ -288,7 +288,7 @@ def sync(
         fee_type (GetV5ExchangeDerivativesMarketPairsListLatestFeeType | Unset):  Default: 'all'.
         matched_id (str | Unset):  Example: 2781.
         matched_symbol (str | Unset):  Example: USD.
-        convert (str | Unset):  Default: 'USD'.
+        convert (str | Unset):
         convert_id (str | Unset):
 
     Raises:
@@ -330,7 +330,7 @@ async def asyncio_detailed(
     fee_type: GetV5ExchangeDerivativesMarketPairsListLatestFeeType | Unset = 'all',
     matched_id: str | Unset = UNSET,
     matched_symbol: str | Unset = UNSET,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> Response[DerivativesMarketPairsListLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
@@ -363,7 +363,7 @@ async def asyncio_detailed(
         fee_type (GetV5ExchangeDerivativesMarketPairsListLatestFeeType | Unset):  Default: 'all'.
         matched_id (str | Unset):  Example: 2781.
         matched_symbol (str | Unset):  Example: USD.
-        convert (str | Unset):  Default: 'USD'.
+        convert (str | Unset):
         convert_id (str | Unset):
 
     Raises:
@@ -410,7 +410,7 @@ async def asyncio(
     fee_type: GetV5ExchangeDerivativesMarketPairsListLatestFeeType | Unset = 'all',
     matched_id: str | Unset = UNSET,
     matched_symbol: str | Unset = UNSET,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> DerivativesMarketPairsListLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
@@ -443,7 +443,7 @@ async def asyncio(
         fee_type (GetV5ExchangeDerivativesMarketPairsListLatestFeeType | Unset):  Default: 'all'.
         matched_id (str | Unset):  Example: 2781.
         matched_symbol (str | Unset):  Example: USD.
-        convert (str | Unset):  Default: 'USD'.
+        convert (str | Unset):
         convert_id (str | Unset):
 
     Raises:

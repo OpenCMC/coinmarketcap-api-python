@@ -104,11 +104,14 @@ def sync_detailed(
       - Professional
       - Enterprise
 
-    <Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key,
-    no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-
-    api/v1/dex/token-liquidity/query`. See the [Keyless Public
+    <Callout type=\"tip\" title=\"Available with no API key\">
+
+    Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`:
+    `https://pro-api.coinmarketcap.com/public-api/v1/dex/token-liquidity/query`. See the [Keyless Public
     API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
-    list, rate limits, and examples.</Callout>
+    list, rate limits, and examples.
+
+    </Callout>
 
     Args:
         platform (str | Unset):
@@ -167,11 +170,14 @@ def sync(
       - Professional
       - Enterprise
 
-    <Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key,
-    no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-
-    api/v1/dex/token-liquidity/query`. See the [Keyless Public
+    <Callout type=\"tip\" title=\"Available with no API key\">
+
+    Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`:
+    `https://pro-api.coinmarketcap.com/public-api/v1/dex/token-liquidity/query`. See the [Keyless Public
     API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
-    list, rate limits, and examples.</Callout>
+    list, rate limits, and examples.
+
+    </Callout>
 
     Args:
         platform (str | Unset):
@@ -225,11 +231,14 @@ async def asyncio_detailed(
       - Professional
       - Enterprise
 
-    <Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key,
-    no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-
-    api/v1/dex/token-liquidity/query`. See the [Keyless Public
+    <Callout type=\"tip\" title=\"Available with no API key\">
+
+    Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`:
+    `https://pro-api.coinmarketcap.com/public-api/v1/dex/token-liquidity/query`. See the [Keyless Public
     API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
-    list, rate limits, and examples.</Callout>
+    list, rate limits, and examples.
+
+    </Callout>
 
     Args:
         platform (str | Unset):
@@ -288,11 +297,14 @@ async def asyncio(
       - Professional
       - Enterprise
 
-    <Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key,
-    no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-
-    api/v1/dex/token-liquidity/query`. See the [Keyless Public
+    <Callout type=\"tip\" title=\"Available with no API key\">
+
+    Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`:
+    `https://pro-api.coinmarketcap.com/public-api/v1/dex/token-liquidity/query`. See the [Keyless Public
     API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
-    list, rate limits, and examples.</Callout>
+    list, rate limits, and examples.
+
+    </Callout>
 
     Args:
         platform (str | Unset):

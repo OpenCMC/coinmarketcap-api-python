@@ -27,7 +27,7 @@ class AccountInfoResponseObject:
     """ Details about your API key are returned in this object.
 
         Attributes:
-            plan (Plan): Object containing rate limit and daily/monthly credit limit details for your API Key.
+            plan (Plan): Object containing rate limit and monthly credit limit details for your API Key.
             usage (Usage): Object containing live usage details about your API Key.
      """
 

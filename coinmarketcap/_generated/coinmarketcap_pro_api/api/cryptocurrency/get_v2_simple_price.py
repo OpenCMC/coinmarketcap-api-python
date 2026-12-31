@@ -24,7 +24,7 @@ def _get_kwargs(
     id: str | Unset = UNSET,
     slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
     include_market_cap: bool | Unset = False,
     include_24h_volume: bool | Unset = False,
@@ -144,7 +144,7 @@ def sync_detailed(
     id: str | Unset = UNSET,
     slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
     include_market_cap: bool | Unset = False,
     include_24h_volume: bool | Unset = False,
@@ -177,10 +177,14 @@ def sync_detailed(
       - Professional
       - Enterprise
 
-    <Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key,
-    no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-
-    api/v2/simple/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-
-    api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+    <Callout type=\"tip\" title=\"Available with no API key\">
+
+    Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`:
+    `https://pro-api.coinmarketcap.com/public-api/v2/simple/price`. See the [Keyless Public
+    API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
+    list, rate limits, and examples.
+
+    </Callout>
 
     **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to
     500), and every 15 seconds for the others.
@@ -191,7 +195,7 @@ def sync_detailed(
         id (str | Unset):  Example: 1,1027.
         slug (str | Unset):  Example: bitcoin,ethereum.
         symbol (str | Unset):  Example: BTC,ETH.
-        convert (str | Unset):  Default: 'USD'. Example: USD.
+        convert (str | Unset):  Example: USD.
         convert_id (str | Unset):  Example: 2781.
         include_market_cap (bool | Unset):  Default: False.
         include_24h_volume (bool | Unset):  Default: False.
@@ -238,7 +242,7 @@ def sync(
     id: str | Unset = UNSET,
     slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
     include_market_cap: bool | Unset = False,
     include_24h_volume: bool | Unset = False,
@@ -271,10 +275,14 @@ def sync(
       - Professional
       - Enterprise
 
-    <Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key,
-    no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-
-    api/v2/simple/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-
-    api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+    <Callout type=\"tip\" title=\"Available with no API key\">
+
+    Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`:
+    `https://pro-api.coinmarketcap.com/public-api/v2/simple/price`. See the [Keyless Public
+    API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
+    list, rate limits, and examples.
+
+    </Callout>
 
     **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to
     500), and every 15 seconds for the others.
@@ -285,7 +293,7 @@ def sync(
         id (str | Unset):  Example: 1,1027.
         slug (str | Unset):  Example: bitcoin,ethereum.
         symbol (str | Unset):  Example: BTC,ETH.
-        convert (str | Unset):  Default: 'USD'. Example: USD.
+        convert (str | Unset):  Example: USD.
         convert_id (str | Unset):  Example: 2781.
         include_market_cap (bool | Unset):  Default: False.
         include_24h_volume (bool | Unset):  Default: False.
@@ -327,7 +335,7 @@ async def asyncio_detailed(
     id: str | Unset = UNSET,
     slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
     include_market_cap: bool | Unset = False,
     include_24h_volume: bool | Unset = False,
@@ -360,10 +368,14 @@ async def asyncio_detailed(
       - Professional
       - Enterprise
 
-    <Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key,
-    no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-
-    api/v2/simple/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-
-    api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+    <Callout type=\"tip\" title=\"Available with no API key\">
+
+    Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`:
+    `https://pro-api.coinmarketcap.com/public-api/v2/simple/price`. See the [Keyless Public
+    API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
+    list, rate limits, and examples.
+
+    </Callout>
 
     **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to
     500), and every 15 seconds for the others.
@@ -374,7 +386,7 @@ async def asyncio_detailed(
         id (str | Unset):  Example: 1,1027.
         slug (str | Unset):  Example: bitcoin,ethereum.
         symbol (str | Unset):  Example: BTC,ETH.
-        convert (str | Unset):  Default: 'USD'. Example: USD.
+        convert (str | Unset):  Example: USD.
         convert_id (str | Unset):  Example: 2781.
         include_market_cap (bool | Unset):  Default: False.
         include_24h_volume (bool | Unset):  Default: False.
@@ -421,7 +433,7 @@ async def asyncio(
     id: str | Unset = UNSET,
     slug: str | Unset = UNSET,
     symbol: str | Unset = UNSET,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
     include_market_cap: bool | Unset = False,
     include_24h_volume: bool | Unset = False,
@@ -454,10 +466,14 @@ async def asyncio(
       - Professional
       - Enterprise
 
-    <Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key,
-    no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-
-    api/v2/simple/price`. See the [Keyless Public API](https://coinmarketcap.com/api/documentation/pro-
-    api-reference/keyless-public-api) for the full list, rate limits, and examples.</Callout>
+    <Callout type=\"tip\" title=\"Available with no API key\">
+
+    Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`:
+    `https://pro-api.coinmarketcap.com/public-api/v2/simple/price`. See the [Keyless Public
+    API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
+    list, rate limits, and examples.
+
+    </Callout>
 
     **Cache / Update frequency:** Every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to
     500), and every 15 seconds for the others.
@@ -468,7 +484,7 @@ async def asyncio(
         id (str | Unset):  Example: 1,1027.
         slug (str | Unset):  Example: bitcoin,ethereum.
         symbol (str | Unset):  Example: BTC,ETH.
-        convert (str | Unset):  Default: 'USD'. Example: USD.
+        convert (str | Unset):  Example: USD.
         convert_id (str | Unset):  Example: 2781.
         include_market_cap (bool | Unset):  Default: False.
         include_24h_volume (bool | Unset):  Default: False.

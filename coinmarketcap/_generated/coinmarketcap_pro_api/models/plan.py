@@ -20,7 +20,7 @@ T = TypeVar("T", bound="Plan")
 
 @_attrs_define
 class Plan:
-    """ Object containing rate limit and daily/monthly credit limit details for your API Key.
+    """ Object containing rate limit and monthly credit limit details for your API Key.
 
         Attributes:
             credit_limit_monthly (float): The number of API credits that can be used each monthly period before receiving a

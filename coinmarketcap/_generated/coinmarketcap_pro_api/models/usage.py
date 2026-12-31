@@ -29,7 +29,7 @@ class Usage:
 
         Attributes:
             current_minute (CurrentMinute): Usage stats around the minute based rate limit.
-            current_day (CurrentDay): Usage stats around the daily API credit limit.
+            current_day (CurrentDay): Credits used in the current day. There is no daily credit limit.
             current_month (CurrentMonth): Usage stats around the monthly API credit limit.
      """
 
