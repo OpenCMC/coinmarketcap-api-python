@@ -39,7 +39,9 @@ class ContentLatestPostsResponseModel:
                 success and the failure are almost...', 'photos':
                 ['https://s3.coinmarketcap.com/static/img/portraits/621c22097aafe46422aa1161.png'], 'comment_count': '6',
                 'like_count': '60', 'post_time': '1662612816768', 'currencies': [{'id': 1027, 'symbol': 'ETH', 'slug':
-                'ethereum'}], 'language_code': 'en'}], 'last_score': '1662903634322'}}
+                'ethereum'}], 'language_code': 'en'}], 'last_score': '1662903634322'}, 'status': {'timestamp':
+                '2026-12-14T15:10:34.639Z', 'error_code': 0, 'error_message': None, 'elapsed': 2, 'credit_count': 0, 'notice':
+                None}}
 
         Attributes:
             data (ContentTopPostsResults): Cntent objects.

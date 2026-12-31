@@ -32,7 +32,8 @@ class APIStatusObject:
             error_message (None | str): An error message to go along with the error code.
             elapsed (int): Number of milliseconds taken to generate this response. Example: 10.
             credit_count (int): Number of API call credits that were used for this call. Example: 1.
-            notice (None | str | Unset): Optional notice about API key information.
+            notice (None | str | Unset): A message about your API key or the request, for example a warning that needs your
+                attention. Usually missing, `null` or empty.
             total_count (int | Unset): Total number of results available for this request. Only returned by some list
                 endpoints. Example: 8128.
      """

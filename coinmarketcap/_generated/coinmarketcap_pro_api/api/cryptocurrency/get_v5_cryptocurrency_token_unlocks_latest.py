@@ -26,7 +26,7 @@ def _get_kwargs(
     symbol: str | Unset = UNSET,
     skip_invalid: bool | Unset = False,
     include_small_unlocks: bool | Unset = False,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -131,7 +131,7 @@ def sync_detailed(
     symbol: str | Unset = UNSET,
     skip_invalid: bool | Unset = False,
     include_small_unlocks: bool | Unset = False,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | TokenUnlocksLatestResponseModel]:
@@ -172,7 +172,7 @@ def sync_detailed(
         symbol (str | Unset):  Example: ARB,SUI.
         skip_invalid (bool | Unset):  Default: False.
         include_small_unlocks (bool | Unset):  Default: False.
-        convert (str | Unset):  Default: 'USD'. Example: USD.
+        convert (str | Unset):  Example: USD.
         convert_id (str | Unset):  Example: 2781.
 
     Raises:
@@ -209,7 +209,7 @@ def sync(
     symbol: str | Unset = UNSET,
     skip_invalid: bool | Unset = False,
     include_small_unlocks: bool | Unset = False,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | TokenUnlocksLatestResponseModel | None:
@@ -250,7 +250,7 @@ def sync(
         symbol (str | Unset):  Example: ARB,SUI.
         skip_invalid (bool | Unset):  Default: False.
         include_small_unlocks (bool | Unset):  Default: False.
-        convert (str | Unset):  Default: 'USD'. Example: USD.
+        convert (str | Unset):  Example: USD.
         convert_id (str | Unset):  Example: 2781.
 
     Raises:
@@ -282,7 +282,7 @@ async def asyncio_detailed(
     symbol: str | Unset = UNSET,
     skip_invalid: bool | Unset = False,
     include_small_unlocks: bool | Unset = False,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | TokenUnlocksLatestResponseModel]:
@@ -323,7 +323,7 @@ async def asyncio_detailed(
         symbol (str | Unset):  Example: ARB,SUI.
         skip_invalid (bool | Unset):  Default: False.
         include_small_unlocks (bool | Unset):  Default: False.
-        convert (str | Unset):  Default: 'USD'. Example: USD.
+        convert (str | Unset):  Example: USD.
         convert_id (str | Unset):  Example: 2781.
 
     Raises:
@@ -360,7 +360,7 @@ async def asyncio(
     symbol: str | Unset = UNSET,
     skip_invalid: bool | Unset = False,
     include_small_unlocks: bool | Unset = False,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | TokenUnlocksLatestResponseModel | None:
@@ -401,7 +401,7 @@ async def asyncio(
         symbol (str | Unset):  Example: ARB,SUI.
         skip_invalid (bool | Unset):  Default: False.
         include_small_unlocks (bool | Unset):  Default: False.
-        convert (str | Unset):  Default: 'USD'. Example: USD.
+        convert (str | Unset):  Example: USD.
         convert_id (str | Unset):  Example: 2781.
 
     Raises:

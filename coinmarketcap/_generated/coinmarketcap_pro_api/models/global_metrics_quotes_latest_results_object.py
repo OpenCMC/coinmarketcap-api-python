@@ -75,6 +75,8 @@ class GlobalMetricsQuotesLatestResultsObject:
             total_crypto_dex_currencies (int | Unset): Total number of DEX tokens tracked by CoinMarketCap.
             today_incremental_crypto_number (int | Unset): Number of new cryptocurrencies and DEX tokens tracked so far
                 today (UTC).
+            today_change_percent (float | Unset): Percentage change in the number of tracked cryptocurrencies and DEX tokens
+                from yesterday to today (UTC). `0.5` means 0.5%.
             past_24h_incremental_crypto_number (int | Unset): Number of new cryptocurrencies and DEX tokens tracked in the
                 past 24 hours.
             past_7d_incremental_crypto_number (int | Unset): Number of new cryptocurrencies and DEX tokens tracked in the
@@ -111,6 +113,7 @@ class GlobalMetricsQuotesLatestResultsObject:
     derivatives_24h_percentage_change: float | Unset = UNSET
     total_crypto_dex_currencies: int | Unset = UNSET
     today_incremental_crypto_number: int | Unset = UNSET
+    today_change_percent: float | Unset = UNSET
     past_24h_incremental_crypto_number: int | Unset = UNSET
     past_7d_incremental_crypto_number: int | Unset = UNSET
     past_30d_incremental_crypto_number: int | Unset = UNSET
@@ -176,6 +179,8 @@ class GlobalMetricsQuotesLatestResultsObject:
 
         today_incremental_crypto_number = self.today_incremental_crypto_number
 
+        today_change_percent = self.today_change_percent
+
         past_24h_incremental_crypto_number = self.past_24h_incremental_crypto_number
 
         past_7d_incremental_crypto_number = self.past_7d_incremental_crypto_number
@@ -236,6 +241,8 @@ class GlobalMetricsQuotesLatestResultsObject:
             field_dict["total_crypto_dex_currencies"] = total_crypto_dex_currencies
         if today_incremental_crypto_number is not UNSET:
             field_dict["today_incremental_crypto_number"] = today_incremental_crypto_number
+        if today_change_percent is not UNSET:
+            field_dict["today_change_percent"] = today_change_percent
         if past_24h_incremental_crypto_number is not UNSET:
             field_dict["past_24h_incremental_crypto_number"] = past_24h_incremental_crypto_number
         if past_7d_incremental_crypto_number is not UNSET:
@@ -309,6 +316,8 @@ class GlobalMetricsQuotesLatestResultsObject:
 
         today_incremental_crypto_number = d.pop("today_incremental_crypto_number", UNSET)
 
+        today_change_percent = d.pop("today_change_percent", UNSET)
+
         past_24h_incremental_crypto_number = d.pop("past_24h_incremental_crypto_number", UNSET)
 
         past_7d_incremental_crypto_number = d.pop("past_7d_incremental_crypto_number", UNSET)
@@ -352,6 +361,7 @@ class GlobalMetricsQuotesLatestResultsObject:
             derivatives_24h_percentage_change=derivatives_24h_percentage_change,
             total_crypto_dex_currencies=total_crypto_dex_currencies,
             today_incremental_crypto_number=today_incremental_crypto_number,
+            today_change_percent=today_change_percent,
             past_24h_incremental_crypto_number=past_24h_incremental_crypto_number,
             past_7d_incremental_crypto_number=past_7d_incremental_crypto_number,
             past_30d_incremental_crypto_number=past_30d_incremental_crypto_number,

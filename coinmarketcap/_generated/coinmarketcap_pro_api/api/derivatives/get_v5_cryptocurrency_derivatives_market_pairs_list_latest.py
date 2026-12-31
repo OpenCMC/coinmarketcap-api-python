@@ -43,7 +43,7 @@ def _get_kwargs(
     matched_id: str | Unset = UNSET,
     matched_symbol: str | Unset = UNSET,
     center_type: GetV5CryptocurrencyDerivativesMarketPairsListLatestCenterType | Unset = 'all',
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -189,7 +189,7 @@ def sync_detailed(
     matched_id: str | Unset = UNSET,
     matched_symbol: str | Unset = UNSET,
     center_type: GetV5CryptocurrencyDerivativesMarketPairsListLatestCenterType | Unset = 'all',
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> Response[DerivativesCryptoMarketPairsListLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
@@ -229,7 +229,7 @@ def sync_detailed(
         matched_symbol (str | Unset):  Example: USD.
         center_type (GetV5CryptocurrencyDerivativesMarketPairsListLatestCenterType | Unset):
             Default: 'all'.
-        convert (str | Unset):  Default: 'USD'.
+        convert (str | Unset):
         convert_id (str | Unset):
 
     Raises:
@@ -280,7 +280,7 @@ def sync(
     matched_id: str | Unset = UNSET,
     matched_symbol: str | Unset = UNSET,
     center_type: GetV5CryptocurrencyDerivativesMarketPairsListLatestCenterType | Unset = 'all',
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> DerivativesCryptoMarketPairsListLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
@@ -320,7 +320,7 @@ def sync(
         matched_symbol (str | Unset):  Example: USD.
         center_type (GetV5CryptocurrencyDerivativesMarketPairsListLatestCenterType | Unset):
             Default: 'all'.
-        convert (str | Unset):  Default: 'USD'.
+        convert (str | Unset):
         convert_id (str | Unset):
 
     Raises:
@@ -366,7 +366,7 @@ async def asyncio_detailed(
     matched_id: str | Unset = UNSET,
     matched_symbol: str | Unset = UNSET,
     center_type: GetV5CryptocurrencyDerivativesMarketPairsListLatestCenterType | Unset = 'all',
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> Response[DerivativesCryptoMarketPairsListLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject]:
@@ -406,7 +406,7 @@ async def asyncio_detailed(
         matched_symbol (str | Unset):  Example: USD.
         center_type (GetV5CryptocurrencyDerivativesMarketPairsListLatestCenterType | Unset):
             Default: 'all'.
-        convert (str | Unset):  Default: 'USD'.
+        convert (str | Unset):
         convert_id (str | Unset):
 
     Raises:
@@ -457,7 +457,7 @@ async def asyncio(
     matched_id: str | Unset = UNSET,
     matched_symbol: str | Unset = UNSET,
     center_type: GetV5CryptocurrencyDerivativesMarketPairsListLatestCenterType | Unset = 'all',
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> DerivativesCryptoMarketPairsListLatestResponseModel | HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | None:
@@ -497,7 +497,7 @@ async def asyncio(
         matched_symbol (str | Unset):  Example: USD.
         center_type (GetV5CryptocurrencyDerivativesMarketPairsListLatestCenterType | Unset):
             Default: 'all'.
-        convert (str | Unset):  Default: 'USD'.
+        convert (str | Unset):
         convert_id (str | Unset):
 
     Raises:

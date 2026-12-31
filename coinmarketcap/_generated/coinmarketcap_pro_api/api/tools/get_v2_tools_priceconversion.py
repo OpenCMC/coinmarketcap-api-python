@@ -131,7 +131,7 @@ def sync_detailed(
     convert_id: str | Unset = UNSET,
 
 ) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | ToolsPriceConversionResponseModel]:
-    r""" Price Conversion v2
+    r""" Price Conversion
 
      Convert an amount of one cryptocurrency or fiat currency into one or more different currencies
     utilizing the latest market rate for each currency. You may optionally pass a historical timestamp
@@ -165,11 +165,14 @@ def sync_detailed(
     - Professional (Latest market price conversions + 12 months historical)
     - Enterprise (Latest market price conversions + up to 6 years historical)
 
-    <Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key,
-    no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-
-    api/v2/tools/price-conversion`. See the [Keyless Public
+    <Callout type=\"tip\" title=\"Available with no API key\">
+
+    Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`:
+    `https://pro-api.coinmarketcap.com/public-api/v2/tools/price-conversion`. See the [Keyless Public
     API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
-    list, rate limits, and examples.</Callout>
+    list, rate limits, and examples.
+
+    </Callout>
 
     **Cache / Update frequency:** Every 5 seconds for the rates of the top 500 cryptocurrencies
     (`cmc_rank` 1 to 500), every 15 seconds for other cryptocurrencies, and every 60 seconds for fiat
@@ -222,7 +225,7 @@ def sync(
     convert_id: str | Unset = UNSET,
 
 ) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | ToolsPriceConversionResponseModel | None:
-    r""" Price Conversion v2
+    r""" Price Conversion
 
      Convert an amount of one cryptocurrency or fiat currency into one or more different currencies
     utilizing the latest market rate for each currency. You may optionally pass a historical timestamp
@@ -256,11 +259,14 @@ def sync(
     - Professional (Latest market price conversions + 12 months historical)
     - Enterprise (Latest market price conversions + up to 6 years historical)
 
-    <Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key,
-    no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-
-    api/v2/tools/price-conversion`. See the [Keyless Public
+    <Callout type=\"tip\" title=\"Available with no API key\">
+
+    Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`:
+    `https://pro-api.coinmarketcap.com/public-api/v2/tools/price-conversion`. See the [Keyless Public
     API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
-    list, rate limits, and examples.</Callout>
+    list, rate limits, and examples.
+
+    </Callout>
 
     **Cache / Update frequency:** Every 5 seconds for the rates of the top 500 cryptocurrencies
     (`cmc_rank` 1 to 500), every 15 seconds for other cryptocurrencies, and every 60 seconds for fiat
@@ -308,7 +314,7 @@ async def asyncio_detailed(
     convert_id: str | Unset = UNSET,
 
 ) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | ToolsPriceConversionResponseModel]:
-    r""" Price Conversion v2
+    r""" Price Conversion
 
      Convert an amount of one cryptocurrency or fiat currency into one or more different currencies
     utilizing the latest market rate for each currency. You may optionally pass a historical timestamp
@@ -342,11 +348,14 @@ async def asyncio_detailed(
     - Professional (Latest market price conversions + 12 months historical)
     - Enterprise (Latest market price conversions + up to 6 years historical)
 
-    <Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key,
-    no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-
-    api/v2/tools/price-conversion`. See the [Keyless Public
+    <Callout type=\"tip\" title=\"Available with no API key\">
+
+    Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`:
+    `https://pro-api.coinmarketcap.com/public-api/v2/tools/price-conversion`. See the [Keyless Public
     API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
-    list, rate limits, and examples.</Callout>
+    list, rate limits, and examples.
+
+    </Callout>
 
     **Cache / Update frequency:** Every 5 seconds for the rates of the top 500 cryptocurrencies
     (`cmc_rank` 1 to 500), every 15 seconds for other cryptocurrencies, and every 60 seconds for fiat
@@ -399,7 +408,7 @@ async def asyncio(
     convert_id: str | Unset = UNSET,
 
 ) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | ToolsPriceConversionResponseModel | None:
-    r""" Price Conversion v2
+    r""" Price Conversion
 
      Convert an amount of one cryptocurrency or fiat currency into one or more different currencies
     utilizing the latest market rate for each currency. You may optionally pass a historical timestamp
@@ -433,11 +442,14 @@ async def asyncio(
     - Professional (Latest market price conversions + 12 months historical)
     - Enterprise (Latest market price conversions + up to 6 years historical)
 
-    <Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key,
-    no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-
-    api/v2/tools/price-conversion`. See the [Keyless Public
+    <Callout type=\"tip\" title=\"Available with no API key\">
+
+    Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`:
+    `https://pro-api.coinmarketcap.com/public-api/v2/tools/price-conversion`. See the [Keyless Public
     API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
-    list, rate limits, and examples.</Callout>
+    list, rate limits, and examples.
+
+    </Callout>
 
     **Cache / Update frequency:** Every 5 seconds for the rates of the top 500 cryptocurrencies
     (`cmc_rank` 1 to 500), every 15 seconds for other cryptocurrencies, and every 60 seconds for fiat

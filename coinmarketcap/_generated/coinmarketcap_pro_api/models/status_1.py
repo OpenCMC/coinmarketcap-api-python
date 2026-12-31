@@ -25,7 +25,9 @@ class Status1:
             timestamp (str): Current ISO 8601 timestamp on the server. Example: 2018-06-02T22:51:28.209Z.
             error_code (int): An internal error code for the current error. If a unique platform error code is not available
                 the HTTP status code is returned. Default: 401. Example: 1002.
-            error_message (str): An error message to go along with the error code. Example: API key missing..
+            error_message (str): An error message to go along with the error code. Example: API key missing. Send your key
+                in the X-CMC_PRO_API_KEY header. To get a free API key, go to https://coinmarketcap.com/api/pricing/ and click
+                'Get Your Free API Key'..
             elapsed (int): Number of milliseconds taken to generate this response Example: 10.
             credit_count (int): Number of API call credits required for this call. Always 0 for errors.
      """

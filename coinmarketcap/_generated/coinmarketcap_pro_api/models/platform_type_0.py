@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
 
 
@@ -29,7 +30,8 @@ class PlatformType0:
             symbol (str): The ticker symbol for the parent platform cryptocurrency. Example: ETH.
             slug (str): The web URL friendly shorthand version of the parent platform cryptocurrency name. Example:
                 ethereum.
-            token_address (str): The token address on the parent platform cryptocurrency. Example:
+            token_address (str | Unset): The token address on the parent platform cryptocurrency. Not returned when the coin
+                has no token address on this platform, for example for Bitcoin. Example:
                 0xe41d2489571d322189246dafa5ebde1f4699f498.
      """
 
@@ -37,7 +39,7 @@ class PlatformType0:
     name: str
     symbol: str
     slug: str
-    token_address: str
+    token_address: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -64,8 +66,9 @@ class PlatformType0:
             "name": name,
             "symbol": symbol,
             "slug": slug,
-            "token_address": token_address,
         })
+        if token_address is not UNSET:
+            field_dict["token_address"] = token_address
 
         return field_dict
 
@@ -86,7 +89,7 @@ class PlatformType0:
 
         slug = d.pop("slug")
 
-        token_address = d.pop("token_address")
+        token_address = d.pop("token_address", UNSET)
 
         platform_type_0 = cls(
             id=id,

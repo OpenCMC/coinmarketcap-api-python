@@ -21,7 +21,7 @@ from typing import cast
 
 def _get_kwargs(
     *,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -111,7 +111,7 @@ def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsTotalResponseModel]:
@@ -155,7 +155,7 @@ def sync_detailed(
     [coinmarketcap.com/charts/liquidations/](https://coinmarketcap.com/charts/liquidations/)
 
     Args:
-        convert (str | Unset):  Default: 'USD'. Example: USD.
+        convert (str | Unset):  Example: USD.
         convert_id (str | Unset):  Example: 2781.
 
     Raises:
@@ -182,7 +182,7 @@ convert_id=convert_id,
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsTotalResponseModel | None:
@@ -226,7 +226,7 @@ def sync(
     [coinmarketcap.com/charts/liquidations/](https://coinmarketcap.com/charts/liquidations/)
 
     Args:
-        convert (str | Unset):  Default: 'USD'. Example: USD.
+        convert (str | Unset):  Example: USD.
         convert_id (str | Unset):  Example: 2781.
 
     Raises:
@@ -248,7 +248,7 @@ convert_id=convert_id,
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsTotalResponseModel]:
@@ -292,7 +292,7 @@ async def asyncio_detailed(
     [coinmarketcap.com/charts/liquidations/](https://coinmarketcap.com/charts/liquidations/)
 
     Args:
-        convert (str | Unset):  Default: 'USD'. Example: USD.
+        convert (str | Unset):  Example: USD.
         convert_id (str | Unset):  Example: 2781.
 
     Raises:
@@ -319,7 +319,7 @@ convert_id=convert_id,
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsTotalResponseModel | None:
@@ -363,7 +363,7 @@ async def asyncio(
     [coinmarketcap.com/charts/liquidations/](https://coinmarketcap.com/charts/liquidations/)
 
     Args:
-        convert (str | Unset):  Default: 'USD'. Example: USD.
+        convert (str | Unset):  Example: USD.
         convert_id (str | Unset):  Example: 2781.
 
     Raises:

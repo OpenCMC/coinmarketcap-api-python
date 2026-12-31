@@ -1,0 +1,10 @@
+from typing import Literal, cast
+
+LiquidationMapMarketPairsListResultsObjectMarketPairsItemMarketPairQuoteCurrencyType = Literal['cryptocurrency', 'fiat']
+
+LIQUIDATION_MAP_MARKET_PAIRS_LIST_RESULTS_OBJECT_MARKET_PAIRS_ITEM_MARKET_PAIR_QUOTE_CURRENCY_TYPE_VALUES: set[LiquidationMapMarketPairsListResultsObjectMarketPairsItemMarketPairQuoteCurrencyType] = { 'cryptocurrency', 'fiat',  }
+
+def check_liquidation_map_market_pairs_list_results_object_market_pairs_item_market_pair_quote_currency_type(value: str) -> LiquidationMapMarketPairsListResultsObjectMarketPairsItemMarketPairQuoteCurrencyType:
+    if value in LIQUIDATION_MAP_MARKET_PAIRS_LIST_RESULTS_OBJECT_MARKET_PAIRS_ITEM_MARKET_PAIR_QUOTE_CURRENCY_TYPE_VALUES:
+        return cast(LiquidationMapMarketPairsListResultsObjectMarketPairsItemMarketPairQuoteCurrencyType, value)
+    raise TypeError(f"Unexpected value {value!r}. Expected one of {LIQUIDATION_MAP_MARKET_PAIRS_LIST_RESULTS_OBJECT_MARKET_PAIRS_ITEM_MARKET_PAIR_QUOTE_CURRENCY_TYPE_VALUES!r}")

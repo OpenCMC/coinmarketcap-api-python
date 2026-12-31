@@ -103,8 +103,8 @@ def sync_detailed(
     """ Key Info
 
      Returns API key details and usage stats. This endpoint can be used to programmatically monitor your
-    key usage compared to the rate limit and daily/monthly credit limits available to your API plan. You
-    may use the Developer Portal's account dashboard as an alternative to this endpoint.
+    key usage compared to the rate limit and monthly credit limit available to your API plan. You may
+    use the Developer Portal's account dashboard as an alternative to this endpoint.
 
       **This endpoint is available on the following [API
     plans](https://coinmarketcap.com/api/pricing/):**
@@ -119,7 +119,7 @@ def sync_detailed(
       **Plan credit use:** No API credit cost. Requests to this endpoint do contribute to your minute
     based rate limit however.
       **CMC equivalent pages:** Our Developer Portal dashboard for your API Key at
-    [pro.coinmarketcap.com/account](https://pro.coinmarketcap.com/account).
+    [coinmarketcap.com/api/dashboard](https://coinmarketcap.com/api/dashboard/).
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -148,8 +148,8 @@ def sync(
     """ Key Info
 
      Returns API key details and usage stats. This endpoint can be used to programmatically monitor your
-    key usage compared to the rate limit and daily/monthly credit limits available to your API plan. You
-    may use the Developer Portal's account dashboard as an alternative to this endpoint.
+    key usage compared to the rate limit and monthly credit limit available to your API plan. You may
+    use the Developer Portal's account dashboard as an alternative to this endpoint.
 
       **This endpoint is available on the following [API
     plans](https://coinmarketcap.com/api/pricing/):**
@@ -164,7 +164,7 @@ def sync(
       **Plan credit use:** No API credit cost. Requests to this endpoint do contribute to your minute
     based rate limit however.
       **CMC equivalent pages:** Our Developer Portal dashboard for your API Key at
-    [pro.coinmarketcap.com/account](https://pro.coinmarketcap.com/account).
+    [coinmarketcap.com/api/dashboard](https://coinmarketcap.com/api/dashboard/).
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -188,8 +188,8 @@ async def asyncio_detailed(
     """ Key Info
 
      Returns API key details and usage stats. This endpoint can be used to programmatically monitor your
-    key usage compared to the rate limit and daily/monthly credit limits available to your API plan. You
-    may use the Developer Portal's account dashboard as an alternative to this endpoint.
+    key usage compared to the rate limit and monthly credit limit available to your API plan. You may
+    use the Developer Portal's account dashboard as an alternative to this endpoint.
 
       **This endpoint is available on the following [API
     plans](https://coinmarketcap.com/api/pricing/):**
@@ -204,7 +204,7 @@ async def asyncio_detailed(
       **Plan credit use:** No API credit cost. Requests to this endpoint do contribute to your minute
     based rate limit however.
       **CMC equivalent pages:** Our Developer Portal dashboard for your API Key at
-    [pro.coinmarketcap.com/account](https://pro.coinmarketcap.com/account).
+    [coinmarketcap.com/api/dashboard](https://coinmarketcap.com/api/dashboard/).
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -233,8 +233,8 @@ async def asyncio(
     """ Key Info
 
      Returns API key details and usage stats. This endpoint can be used to programmatically monitor your
-    key usage compared to the rate limit and daily/monthly credit limits available to your API plan. You
-    may use the Developer Portal's account dashboard as an alternative to this endpoint.
+    key usage compared to the rate limit and monthly credit limit available to your API plan. You may
+    use the Developer Portal's account dashboard as an alternative to this endpoint.
 
       **This endpoint is available on the following [API
     plans](https://coinmarketcap.com/api/pricing/):**
@@ -249,7 +249,7 @@ async def asyncio(
       **Plan credit use:** No API credit cost. Requests to this endpoint do contribute to your minute
     based rate limit however.
       **CMC equivalent pages:** Our Developer Portal dashboard for your API Key at
-    [pro.coinmarketcap.com/account](https://pro.coinmarketcap.com/account).
+    [coinmarketcap.com/api/dashboard](https://coinmarketcap.com/api/dashboard/).
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

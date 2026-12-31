@@ -128,11 +128,14 @@ def sync_detailed(
     - Professional
     - Enterprise
 
-    <Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key,
-    no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-
-    api/v1/global-metrics/quotes/latest`. See the [Keyless Public
-    API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
-    list, rate limits, and examples.</Callout>
+    <Callout type=\"tip\" title=\"Available with no API key\">
+
+    Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`:
+    `https://pro-api.coinmarketcap.com/public-api/v1/global-metrics/quotes/latest`. See the [Keyless
+    Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for
+    the full list, rate limits, and examples.
+
+    </Callout>
 
     **Cache / Update frequency:** Every 5 minutes. When `convert` or `convert_id` is a cryptocurrency,
     its conversion rate updates every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500)
@@ -186,11 +189,14 @@ def sync(
     - Professional
     - Enterprise
 
-    <Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key,
-    no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-
-    api/v1/global-metrics/quotes/latest`. See the [Keyless Public
-    API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
-    list, rate limits, and examples.</Callout>
+    <Callout type=\"tip\" title=\"Available with no API key\">
+
+    Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`:
+    `https://pro-api.coinmarketcap.com/public-api/v1/global-metrics/quotes/latest`. See the [Keyless
+    Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for
+    the full list, rate limits, and examples.
+
+    </Callout>
 
     **Cache / Update frequency:** Every 5 minutes. When `convert` or `convert_id` is a cryptocurrency,
     its conversion rate updates every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500)
@@ -239,11 +245,14 @@ async def asyncio_detailed(
     - Professional
     - Enterprise
 
-    <Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key,
-    no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-
-    api/v1/global-metrics/quotes/latest`. See the [Keyless Public
-    API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
-    list, rate limits, and examples.</Callout>
+    <Callout type=\"tip\" title=\"Available with no API key\">
+
+    Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`:
+    `https://pro-api.coinmarketcap.com/public-api/v1/global-metrics/quotes/latest`. See the [Keyless
+    Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for
+    the full list, rate limits, and examples.
+
+    </Callout>
 
     **Cache / Update frequency:** Every 5 minutes. When `convert` or `convert_id` is a cryptocurrency,
     its conversion rate updates every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500)
@@ -297,11 +306,14 @@ async def asyncio(
     - Professional
     - Enterprise
 
-    <Callout type=\"tip\" title=\"Available with no API key\">Call this endpoint keyless - no API key,
-    no signup. Prefix the path with `/public-api`: `https://pro-api.coinmarketcap.com/public-
-    api/v1/global-metrics/quotes/latest`. See the [Keyless Public
-    API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for the full
-    list, rate limits, and examples.</Callout>
+    <Callout type=\"tip\" title=\"Available with no API key\">
+
+    Call this endpoint keyless - no API key, no signup. Prefix the path with `/public-api`:
+    `https://pro-api.coinmarketcap.com/public-api/v1/global-metrics/quotes/latest`. See the [Keyless
+    Public API](https://coinmarketcap.com/api/documentation/pro-api-reference/keyless-public-api) for
+    the full list, rate limits, and examples.
+
+    </Callout>
 
     **Cache / Update frequency:** Every 5 minutes. When `convert` or `convert_id` is a cryptocurrency,
     its conversion rate updates every 5 seconds for the top 500 cryptocurrencies (`cmc_rank` 1 to 500)

@@ -32,7 +32,7 @@ def _get_kwargs(
     sort_dir: GetV5DerivativesLiquidationsExchangeListLatestSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> dict[str, Any]:
@@ -151,7 +151,7 @@ def sync_detailed(
     sort_dir: GetV5DerivativesLiquidationsExchangeListLatestSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByExchangeResponseModel]:
@@ -197,7 +197,7 @@ def sync_detailed(
             'desc'.
         start (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 100.
-        convert (str | Unset):  Default: 'USD'. Example: USD.
+        convert (str | Unset):  Example: USD.
         convert_id (str | Unset):  Example: 2781.
 
     Raises:
@@ -238,7 +238,7 @@ def sync(
     sort_dir: GetV5DerivativesLiquidationsExchangeListLatestSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByExchangeResponseModel | None:
@@ -284,7 +284,7 @@ def sync(
             'desc'.
         start (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 100.
-        convert (str | Unset):  Default: 'USD'. Example: USD.
+        convert (str | Unset):  Example: USD.
         convert_id (str | Unset):  Example: 2781.
 
     Raises:
@@ -320,7 +320,7 @@ async def asyncio_detailed(
     sort_dir: GetV5DerivativesLiquidationsExchangeListLatestSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> Response[HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByExchangeResponseModel]:
@@ -366,7 +366,7 @@ async def asyncio_detailed(
             'desc'.
         start (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 100.
-        convert (str | Unset):  Default: 'USD'. Example: USD.
+        convert (str | Unset):  Example: USD.
         convert_id (str | Unset):  Example: 2781.
 
     Raises:
@@ -407,7 +407,7 @@ async def asyncio(
     sort_dir: GetV5DerivativesLiquidationsExchangeListLatestSortDir | Unset = 'desc',
     start: int | Unset = 1,
     limit: int | Unset = 100,
-    convert: str | Unset = 'USD',
+    convert: str | Unset = UNSET,
     convert_id: str | Unset = UNSET,
 
 ) -> HTTPStatus400ErrorObject | HTTPStatus401ErrorObject | HTTPStatus403ErrorObject | HTTPStatus429ErrorObject | HTTPStatus500ErrorObject | LiquidationsByExchangeResponseModel | None:
@@ -453,7 +453,7 @@ async def asyncio(
             'desc'.
         start (int | Unset):  Default: 1.
         limit (int | Unset):  Default: 100.
-        convert (str | Unset):  Default: 'USD'. Example: USD.
+        convert (str | Unset):  Example: USD.
         convert_id (str | Unset):  Example: 2781.
 
     Raises:
