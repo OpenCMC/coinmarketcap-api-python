@@ -150,7 +150,7 @@ Requests that fail with retryable status codes are automatically retried with ex
 - **Retryable network errors**: connect/read/write/pool timeouts, connection
   errors, remote protocol errors, and proxy errors
 - **Default**: 2 retries with 500ms initial delay and exponential backoff, up to 8s max
-- **429 responses**: Respects the `Retry-After` header when present
+- **429 responses**: Respects the `Retry-After` header, capped at the max delay (8s) so a large value can't stall the call
 
 Both sync and async calls share the same retry behavior.
 

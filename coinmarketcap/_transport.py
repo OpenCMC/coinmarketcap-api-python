@@ -52,6 +52,11 @@ class RetryTransport(httpx.BaseTransport):
                         self._retry_config,
                         dict(response.headers),
                     )
+                    # Free the pooled connection before waiting. Reading first
+                    # lets it be reused, and keeps the body in case this
+                    # response is the one returned.
+                    response.read()
+                    response.close()
                     sleep_sync(delay)
 
             except RETRYABLE_NETWORK_ERRORS as e:
@@ -102,6 +107,11 @@ class AsyncRetryTransport(httpx.AsyncBaseTransport):
                         self._retry_config,
                         dict(response.headers),
                     )
+                    # Free the pooled connection before waiting. Reading first
+                    # lets it be reused, and keeps the body in case this
+                    # response is the one returned.
+                    await response.aread()
+                    await response.aclose()
                     await sleep_async(delay)
 
             except RETRYABLE_NETWORK_ERRORS as e:

@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 The TypeScript and Python SDKs share one version number (see Versioning in the README).
 
+## [Unreleased]
+
+### Fixed
+
+- A response that is going to be retried releases its connection before the wait.
+  Many concurrent calls retrying at once could use up the connection pool and block
+  each other until they timed out.
+- The wait for a `Retry-After` header is capped at the max delay (8s), as in the
+  TypeScript and Go SDKs. A negative value no longer raises `ValueError`.
+
 ## [7.0.0] - 2026-12-31
 
 Rebuilt from the OpenAPI spec of API docs v3.1.3 (spec version `3.0.3`,
